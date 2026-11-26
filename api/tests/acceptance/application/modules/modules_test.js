@@ -1,9 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, describe as context, expect, it } from 'vitest';
 
 import * as config from '../../../../lib/config.js';
-import { databaseBuilder, domainBuilder, generateAuthorizationHeader } from '../../../test-helper.js';
+import { databaseBuilder, domainBuilder, generateAuthorizationHeader, knex } from '../../../test-helper.js';
 import { createServer } from '../../../../server.js';
 import { Module } from '../../../../lib/domain/models/index.js';
+
+const uuidRegExp = /^\p{Hex_Digit}{8}-\p{Hex_Digit}{4}-\p{Hex_Digit}{4}-\p{Hex_Digit}{4}-\p{Hex_Digit}{12}$/u;
 
 describe('Acceptance | Route | modules', () => {
   let editorUser;
@@ -251,6 +253,94 @@ describe('Acceptance | Route | modules', () => {
 
         // then
         expect(response.statusCode).toBe(404);
+      });
+    });
+  });
+
+  describe('POST /modules/:id/duplicate', () => {
+    let originalModule;
+
+    beforeEach(async () => {
+      originalModule = domainBuilder.buildModule({
+        internalTitle: 'IAGenAmi_CLA',
+        title: 'Comment devenir ami avec une IA ?',
+        slug: 'comment-devenir-ami-avec-une-ia',
+      });
+      databaseBuilder.factory.buildModule(originalModule);
+      await databaseBuilder.commit();
+    });
+
+    it('responds with status 201 and the duplicated draft module id', async () => {
+      // given
+      const server = await createServer();
+
+      // when
+      const response = await server.inject({
+        method: 'POST',
+        url: `/api/modules/${originalModule.id}/duplicate`,
+        headers: generateAuthorizationHeader(editorUser),
+      });
+
+      // then
+      expect(response.statusCode).toBe(201);
+
+      const [duplicatedDraftModule] = await knex.select('id', 'internalTitle', 'moduleId', 'modifiedBy').from('draft-modules');
+      const expectedDuplicatedDraftModule = {
+        id: expect.stringMatching(uuidRegExp),
+        internalTitle: '[Copie] IAGenAmi_CLA',
+        moduleId: null,
+        modifiedBy: editorUser.id,
+      };
+      expect(duplicatedDraftModule).toStrictEqual(expectedDuplicatedDraftModule);
+
+      const expectedResponseBody = { data: { type: 'draft-modules', id: duplicatedDraftModule.id } };
+      expect(response.result).toStrictEqual(expectedResponseBody);
+
+      const unchangedModules = await knex.select('id', 'internalTitle').from('modules');
+      const expectedUnchangedModules = [{ id: originalModule.id, internalTitle: originalModule.internalTitle }];
+      expect(unchangedModules).toStrictEqual(expectedUnchangedModules);
+    });
+
+    context('when a draft module already uses the duplicated internal title', () => {
+      it('responds with status 409', async () => {
+        // given
+        const existingDraftModule = domainBuilder.buildDraftModule({ shortId: 'copie123', internalTitle: '[Copie] IAGenAmi_CLA' });
+        databaseBuilder.factory.buildDraftModule(existingDraftModule);
+        await databaseBuilder.commit();
+        const server = await createServer();
+
+        // when
+        const response = await server.inject({
+          method: 'POST',
+          url: `/api/modules/${originalModule.id}/duplicate`,
+          headers: generateAuthorizationHeader(editorUser),
+        });
+
+        // then
+        expect(response.statusCode).toBe(409);
+        expect(response.result.errors[0].detail).toBe('Un brouillon avec le titre interne "[Copie] IAGenAmi_CLA" existe déjà.');
+        const unchangedDraftModules = await knex.select('id').from('draft-modules');
+        expect(unchangedDraftModules).toStrictEqual([{ id: existingDraftModule.id }]);
+      });
+    });
+
+    context('when user has no write access', () => {
+      it('responds with status 403', async () => {
+        // given
+        const readonlyUser = databaseBuilder.factory.buildReadonlyUser();
+        await databaseBuilder.commit();
+        const server = await createServer();
+
+        // when
+        const response = await server.inject({
+          method: 'POST',
+          url: `/api/modules/${originalModule.id}/duplicate`,
+          headers: generateAuthorizationHeader(readonlyUser),
+        });
+
+        // then
+        expect(response.statusCode).toBe(403);
+        await expect(knex('draft-modules').count().first()).resolves.toStrictEqual({ count: 0 });
       });
     });
   });
