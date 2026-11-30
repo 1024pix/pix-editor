@@ -46,9 +46,13 @@ export async function getLatestRelease() {
   return _toDomain(release[0]);
 }
 
+/**
+ * @returns {Promise<Date>}
+ */
 export async function getLatestReleaseDate() {
   const knexConn = DomainTransaction.getConnection();
   const [createdAt] = await knexConn('releases').pluck('createdAt').orderBy('createdAt', 'desc').limit(1);
+  createdAt.setMilliseconds(0);
 
   return createdAt;
 }
