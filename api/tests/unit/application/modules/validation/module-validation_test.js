@@ -394,6 +394,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
             feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>` },
           })),
           solution: '1',
+          neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
 
@@ -1024,6 +1025,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
             { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' } },
           ],
           solution: '4',
+          neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
 
@@ -1102,6 +1104,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           instruction: '<p>Une question découverte ?</p>',
           proposals: [],
           solution: '1',
+          neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
 
@@ -1112,6 +1115,31 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
         } catch (joiError) {
           // then
           expect(joiError.message).to.equal('"proposals" must contain at least 1 items');
+        }
+      });
+
+      it('should accept a QCU discovery element with an empty neutralfeedback diagnosis', async function() {
+        // given
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [{
+            id: '1',
+            content: 'contenu',
+            feedback: { diagnosis: '' },
+          }],
+          solution: '1',
+          neutralFeedback: { diagnosis: '' },
+          hasShortProposals: false,
+        };
+
+        // when
+        try {
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+        } catch (joiError) {
+          // then
+          expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
         }
       });
 
