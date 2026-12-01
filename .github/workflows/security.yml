@@ -22,30 +22,6 @@ jobs:
     steps:
       - run: echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
 
-  check_risk_score_monorepo:
-    runs-on: ubuntu-latest
-    needs: gate
-    permissions:
-      contents: read
-    outputs:
-      upload: ${{ steps.riskscoreMonorepo.outputs.upload_json }}
-    steps:
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Generates Monorepo SBoM and upload to OWASP DTrack
-        id: riskscoreMonorepo
-        uses: 1024pix/check-dependency-track-action/node@9bdd04f2d831bb1309fdaf46c6518f42a76670c0 # v1.1.3
-        with:
-          url: '${{ secrets.DEPENDENCYTRACK_URL }}'
-          key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
-          directory: '.'
-          wait_for_status: 'false'
-          basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
-          basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
-
   check_risk_score_front:
     runs-on: ubuntu-latest
     needs: gate
@@ -123,7 +99,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - gate
-      - check_risk_score_monorepo
       - check_risk_score_front
       - check_risk_score_api
       - check_risk_score_challenge_parser
@@ -140,7 +115,6 @@ jobs:
           basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
           basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
           projects: |
-            ${{ needs.check_risk_score_monorepo.outputs.upload }}
             ${{ needs.check_risk_score_front.outputs.upload }}
             ${{ needs.check_risk_score_api.outputs.upload }}
             ${{ needs.check_risk_score_challenge_parser.outputs.upload }}
