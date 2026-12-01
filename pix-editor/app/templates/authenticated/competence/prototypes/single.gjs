@@ -23,9 +23,12 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
   >
     <:actions>
       {{#if @controller.mayAccessLog}}
-        <button class="ui button icon item" {{on "click" @controller.challengeLog}} type="button"><i
-            class="icon window chat"
-          ></i></button>
+        <PixIconButton
+          @iconName="chat"
+          @ariaLabel="Journal"
+          @plainIcon="true"
+          @triggerAction={{@controller.challengeLog}}
+        />
       {{/if}}
       {{#unless @controller.edition}}
         {{#if @controller.mayHaveDifferentChallengeVersions}}
