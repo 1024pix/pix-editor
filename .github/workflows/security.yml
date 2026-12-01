@@ -37,7 +37,7 @@ jobs:
 
       - name: Generates Front app SBoM and upload to OWASP DTrack
         id: riskscoreFront
-        uses: 1024pix/check-dependency-track-action/node@9bdd04f2d831bb1309fdaf46c6518f42a76670c0 # v1.1.3
+        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
@@ -61,7 +61,7 @@ jobs:
 
       - name: Generates API SBoM and upload to OWASP DTrack
         id: riskscoreAPI
-        uses: 1024pix/check-dependency-track-action/node@9bdd04f2d831bb1309fdaf46c6518f42a76670c0 # v1.1.3
+        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
@@ -85,7 +85,7 @@ jobs:
 
       - name: Generates Challenge-Parser SBoM and upload to OWASP DTrack
         id: riskscoreChallengeParser
-        uses: 1024pix/check-dependency-track-action/node@9bdd04f2d831bb1309fdaf46c6518f42a76670c0 # v1.1.3
+        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
@@ -108,7 +108,7 @@ jobs:
       markdown: ${{ steps.fetch_all_scores.outputs.markdown }}
     steps:
       - id: fetch_all_scores
-        uses: 1024pix/check-dependency-track-action/fetch@9bdd04f2d831bb1309fdaf46c6518f42a76670c0 # v1.1.3
+        uses: 1024pix/check-dependency-track-action/fetch@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
@@ -134,9 +134,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MARKDOWN_TABLE: ${{ needs.fetch_results.outputs.markdown }}
           PR: ${{ github.event.pull_request.number }}
+          DEPENDENCYTRACK_URL: ${{ secrets.DEPENDENCYTRACK_URL }}
         run: |
           printf '%s\n' "$MARKDOWN_TABLE" > "$RUNNER_TEMP/body.md"
-          echo "> Les status (pass/warn/fail) sont le résultat des policies appliquées aux différents dépots de code [sur la plateforme Deptrack](https://deptrack.pto2ls.pix.digital/dashboard)." >> "$RUNNER_TEMP/body.md"
+          echo "> Les status (pass/warn/fail) sont le résultat des policies appliquées aux différents dépots de code [sur la plateforme Deptrack]($DEPENDENCYTRACK_URL)." >> "$RUNNER_TEMP/body.md"
           echo "> Pour relancer l’analyse, appliquer le label _deptrack-reload_" >> "$RUNNER_TEMP/body.md"
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
             --body-file "$RUNNER_TEMP/body.md"
