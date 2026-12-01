@@ -1,5 +1,28 @@
 
 
+## v4.68.0 (01/12/2026)
+
+
+### :rocket: Amélioration
+- [#1849](https://github.com/1024pix/pix-editor/pull/1849) [FEATURE] Supprimer l'indice Anglais sur PixEditor (PIX-25184).
+
+### :building_construction: Tech
+- [#1889](https://github.com/1024pix/pix-editor/pull/1889) [TECH] Introduire le userId de contribution dans le script de modification en masse des modules (PIX-25267).
+- [#1874](https://github.com/1024pix/pix-editor/pull/1874) [TECH] Rendre obligatoire la propriété maxWidth des images de modules (PIX-25047).
+
+### :bug: Correction
+- [#1883](https://github.com/1024pix/pix-editor/pull/1883) [BUGFIX] Renvoie une 304 sur /api/releases/latest quand la release n'a pas changé.
+
+### :arrow_up: Montée de version
+- [#1900](https://github.com/1024pix/pix-editor/pull/1900) [BUMP] Update dependency phrase-js to v3.34.0 (api).
+- [#1898](https://github.com/1024pix/pix-editor/pull/1898) [BUMP] Update dependency @typescript-eslint/parser to v8.74.0 (pix-editor).
+- [#1872](https://github.com/1024pix/pix-editor/pull/1872) [BUMP] Update dependency ember-source to v7 (pix-editor).
+- [#1895](https://github.com/1024pix/pix-editor/pull/1895) [BUMP] [Revert] Update dependency ember-source to v7 (pix-editor) (#1872).
+- [#1894](https://github.com/1024pix/pix-editor/pull/1894) [BUMP] Update dependency pg-boss to v12.39.0 (api).
+- [#1892](https://github.com/1024pix/pix-editor/pull/1892) [BUMP] Update dependency eslint-plugin-ember to v13.11.4 (pix-editor).
+- [#1893](https://github.com/1024pix/pix-editor/pull/1893) [BUMP] Update dependency npm-run-all2 to v9.1.0 (pix-editor).
+- [#1891](https://github.com/1024pix/pix-editor/pull/1891) [BUMP] Update dependency @1024pix/oppsy to v1.1.10 (api).
+
 ## v4.67.0 (27/11/2026)
 
 
