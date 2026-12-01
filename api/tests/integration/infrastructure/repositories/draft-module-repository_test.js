@@ -176,6 +176,38 @@ describe('Integration | Repository | draft-module-repository', () => {
     });
   });
 
+  describe('isInternalTitleUsed', () => {
+    describe('when a draft module has the given internal title', () => {
+      it('returns true', async () => {
+        // given
+        const draftModule = domainBuilder.buildDraftModule({ internalTitle: '[Copie] IAGenAmi_CLA' });
+        databaseBuilder.factory.buildDraftModule(draftModule);
+        await databaseBuilder.commit();
+
+        // when
+        const isUsed = await draftModuleRepository.isInternalTitleUsed({ internalTitle: '[Copie] IAGenAmi_CLA' });
+
+        // then
+        expect(isUsed).toBe(true);
+      });
+    });
+
+    describe('when no draft module has the given internal title', () => {
+      it('returns false', async () => {
+        // given
+        const draftModule = domainBuilder.buildDraftModule({ internalTitle: 'IAGenAmi_CLA' });
+        databaseBuilder.factory.buildDraftModule(draftModule);
+        await databaseBuilder.commit();
+
+        // when
+        const isUsed = await draftModuleRepository.isInternalTitleUsed({ internalTitle: '[Copie] IAGenAmi_CLA' });
+
+        // then
+        expect(isUsed).toBe(false);
+      });
+    });
+  });
+
   describe('getById', () => {
     it('returns a draft module by its id', async () => {
       // given
