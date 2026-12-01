@@ -1,4 +1,4 @@
-import { PixIconButton } from '@1024pix/nebulix-ember';
+import { PixIconButton, PixTooltip } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import formatDate from 'ember-intl/helpers/format-date';
@@ -32,12 +32,17 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
       {{/if}}
       {{#unless @controller.edition}}
         {{#if @controller.mayHaveDifferentChallengeVersions}}
-          <button
-            class="ui button icon item"
-            {{on "click" @controller.showVersions}}
-            type="button"
-            title="Afficher les différentes versions d'épreuves"
-          ><i class="clone icon"></i>&nbsp;v{{@controller.challenge.version}}</button>
+          <PixTooltip @id="check-challenge-versions-tooltip" @position="top-right" @isInline={{true}}>
+            <:triggerElement>
+              <PixIconButton
+                aria-labelledby="check-challenge-versions-tooltip"
+                @iconName="copy"
+                @plainIcon="true"
+                @triggerAction={{@controller.showVersions}}
+              />
+            </:triggerElement>
+            <:tooltip>Afficher les différentes versions d'épreuves (v{{@controller.challenge.version}})</:tooltip>
+          </PixTooltip>
         {{/if}}
         {{#if @controller.shouldDisplayStatusActionsMenu}}
           <div class="challenge-status-actions" id={{@controller.challengeStatusActionsId}}>
