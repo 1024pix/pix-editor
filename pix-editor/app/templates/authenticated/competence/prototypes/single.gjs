@@ -1,4 +1,4 @@
-import { PixIconButton, PixTooltip } from '@1024pix/nebulix-ember';
+import { PixIcon, PixIconButton, PixTooltip } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import formatDate from 'ember-intl/helpers/format-date';
@@ -54,32 +54,40 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
               {{on "focusout" @controller.hideStatusActionMenu}}
             />
             {{#if @controller.isStatusActionMenuOpen}}
-              <div class="challenge-status-actions__menu">
+              <ul class="challenge-status-actions__menu">
                 {{#if @controller.mayValidate}}
-                  <button class="ui button validate item" {{on "click" @controller.validate}} type="button">
-                    <i class="checkmark icon"></i>
-                    {{t "common.validate"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.validate}} type="button">
+                      <PixIcon @name="check" @ariaHidden={{true}} />
+                      {{t "common.validate"}}
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayValidateQuality}}
-                  <button class="ui button validate item" {{on "click" @controller.validateQuality}} type="button">
-                    <i class="checkmark icon"></i>
-                    Valider qualité
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.validateQuality}} type="button">
+                      <PixIcon @name="doneAll" @ariaHidden={{true}} />
+                      Valider qualité
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayArchive}}
-                  <button class="ui button archive item" {{on "click" @controller.archive}} type="button">
-                    <i class="archive icon"></i>
-                    {{t "competence.prototypes.archive"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.archive}} type="button">
+                      <PixIcon @name="inventory" @plainIcon="true" @ariaHidden={{true}} />
+                      {{t "competence.prototypes.archive"}}
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayObsolete}}
-                  <button class="ui button archive item" {{on "click" @controller.obsolete}} type="button">
-                    <i class="trash alternate icon"></i>
-                    {{t "competence.prototypes.obsolete"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.obsolete}} type="button">
+                      <PixIcon @name="delete" @plainIcon="true" @ariaHidden={{true}} />
+                      {{t "competence.prototypes.obsolete"}}
+                    </button>
+                  </li>
                 {{/if}}
-              </div>
+              </ul>
             {{/if}}
           </div>
         {{/if}}

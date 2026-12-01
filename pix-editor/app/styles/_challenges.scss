@@ -200,16 +200,39 @@ img.clickable {
 
 .challenge-status-actions {
   position: relative;
-  display: flex;
-  align-items: center;
 
   &__menu {
     position: absolute;
     top: 45px;
     z-index: 1000000;
-    background: white;
-    border: solid lightgray 1px;
-    border-radius: 5px;
+    width: max-content;
+    padding: var(--pix-spacing-2x);
+    color: var(--pix-neutral-800);
+    background: var(--pix-neutral-0);
+    border-radius: 8px;
+    box-shadow: var(--pix-shadow-sm);
+
+    li {
+      @extend %pix-body-m;
+
+      padding: var(--pix-spacing-1x);
+
+      button {
+        display: flex;
+        gap: var(--pix-spacing-2x);
+        align-items: center;
+        justify-content: start;
+        width: 100%;
+      }
+
+      &:hover {
+        background-color: var(--pix-orga-50);
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--pix-neutral-100);
+      }
+    }
   }
 }
 
