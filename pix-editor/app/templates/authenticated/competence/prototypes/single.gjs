@@ -107,7 +107,7 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
       <PixTag @color={{@controller.challenge.tagStatusColor}}>{{@controller.challenge.computedStatus}}</PixTag>
       {{#unless @controller.challenge.isNew}}
         <time
-          class="ui colored label"
+          class="prototype-single__updated-at"
           title="Dernière modification"
           datetime="{{@controller.lastUpdatedAtISO}}"
         >{{formatDate @controller.challenge.updatedAt}}</time>
