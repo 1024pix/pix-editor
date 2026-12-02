@@ -1,7 +1,7 @@
 import { PixIconButton } from '@1024pix/nebulix-ember';
 import { concat } from '@ember/helper';
 <template>
-  <div class={{concat "challenge-header " @class}} data-testid="challenge-header">
+  <div class={{concat "challenge-header"}} data-testid="challenge-header">
     <div class="challenge-header__menu">
       <div class="challenge-header-menu__left">
         {{yield to="actions"}}

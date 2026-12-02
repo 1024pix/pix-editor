@@ -129,17 +129,6 @@ img.clickable {
 
     @extend %pix-body-m;
   }
-
-  &.prevalidated,
-  &.validated_no_test,
-  &.validated,
-  &.suggested,
-  &.archived,
-  &.deleted,
-  &.to-be-submitted,
-  &.need-work {
-    background-color: global.$challenge-background-color !important;
-  }
 }
 
 .challenge-data {
