@@ -6,6 +6,7 @@ const flagsForLanguages = {
   'fr-fr': '🇫🇷',
   'fr-BE': '🇧🇪',
   en: '🇬🇧',
+  'en-us': '🇺🇸',
   'en-UG': '🇺🇬',
   'en-RW': '🇷🇼',
   'en-TZ': '🇹🇿',
