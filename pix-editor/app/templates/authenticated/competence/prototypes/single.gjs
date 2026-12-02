@@ -15,7 +15,6 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
 
 <template>
   <ChallengeHeader
-    @class={{@controller.challenge.statusCSS}}
     @maximized={{@controller.maximized}}
     @minimize={{@controller.minimize}}
     @maximize={{@controller.maximize}}
