@@ -1,4 +1,4 @@
-import { PixIcon, PixIconButton, PixTooltip } from '@1024pix/nebulix-ember';
+import { PixIcon, PixIconButton, PixTag, PixTooltip } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import formatDate from 'ember-intl/helpers/format-date';
@@ -105,7 +105,7 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
       <div class={{if @controller.creation " creation" ""}}>
         {{@controller.challengeTitle}}
       </div>
-      <div class="ui circular label {{@controller.challenge.statusCSS}}">{{@controller.challenge.computedStatus}}</div>
+      <PixTag @color={{@controller.challenge.tagStatusColor}}>{{@controller.challenge.computedStatus}}</PixTag>
       {{#unless @controller.challenge.isNew}}
         <time
           class="ui colored label"
