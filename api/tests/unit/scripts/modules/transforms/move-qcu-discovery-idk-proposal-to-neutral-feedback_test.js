@@ -195,5 +195,36 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
         neutralFeedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' },
       });
     });
+
+    describe('when the "Je ne sais pas" proposal is the solution', () => {
+      it('logs an error', () => {
+        // given
+        const qcuDiscovery = {
+          id: 'qcu-discovery-1',
+          type: 'qcu-discovery',
+          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
+          hasShortProposals: true,
+          proposals: [
+            { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
+            { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
+            { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
+          ],
+          solution: '3',
+        };
+        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const moduleToUpdate = domainBuilder.buildModule(module);
+
+        // when
+        const { errors } = moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(moduleToUpdate);
+
+        // then
+        expect(errors).toStrictEqual([
+          {
+            elementId: 'qcu-discovery-1',
+            message: 'La solution du QCU Discovery est la proposition "Je ne sais pas".',
+          },
+        ]);
+      });
+    });
   });
 });
