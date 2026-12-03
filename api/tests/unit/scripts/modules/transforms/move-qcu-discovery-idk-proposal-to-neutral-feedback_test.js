@@ -1,24 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { domainBuilder } from '../../../../test-helper.js';
-import {
-  moveQcuDiscoveryIDontKnowProposalToNeutralFeedback,
-} from '../../../../../scripts/modules/transforms/move-qcu-discovery-idk-proposal-to-neutral-feedback.js';
+import { moveQcuDiscoveryIDontKnowProposalToNeutralFeedback } from '../../../../../scripts/modules/transforms/move-qcu-discovery-idk-proposal-to-neutral-feedback.js';
 
 describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposal-to-neutral-feedback', () => {
   describe('when qcu discovery has no "Je ne sais pas" proposal', () => {
     describe('when qcu discovery has no neutralFeedback', () => {
       it('adds an empty neutralFeedback', () => {
         // given
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [{ id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } }, { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } }],
-          solution: '1',
-        };
-        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const qcuDiscovery = _buildQcuDiscoveryElement({});
+        const module = _buildModule({ qcuDiscovery });
         const moduleToUpdate = domainBuilder.buildModule(module);
 
         // when
@@ -37,17 +28,8 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
       it('do nothing', () => {
         // given
         const neutralFeedback = { diagnosis: '<p>je suis neutre sur les mathématiques</p>' };
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [{ id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } }, { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } }],
-          solution: '1',
-          neutralFeedback,
-        };
-
-        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const qcuDiscovery = _buildQcuDiscoveryElement({ neutralFeedback });
+        const module = _buildModule({ qcuDiscovery });
         const moduleWithExistingNeutralFeedback = domainBuilder.buildModule(module);
 
         // when
@@ -67,19 +49,8 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
     describe('when qcu discovery has no neutralFeedback', () => {
       it('creates a neutralFeedback with the "Je ne sais pas" proposal feedback', () => {
         // given
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [
-            { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
-            { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
-            { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
-          ],
-          solution: '1',
-        };
-        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const qcuDiscovery = _buildQcuDiscoveryElement({ neutralProposal: { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } } });
+        const module = _buildModule({ qcuDiscovery });
         const moduleToUpdate = domainBuilder.buildModule(module);
 
         // when
@@ -94,20 +65,9 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
     describe('when qcu discovery has a neutralFeedback', () => {
       it('overwrites the existing neutralFeedback with the "Je ne sais pas" proposal feedback', () => {
         // given
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [
-            { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
-            { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
-            { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
-          ],
-          solution: '1',
-          neutralFeedback: { diagnosis: '<p>Je vais être supprimé</p>' },
-        };
-        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const neutralFeedback = { diagnosis: '<p>Je vais être supprimé</p>' };
+        const qcuDiscovery = _buildQcuDiscoveryElement({ neutralFeedback, neutralProposal: { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } } });
+        const module = _buildModule({ qcuDiscovery });
         const moduleToUpdate = domainBuilder.buildModule(module);
 
         // when
@@ -132,30 +92,8 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
         ['<p><strong></strong>Je ne sais pas.<br></p>'],
       ])('handles "%s"', async (contentProposal) => {
         // given
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [
-            { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
-            { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
-            { id: '3', content: contentProposal, feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
-          ],
-          solution: '1',
-        };
-        const module = {
-          sections: [{
-            id: 'section-1',
-            type: 'question-yourself',
-            grains: [{
-              id: 'grain-1',
-              type: 'discovery',
-              title: 'Grain',
-              components: [{ type: 'element', element: qcuDiscovery }],
-            }],
-          }],
-        };
+        const qcuDiscovery = _buildQcuDiscoveryElement({ neutralProposal: { id: '3', content: contentProposal, feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } } });
+        const module = _buildModule({ qcuDiscovery });
         const moduleToUpdate = domainBuilder.buildModule(module);
 
         // when
@@ -190,19 +128,8 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
 
     it('removes the proposal', () => {
       // given
-      const qcuDiscovery = {
-        id: 'qcu-discovery-1',
-        type: 'qcu-discovery',
-        instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-        hasShortProposals: true,
-        proposals: [
-          { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
-          { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
-          { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
-        ],
-        solution: '1',
-      };
-      const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+      const qcuDiscovery = _buildQcuDiscoveryElement({ neutralProposal: { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } } });
+      const module = _buildModule({ qcuDiscovery });
       const moduleToUpdate = domainBuilder.buildModule(module);
 
       // when
@@ -227,19 +154,8 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
     describe('when the "Je ne sais pas" proposal is the solution', () => {
       it('logs an error', () => {
         // given
-        const qcuDiscovery = {
-          id: 'qcu-discovery-1',
-          type: 'qcu-discovery',
-          instruction: '<p>Combien fait 49 + 0.3 ?</p>',
-          hasShortProposals: true,
-          proposals: [
-            { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
-            { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
-            { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } },
-          ],
-          solution: '3',
-        };
-        const module = { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+        const qcuDiscovery = _buildQcuDiscoveryElement({ solution: '3', neutralProposal: { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>je suis neutre sur les mathématiques</p>' } } });
+        const module = _buildModule({ qcuDiscovery });
         const moduleToUpdate = domainBuilder.buildModule(module);
 
         // when
@@ -256,3 +172,21 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
     });
   });
 });
+
+function _buildQcuDiscoveryElement({ neutralFeedback, neutralProposal, solution = '1' }) {
+  const proposals = [{ id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } }, { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } }];
+
+  return {
+    id: 'qcu-discovery-1',
+    type: 'qcu-discovery',
+    instruction: '<p>Combien fait 49 + 0.3 ?</p>',
+    hasShortProposals: true,
+    proposals: proposals.concat(neutralProposal ?? []),
+    solution,
+    neutralFeedback,
+  };
+}
+
+function _buildModule({ qcuDiscovery }) {
+  return { sections: [{ id: 'section-1', type: 'question-yourself', grains: [{ id: 'grain-1', type: 'discovery', title: 'Grain', components: [{ type: 'element', element: qcuDiscovery }] }] }] };
+}
