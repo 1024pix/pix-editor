@@ -38,7 +38,7 @@ export default class PopinSingleEntry extends Component {
         <Input @value={{this.value}} @edition={{true}} />
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
           Annuler
         </PixButton>
         <PixButton @triggerAction={{this.validate}}>Valider</PixButton>

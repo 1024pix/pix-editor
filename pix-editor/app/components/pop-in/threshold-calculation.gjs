@@ -30,7 +30,7 @@ export default class PopinThresholdCalculation extends Component {
         </div>
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
           Fermer
         </PixButton>
       </:footer>

@@ -33,7 +33,7 @@ export default class PopinTubeLevel extends Component {
       <:footer>
         <PixButton
           data-test-cancel-button
-          @backgroundColor="transparent-light"
+          @variant="secondary"
           @isBorderVisible={{true}}
           @triggerAction={{this.closeModal}}
         >

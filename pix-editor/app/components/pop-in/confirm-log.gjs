@@ -44,7 +44,7 @@ export default class PopInConfirmLog extends Component {
       <:footer>
         <PixButton
           data-test-confirm-log-cancel
-          @backgroundColor="transparent-light"
+          @variant="secondary"
           @isBorderVisible={{true}}
           @triggerAction={{@onDeny}}
         >

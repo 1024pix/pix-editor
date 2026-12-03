@@ -47,7 +47,7 @@ export default class PopInSortingComponent extends Component {
         </div>
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{this.onDeny}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{this.onDeny}}>
           <i class="remove icon"></i>
           {{t "common.cancel"}}
         </PixButton>

@@ -74,7 +74,7 @@ export default class PopinPDFEntries extends Component {
         </form>
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{this.closeModal}}>
           {{t "common.cancel"}}
         </PixButton>
         <PixButton @triggerAction={{this.validate}} @iconBefore="check">

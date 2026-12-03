@@ -7,7 +7,7 @@ import { PixButton, PixModal } from '@1024pix/nebulix-ember';
     <:footer>
       <PixButton
         data-test-logout-cancel-button
-        @backgroundColor="transparent-light"
+        @variant="secondary"
         @isBorderVisible={{true}}
         @triggerAction={{@onDeny}}
       >

@@ -32,7 +32,7 @@ export default class PopInNewFrameworkComponent extends Component {
         {{/if}}
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{@close}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@close}}>
           Annuler
         </PixButton>
         <PixButton data-test-save-action @triggerAction={{@save}} @isDisabled={{this.hasEmptyMandatoryField}}>
