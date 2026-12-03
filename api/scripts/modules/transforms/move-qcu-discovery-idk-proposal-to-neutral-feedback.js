@@ -1,5 +1,7 @@
 import { getElements } from '../helpers/get-elements.js';
 
+const I_DONT_KNOW_REGEX = /^\s*Je ne sais pas\.?\s*$/;
+
 /**
  * For every qcu-discovery element of the module:
  * - if one of its proposals is "Je ne sais pas", moves the feedback of this proposal to the neutralFeedback of the element.
@@ -14,7 +16,7 @@ export function moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(module) {
 
   let numberOfEditedObjects = 0;
   for (const qcuDiscovery of qcuDiscoveryElements) {
-    const iDontKnowProposal = qcuDiscovery.proposals.find((proposal) => proposal.content === 'Je ne sais pas');
+    const iDontKnowProposal = qcuDiscovery.proposals.find((proposal) => I_DONT_KNOW_REGEX.test(proposal.content));
 
     if (iDontKnowProposal) {
       qcuDiscovery.neutralFeedback = { diagnosis: iDontKnowProposal.feedback.diagnosis };
