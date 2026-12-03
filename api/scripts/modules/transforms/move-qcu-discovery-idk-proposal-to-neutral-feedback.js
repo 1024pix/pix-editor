@@ -1,7 +1,7 @@
 import { getElements } from '../helpers/get-elements.js';
 
 /**
- * Adds an empty neutralFeedback for every qcu-discovery element of the module
+ * Adds an empty neutralFeedback for every qcu-discovery element of the module, if the element does not have one.
  *
  * @param {{ sections: Array }} module Module or draft module; only its sections are read, never modified.
  * @returns {{ sections: Array, numberOfEditedObjects: number }}
@@ -13,8 +13,10 @@ export function moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(module) {
 
   let numberOfEditedObjects = 0;
   for (const qcuDiscovery of qcuDiscoveryElements) {
-    qcuDiscovery.neutralFeedback = { diagnosis: '' };
-    numberOfEditedObjects++;
+    if(!qcuDiscovery.neutralFeedback) {
+      qcuDiscovery.neutralFeedback = { diagnosis: '' };
+      numberOfEditedObjects++;
+    }
   }
 
   return { sections, numberOfEditedObjects };
