@@ -4,7 +4,8 @@ const I_DONT_KNOW_REGEX = /^\s*Je ne sais pas\.?\s*$/;
 
 /**
  * For every qcu-discovery element of the module:
- * - if one of its proposals is "Je ne sais pas", moves the feedback of this proposal to the neutralFeedback of the element.
+ * - if one of its proposals is "Je ne sais pas", moves the feedback of this proposal to the neutralFeedback of the element,
+ * then removes the proposal;
  * - otherwise, adds an empty neutralFeedback if the element does not have one.
  * @param {{ sections: Array }} module Module or draft module; only its sections are read, never modified.
  * @returns {{ sections: Array, numberOfEditedObjects: number }}
@@ -20,6 +21,7 @@ export function moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(module) {
 
     if (iDontKnowProposal) {
       qcuDiscovery.neutralFeedback = { diagnosis: iDontKnowProposal.feedback.diagnosis };
+      qcuDiscovery.proposals = qcuDiscovery.proposals.filter((proposal) => proposal !== iDontKnowProposal);
       numberOfEditedObjects++;
     } else {
       if (!qcuDiscovery.neutralFeedback) {
