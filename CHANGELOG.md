@@ -1,5 +1,27 @@
 
 
+## v4.69.0 (03/12/2026)
+
+
+### :rocket: Amélioration
+- [#1897](https://github.com/1024pix/pix-editor/pull/1897) [FEATURE] Ajout du neutralFeedback dans les QCU découverte (PIX-25256).
+
+### :building_construction: Tech
+- [#1886](https://github.com/1024pix/pix-editor/pull/1886) [TECH] Créer la route API de duplication d'un module (PIX-25108).
+- [#1877](https://github.com/1024pix/pix-editor/pull/1877) [TECH] MAJ de l'action d'upload pour Dependency-track.
+
+### :arrow_up: Montée de version
+- [#1911](https://github.com/1024pix/pix-editor/pull/1911) [BUMP] Update dependency pg-boss to v12.40.0 (api).
+- [#1909](https://github.com/1024pix/pix-editor/pull/1909) [BUMP] Update dependency vitest to v5.1.2 (challenge-parser,api).
+- [#1908](https://github.com/1024pix/pix-editor/pull/1908) [BUMP] Update dependency @hapi/hapi to v21.4.14 (api).
+- [#1907](https://github.com/1024pix/pix-editor/pull/1907) [BUMP] Update dependency @embroider/vite to v1.8.2 (pix-editor).
+- [#1906](https://github.com/1024pix/pix-editor/pull/1906) [BUMP] Update dependency @1024pix/stylelint-config to v6.0.3 (pix-editor).
+- [#1905](https://github.com/1024pix/pix-editor/pull/1905) [BUMP] Update dependency phrase-js to v3.36.0 (api).
+- [#1904](https://github.com/1024pix/pix-editor/pull/1904) [BUMP] Update dependency html-validate to v11.22.1 (api).
+- [#1903](https://github.com/1024pix/pix-editor/pull/1903) [BUMP] Update dependency eslint-plugin-ember to v13.11.5 (pix-editor).
+- [#1902](https://github.com/1024pix/pix-editor/pull/1902) [BUMP] Update dependency babel-plugin-ember-template-compilation to v4.0.2 (pix-editor).
+- [#1901](https://github.com/1024pix/pix-editor/pull/1901) [BUMP] Update dependency @embroider/compat to v4.1.29 (pix-editor).
+
 ## v4.68.0 (01/12/2026)
 
 
