@@ -288,12 +288,48 @@ describe('Acceptance | Scripts | Modules | Helpers | run-modules-transform', () 
       expect(unchangedModule).toStrictEqual(expectedModule);
     });
   });
+
+  describe('when transformation of a module fails', () => {
+    it('logs the errors and stops without saving anything', async () => {
+      // given
+      const moduleInError = domainBuilder.buildModule({
+        internalTitle: 'module-in-error',
+        version: '1.0',
+        sections: buildSectionsWithText('ERROR'),
+      });
+      const uuid = crypto.randomUUID();
+      const user = domainBuilder.buildUser({ access: User.ROLES.ADMIN, trigram: 'BOT', apiKey: uuid });
+
+      databaseBuilder.factory.buildUser(user);
+      databaseBuilder.factory.buildModule(moduleInError);
+      await databaseBuilder.commit();
+
+      const spiedLogger = { info: vi.fn(), error: vi.fn() };
+
+      // when
+      const execution = runModulesTransform({ transform: fixTextContent, options: { dryRun: false, userId: user.id }, logger: spiedLogger });
+
+      // then
+      await expect(execution).rejects.toThrow('Modules transformation failed.');
+
+      const textElementId = moduleInError.sections[0].grains[0].components[0].element.id;
+      expect(spiedLogger.error.mock.calls).toStrictEqual([[`${textElementId}: La transformation ne peut pas être effectué`]]);
+
+      const unchangedModules = await knex('modules').select('version', 'sections');
+      const expectedModules = [{ version: '1.0', sections: moduleInError.sections }];
+      expect(unchangedModules).toStrictEqual(expectedModules);
+    });
+  });
 });
 
 // Test transform: replaces CONTENT_TO_FIX by FIXED_CONTENT in the text element of the first grain.
 function fixTextContent({ sections }) {
   const clonedSections = structuredClone(sections);
   const textElement = clonedSections[0].grains[0].components[0].element;
+
+  if (textElement.content === 'ERROR') {
+    return { sections: clonedSections, numberOfEditedObjects: 1, errors: [{ elementId: textElement.id, message: 'La transformation ne peut pas être effectué' }] };
+  }
 
   if (textElement.content !== CONTENT_TO_FIX) {
     return { sections: clonedSections, numberOfEditedObjects: 0 };

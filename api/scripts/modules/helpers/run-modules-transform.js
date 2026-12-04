@@ -7,8 +7,8 @@ import { DraftModule, Module } from '../../../lib/domain/models/index.js';
  * Applies a transform to the sections of every module and draft module, then saves the updated ones.
  *
  * @param {Object} params
- * @param {(module: { sections: Array }) => { sections: Array, numberOfEditedObjects: number }} params.transform
- *   Pure function returning an updated copy of the sections and the number of edited objects.
+ * @param {(module: { sections: Array }) => { sections: Array, numberOfEditedObjects: number, errors: Array<{elementId: string, message: string}> }} params.transform
+ *   Pure function returning an updated copy of the sections,the number of edited objects and errors during the transformation
  * @param {{ dryRun: boolean, userId: number }} params.options
  * @param {Object} params.logger
  */
@@ -22,9 +22,18 @@ export async function runModulesTransform({ transform, options, logger }) {
 
   const existingModules = await moduleRepository.list();
   const modulesToUpdate = getModulesToUpdate(existingModules, transform);
+  const modulesToUpdateIds = modulesToUpdate.map(({ module }) => module.id);
+  const draftModulesToUpdate = getDraftModulesToUpdate(await draftModuleRepository.list(), modulesToUpdateIds, transform);
+
+  const modulesAndDraftsWithError = _getTransformationErrors({ modulesToUpdate, draftModulesToUpdate });
+  if (modulesAndDraftsWithError.length > 0) {
+    for (const { elementId, message } of modulesAndDraftsWithError) {
+      logger.error(`${elementId}: ${message}`);
+    }
+    throw new Error('Modules transformation failed.');
+  }
 
   const notValidModuleIdsWithErrors = await validateModules({ modulesToUpdate });
-
   if (notValidModuleIdsWithErrors.size > 0) {
     logNotValidModulesWithErrors({ moduleIdsWithErrors: notValidModuleIdsWithErrors, logger });
     throw new Error('Modules validation failed.');
@@ -32,8 +41,6 @@ export async function runModulesTransform({ transform, options, logger }) {
 
   logModulesToUpdate(modulesToUpdate, logger);
 
-  const modulesToUpdateIds = modulesToUpdate.map(({ module }) => module.id);
-  const draftModulesToUpdate = getDraftModulesToUpdate(await draftModuleRepository.list(), modulesToUpdateIds, transform);
   logDraftModulesToUpdate(draftModulesToUpdate, logger);
 
   if (modulesToUpdate.length === 0 && draftModulesToUpdate.length === 0) {
@@ -61,27 +68,29 @@ export async function runModulesTransform({ transform, options, logger }) {
 function getModulesToUpdate(modules, transform) {
   return modules
     .map((module) => {
-      const { sections, numberOfEditedObjects } = transform(module);
-      return { module: new Module({ ...module, sections }), numberOfEditedObjects };
+      const { sections, numberOfEditedObjects, errors = [] } = transform(module);
+      return { module: new Module({ ...module, sections }), numberOfEditedObjects, errors };
     })
-    .filter(({ numberOfEditedObjects }) => numberOfEditedObjects > 0);
+    .filter(({ numberOfEditedObjects, errors }) => numberOfEditedObjects > 0 || errors.length > 0);
 }
 
 function getDraftModulesToUpdate(draftModules, updatedModuleIds, transform) {
   return draftModules
     .map((draftModule) => {
-      const { sections, numberOfEditedObjects } = transform(draftModule);
+      const { sections, numberOfEditedObjects, errors = [] } = transform(draftModule);
       const isDraftOfUpdatedModule = updatedModuleIds.includes(draftModule.moduleId);
       return {
         draftModule: new DraftModule({ ...draftModule, sections }),
         numberOfEditedObjects,
         isDraftOfUpdatedModule,
+        errors,
       };
     })
     .filter(({
       numberOfEditedObjects,
       isDraftOfUpdatedModule,
-    }) => numberOfEditedObjects > 0 || isDraftOfUpdatedModule);
+      errors,
+    }) => numberOfEditedObjects > 0 || isDraftOfUpdatedModule || errors.length > 0);
 }
 
 async function validateModules({ modulesToUpdate }) {
@@ -142,4 +151,10 @@ function countEditedObjects(modulesToUpdate) {
 
 function toLogSummary({ id, internalTitle, version }) {
   return { id, internalTitle, version };
+}
+
+function _getTransformationErrors({ modulesToUpdate, draftModulesToUpdate }) {
+  const modulesWithErrors = modulesToUpdate.flatMap((module) => module.errors);
+  const draftModulesWithErrors = draftModulesToUpdate.flatMap((draftModule) => draftModule.errors);
+  return [...modulesWithErrors, ...draftModulesWithErrors];
 }
