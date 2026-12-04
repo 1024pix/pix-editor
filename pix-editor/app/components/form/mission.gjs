@@ -326,7 +326,7 @@ export default class MissionForm extends Component {
       </div>
 
       <div class="page-actions">
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{@onFormCancelled}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@onFormCancelled}}>
           Annuler
         </PixButton>
         <PixButton @type="submit" @isDisabled={{not this.isFormValid}} @isLoading={{this.isSubmitting}}>

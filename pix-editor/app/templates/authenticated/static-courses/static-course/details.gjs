@@ -71,7 +71,7 @@ import Card from 'pixeditor/components/card';
             @triggerAction={{fn @controller.copyStaticCoursePreviewUrl @controller.model.staticCourse}}
             @iconBefore="copy"
             @plainIconBefore="far"
-            @backgroundColor="transparent-light"
+            @variant="secondary"
             @isBorderVisible={{true}}
             @isDisabled={{not @controller.model.staticCourse.isActive}}
           >
@@ -80,7 +80,7 @@ import Card from 'pixeditor/components/card';
           <PixButtonLink
             @href={{if @controller.model.staticCourse.isActive @controller.model.staticCourse.previewURL "#"}}
             target={{if @controller.model.staticCourse.isActive "_blank" "_self"}}
-            @backgroundColor="transparent-light"
+            @variant="secondary"
             @isBorderVisible={{true}}
             class="pix-button-link-with-icon"
             @isDisabled={{not @controller.model.staticCourse.isActive}}
@@ -153,11 +153,7 @@ import Card from 'pixeditor/components/card';
         </div>
       </Card>
       <div class="page-actions">
-        <PixButtonLink
-          @backgroundColor="transparent-light"
-          @route="authenticated.static-courses.list"
-          @isBorderVisible={{true}}
-        >
+        <PixButtonLink @variant="secondary" @route="authenticated.static-courses.list" @isBorderVisible={{true}}>
           Retour
         </PixButtonLink>
         <PixButtonLink
@@ -191,11 +187,7 @@ import Card from 'pixeditor/components/card';
       </p>
     </:content>
     <:footer>
-      <PixButton
-        @backgroundColor="transparent-light"
-        @isBorderVisible={{true}}
-        @triggerAction={{@controller.closeDeactivationModal}}
-      >
+      <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@controller.closeDeactivationModal}}>
         Non
       </PixButton>
       <PixButton @triggerAction={{@controller.deactivateStaticCourse}}>
@@ -217,11 +209,7 @@ import Card from 'pixeditor/components/card';
       </p>
     </:content>
     <:footer>
-      <PixButton
-        @backgroundColor="transparent-light"
-        @isBorderVisible={{true}}
-        @triggerAction={{@controller.closeReactivationModal}}
-      >
+      <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@controller.closeReactivationModal}}>
         Non
       </PixButton>
       <PixButton @triggerAction={{@controller.reactivateStaticCourse}}>

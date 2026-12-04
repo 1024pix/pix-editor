@@ -40,7 +40,7 @@ export default class TutorialPopIn extends Component {
         {{/if}}
       </:content>
       <:footer>
-        <PixButton @backgroundColor="transparent-light" @isBorderVisible={{true}} @triggerAction={{@close}}>
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@close}}>
           {{t "common.cancel"}}
         </PixButton>
         <PixButton

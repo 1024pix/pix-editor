@@ -162,12 +162,7 @@ export default class WhitelistedUrlForm extends Component {
         {{/each}}
       </div>
       <div class="page-actions">
-        <PixButton
-          @variant="secondary"
-          @backgroundColor="transparent-light"
-          @isBorderVisible={{true}}
-          @triggerAction={{@onFormCancelled}}
-        >
+        <PixButton @variant="secondary" @isBorderVisible={{true}} @triggerAction={{@onFormCancelled}}>
           {{@cancelButtonText}}
         </PixButton>
         <PixButton
