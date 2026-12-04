@@ -70,21 +70,21 @@ export default class LocalizedFramework extends Component {
           class="competence-overview-actions__fetch"
           @size="small"
           @isBorderVisible={{true}}
-          @variant="primary"
-          @loadingColor="grey"
-          @triggerAction={{this.save}}
-        >
-          Enregistrer
-        </PixButton>
-        <PixButton
-          class="competence-overview-actions__fetch"
-          @size="small"
-          @isBorderVisible={{true}}
           @variant="secondary"
           @loadingColor="grey"
           @triggerAction={{this.cancel}}
         >
           Annuler
+        </PixButton>
+        <PixButton
+          class="competence-overview-actions__fetch"
+          @size="small"
+          @isBorderVisible={{true}}
+          @variant="primary"
+          @loadingColor="grey"
+          @triggerAction={{this.save}}
+        >
+          Enregistrer
         </PixButton>
       </div>
       <div class="competence-overview-grid">
