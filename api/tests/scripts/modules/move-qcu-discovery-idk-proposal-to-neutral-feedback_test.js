@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { databaseBuilder, domainBuilder, knex } from '../../test-helper.js';
 import { MoveQcuDiscoveryIDontKnowProposalToNeutralFeedbackScript } from '../../../scripts/modules/move-qcu-discovery-idk-proposal-to-neutral-feedback.js';
@@ -97,6 +97,65 @@ describe('Acceptance | Script | MoveQcuDiscoveryIDontKnowProposalToNeutralFeedba
       { internalTitle: draftModuleWithNeutralFeedbackAndWithIdkProposal.internalTitle, version: '2.1', neutralFeedback: { diagnosis: '<p>Je suis neutre sur les mathématiques</p>' }, proposalContents: ['49.3', '52'] },
     ];
     expect(updatedDraftModules).toStrictEqual(expectedDraftModules);
+  });
+
+  describe('when the solution of a qcu-discovery is the "Je ne sais pas" proposal', () => {
+    it('throws an error, logs the errors and saves nothing', async () => {
+      // given
+      const user = domainBuilder.buildUser({ access: User.ROLES.ADMIN, trigram: 'BOT', apiKey: crypto.randomUUID() });
+      databaseBuilder.factory.buildUser(user);
+
+      const qcuDiscoveryWithIdkProposalAsSolution = {
+        id: crypto.randomUUID(),
+        type: 'qcu-discovery',
+        instruction: '<p>Combien fait 49 + 0.3 ?</p>',
+        hasShortProposals: true,
+        proposals: [
+          { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
+          { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
+          { id: '3', content: 'Je ne sais pas', feedback: { diagnosis: '<p>Je suis neutre sur les mathématiques</p>' } },
+        ],
+        solution: '3',
+      };
+      const moduleInError = _buildModule({ shortId: 'mod00001', element: qcuDiscoveryWithIdkProposalAsSolution });
+      const draftModuleInError = _buildDraftModuleLinkedToAModule({ module: moduleInError });
+      databaseBuilder.factory.buildModule(moduleInError);
+      databaseBuilder.factory.buildDraftModule(draftModuleInError);
+
+      const qcuDiscoveryWithoutNeutralFeedback = {
+        id: crypto.randomUUID(),
+        type: 'qcu-discovery',
+        instruction: '<p>Combien fait 49 + 0.3 ?</p>',
+        hasShortProposals: true,
+        proposals: [
+          { id: '1', content: '49.3', feedback: { diagnosis: '<p>Super calcul !</p>' } },
+          { id: '2', content: '52', feedback: { diagnosis: '<p>Pas du tout</p>' } },
+        ],
+        solution: '1',
+      };
+      const moduleToUpdate = _buildModule({ shortId: 'mod00002', element: qcuDiscoveryWithoutNeutralFeedback });
+      databaseBuilder.factory.buildModule(moduleToUpdate);
+
+      await databaseBuilder.commit();
+
+      const spiedLogger = { info: vi.fn(), error: vi.fn() };
+
+      // when
+      const execution = new MoveQcuDiscoveryIDontKnowProposalToNeutralFeedbackScript().handle({ options: { dryRun: false, userId: user.id }, logger: spiedLogger });
+
+      // then
+      await expect(execution).rejects.toThrow('Modules transformation failed.');
+      expect(spiedLogger.error.mock.calls).toStrictEqual([[`${qcuDiscoveryWithIdkProposalAsSolution.id}: La solution du QCU Discovery est la proposition "Je ne sais pas".`], [`${qcuDiscoveryWithIdkProposalAsSolution.id}: La solution du QCU Discovery est la proposition "Je ne sais pas".`]]);
+
+      const unchangedModules = await knex('modules').select('internalTitle', 'version', 'sections').orderBy('internalTitle');
+      expect(unchangedModules).toStrictEqual([
+        { internalTitle: moduleInError.internalTitle, version: '1.0', sections: moduleInError.sections },
+        { internalTitle: moduleToUpdate.internalTitle, version: '1.0', sections: moduleToUpdate.sections },
+      ]);
+
+      const unchangedDraftModules = await knex('draft-modules').select('version', 'sections');
+      expect(unchangedDraftModules).toStrictEqual([{ version: '1.1', sections: draftModuleInError.sections }]);
+    });
   });
 });
 
