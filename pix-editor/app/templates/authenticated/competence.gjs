@@ -18,6 +18,7 @@ import Sorting from 'pixeditor/components/pop-in/sorting';
     />
     {{#unless @controller.leftMaximized}}
       <CompetenceActions
+        @competenceId={{@controller.competence.id}}
         @section={{@controller.section}}
         @languageFilter={{@controller.languageFilter}}
         @view={{@controller.view}}

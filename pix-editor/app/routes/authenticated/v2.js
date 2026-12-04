@@ -26,11 +26,19 @@ export default class V2Route extends Route {
       }
       return;
     }
+    if (transition.to.name === 'authenticated.v2.localized-framework' && !isRefresh(transition)) return;
     const view = extractV1ViewFromTransition(transition);
     this.router.transitionTo('authenticated.competence.prototypes', competence_id, {
       queryParams: { languageFilter: locale, view },
     });
   }
+}
+
+function isRefresh(transition) {
+  return (
+    transition.from?.name === transition.to.name &&
+    transition.from.queryParams.locale === transition.to.queryParams.locale
+  );
 }
 
 // L'information sur la vue est au niveau de la route enfant

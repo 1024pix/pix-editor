@@ -47,12 +47,21 @@ export default class LocalizedFramework extends Component {
       }
     }
     await Promise.all(localizedFrameworkTubesToSave.map((localizedFramework) => localizedFramework.save()));
-    this.router.transitionTo('authenticated.v2.competence-overview', this.args.competence.id, 'challenges-production');
+    await this.goToCompetenceOverview();
   }
 
   @action
-  cancel() {
-    this.router.transitionTo('authenticated.v2.competence-overview', this.args.competence.id, 'challenges-production');
+  async cancel() {
+    await this.goToCompetenceOverview();
+  }
+
+  async goToCompetenceOverview() {
+    await this.router.transitionTo(
+      'authenticated.v2.competence-overview',
+      this.args.competence.id,
+      'challenges-production',
+    );
+    this.router.refresh('authenticated.v2');
   }
 
   @action

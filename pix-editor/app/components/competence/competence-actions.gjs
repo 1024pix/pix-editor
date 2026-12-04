@@ -1,5 +1,5 @@
-import { PixIcon, PixTooltip } from '@1024pix/nebulix-ember';
-import { fn } from '@ember/helper';
+import { PixButtonLink, PixIcon, PixTooltip } from '@1024pix/nebulix-ember';
+import { fn, hash } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
@@ -7,6 +7,11 @@ import { eq, or } from 'ember-truth-helpers';
 
 export default class CompetenceActions extends Component {
   @service config;
+  @service access;
+
+  get displayLocalizedFrameworkLink() {
+    return Boolean(this.args.languageFilter) && this.access.mayEditLocalized;
+  }
 
   get skillClass() {
     return this.args.section === 'skills' ? 'skill-mode ' : '';
@@ -112,7 +117,24 @@ export default class CompetenceActions extends Component {
           </div>
         {{/if}}
       {{/unless}}
-      <button class="ui button right item" {{on "click" (fn @refresh true)}} type="button">
+      {{#if this.displayLocalizedFrameworkLink}}
+        <div class="right item">
+          <PixButtonLink
+            @route="authenticated.v2.localized-framework"
+            @model={{@competenceId}}
+            @query={{hash locale=@languageFilter}}
+            @variant="secondary"
+            @size="small"
+          >
+            Cadre de traduction
+          </PixButtonLink>
+        </div>
+      {{/if}}
+      <button
+        class="ui button {{unless this.displayLocalizedFrameworkLink 'right'}} item"
+        {{on "click" (fn @refresh true)}}
+        type="button"
+      >
         <i class="sync alternate icon"></i>
         Actualiser
       </button>

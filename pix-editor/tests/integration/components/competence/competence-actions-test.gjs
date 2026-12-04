@@ -1,8 +1,11 @@
+import { render as renderScreen } from '@1024pix/ember-testing-library';
+import Service from '@ember/service';
 import { click, render } from '@ember/test-helpers';
 import CompetenceActions from 'pixeditor/components/competence/competence-actions';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
 
+import { EDITOR, READ_ONLY } from '../../../../app/services/access.js';
 import { setupIntlRenderingTest } from '../../../setup-intl-rendering';
 
 module('Integration | Component | competence/competence-actions', function (hooks) {
@@ -89,5 +92,93 @@ module('Integration | Component | competence/competence-actions', function (hook
     // then
 
     assert.dom(this.element.querySelector('.production')).hasText('En production');
+  });
+  module('localized framework link', function (hooks) {
+    hooks.beforeEach(function () {
+      this.owner.setupRouter();
+      this.refresh = sinon.stub();
+    });
+
+    function registerAccessLevel(owner, level) {
+      class Config extends Service {
+        accessLevel = level;
+      }
+      owner.register('service:config', Config);
+    }
+
+    module('when user may edit localized content', function (hooks) {
+      hooks.beforeEach(function () {
+        registerAccessLevel(this.owner, EDITOR);
+      });
+
+      test('it should display a link to the localized framework when a language is selected', async function (assert) {
+        // given
+        const self = this;
+
+        // when
+        const screen = await renderScreen(
+          <template>
+            <CompetenceActions
+              @competenceId="recCompetence1"
+              @section="challenges"
+              @languageFilter="nl"
+              @refresh={{self.refresh}}
+              @selectView={{self.selectView}}
+            />
+          </template>,
+        );
+
+        // then
+        const link = screen.getByRole('link', { name: 'Cadre de traduction' });
+        assert.dom(link).hasAttribute('href', '/v2/competences/recCompetence1/localized-framework?locale=nl');
+      });
+
+      test('it should not display the link when no language is selected', async function (assert) {
+        // given
+        const self = this;
+
+        // when
+        const screen = await renderScreen(
+          <template>
+            <CompetenceActions
+              @competenceId="recCompetence1"
+              @section="challenges"
+              @refresh={{self.refresh}}
+              @selectView={{self.selectView}}
+            />
+          </template>,
+        );
+
+        // then
+        assert.dom(screen.queryByRole('link', { name: 'Cadre de traduction' })).doesNotExist();
+      });
+    });
+
+    module('when user may not edit localized content', function (hooks) {
+      hooks.beforeEach(function () {
+        registerAccessLevel(this.owner, READ_ONLY);
+      });
+
+      test('it should not display the link', async function (assert) {
+        // given
+        const self = this;
+
+        // when
+        const screen = await renderScreen(
+          <template>
+            <CompetenceActions
+              @competenceId="recCompetence1"
+              @section="challenges"
+              @languageFilter="nl"
+              @refresh={{self.refresh}}
+              @selectView={{self.selectView}}
+            />
+          </template>,
+        );
+
+        // then
+        assert.dom(screen.queryByRole('link', { name: 'Cadre de traduction' })).doesNotExist();
+      });
+    });
   });
 });
