@@ -38,6 +38,11 @@ export default class CompetenceController extends Controller {
     return null;
   }
 
+  get localizedFrameworkTubes() {
+    if (this.section === 'challenges') return this.prototypesController.localizedFrameworkTubes;
+    return null;
+  }
+
   get displayGrid() {
     return this.section !== 'challenges' || this.view !== 'workbench-list';
   }

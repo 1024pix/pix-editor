@@ -30,6 +30,7 @@ import Sorting from 'pixeditor/components/pop-in/sorting';
           <CompetenceGrid
             @competence={{@controller.competence}}
             @competenceOverview={{@controller.competenceOverview}}
+            @localizedFrameworkTubes={{@controller.localizedFrameworkTubes}}
             @languageFilter={{@controller.languageFilter}}
             @section={{@controller.section}}
             @view={{@controller.view}}
