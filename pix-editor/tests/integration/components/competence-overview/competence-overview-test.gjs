@@ -74,6 +74,148 @@ module('Integration | Component | competence-overview | competence-overview', fu
     });
   });
 
+  module('empty grid messages', function (hooks) {
+    hooks.beforeEach(function () {
+      class Config extends Service {
+        accessLevel = EDITOR;
+      }
+      this.owner.register('service:config', Config);
+    });
+
+    module('when a locale is selected', function () {
+      module('when there are no thematic overviews', function (hooks) {
+        hooks.beforeEach(function () {
+          competenceOverview.thematicOverviews = [];
+        });
+
+        module('when there are no localized framework tubes', function () {
+          test('it should display the untranslatable warning', async function (assert) {
+            // given
+            const locale = 'nl';
+            const localizedFrameworkTubes = [];
+
+            // when
+            screen = await render(
+              <template>
+                <CompetenceOverview
+                  @competenceOverview={{competenceOverview}}
+                  @locale={{locale}}
+                  @localizedFrameworkTubes={{localizedFrameworkTubes}}
+                />
+              </template>,
+            );
+
+            // then
+            assert.dom(screen.getByText(/Aucun sujet de cette compétence n'est actuellement traduisible/)).exists();
+            assert.dom(screen.getByText('cadre de traduction')).exists();
+            assert.dom(screen.queryByText(/Aucun sujet en production/)).doesNotExist();
+          });
+        });
+
+        module('when all localized framework tubes have a max level of 0', function () {
+          test('it should display the untranslatable warning', async function (assert) {
+            // given
+            const locale = 'nl';
+            const localizedFrameworkTubes = [
+              { tubeId: 'tube1', locale, maxLevel: 0 },
+              { tubeId: 'tube2', locale, maxLevel: 0 },
+            ];
+
+            // when
+            screen = await render(
+              <template>
+                <CompetenceOverview
+                  @competenceOverview={{competenceOverview}}
+                  @locale={{locale}}
+                  @localizedFrameworkTubes={{localizedFrameworkTubes}}
+                />
+              </template>,
+            );
+
+            // then
+            assert.dom(screen.getByText(/Aucun sujet de cette compétence n'est actuellement traduisible/)).exists();
+            assert.dom(screen.queryByText(/Aucun sujet en production/)).doesNotExist();
+          });
+        });
+
+        module('when at least one localized framework tube has a max level above 0', function () {
+          test('it should display the nothing in production message', async function (assert) {
+            // given
+            const locale = 'nl';
+            const localizedFrameworkTubes = [
+              { tubeId: 'tube1', locale, maxLevel: 0 },
+              { tubeId: 'tube2', locale, maxLevel: 3 },
+            ];
+
+            // when
+            screen = await render(
+              <template>
+                <CompetenceOverview
+                  @competenceOverview={{competenceOverview}}
+                  @locale={{locale}}
+                  @localizedFrameworkTubes={{localizedFrameworkTubes}}
+                />
+              </template>,
+            );
+
+            // then
+            assert.dom(screen.getByText(/Aucun sujet en production/)).exists();
+            assert
+              .dom(screen.queryByText(/Aucun sujet de cette compétence n'est actuellement traduisible/))
+              .doesNotExist();
+          });
+        });
+      });
+
+      module('when there are thematic overviews', function () {
+        test('it should display the grid without messages', async function (assert) {
+          // given
+          const locale = 'nl';
+          const localizedFrameworkTubes = [{ tubeId: 'tube1', locale, maxLevel: 3 }];
+
+          // when
+          screen = await render(
+            <template>
+              <CompetenceOverview
+                @competenceOverview={{competenceOverview}}
+                @locale={{locale}}
+                @localizedFrameworkTubes={{localizedFrameworkTubes}}
+              />
+            </template>,
+          );
+
+          // then
+          assert.dom(screen.getByRole('heading', { name: 'thematic name' })).exists();
+          assert
+            .dom(screen.queryByText(/Aucun sujet de cette compétence n'est actuellement traduisible/))
+            .doesNotExist();
+          assert.dom(screen.queryByText(/Aucun sujet en production/)).doesNotExist();
+        });
+      });
+    });
+
+    module('when no locale is selected', function () {
+      module('when there are no thematic overviews', function () {
+        test('it should not display any message', async function (assert) {
+          // given
+          competenceOverview.thematicOverviews = [];
+          const locale = undefined;
+
+          // when
+          screen = await render(
+            <template><CompetenceOverview @competenceOverview={{competenceOverview}} @locale={{locale}} /></template>,
+          );
+
+          // then
+          assert
+            .dom(screen.queryByText(/Aucun sujet de cette compétence n'est actuellement traduisible/))
+            .doesNotExist();
+          assert.dom(screen.queryByText(/Aucun sujet en production/)).doesNotExist();
+        });
+      });
+    });
+  });
+
   [
     ['READ_PIX_ONLY', READ_PIX_ONLY],
     ['READ_ONLY', READ_ONLY],
