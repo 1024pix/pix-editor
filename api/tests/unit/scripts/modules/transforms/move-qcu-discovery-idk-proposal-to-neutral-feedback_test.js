@@ -123,7 +123,14 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
       it.each([
         ['Je ne sais pas.'],
         [' Je ne sais pas '],
-      ])('handles it', async (contentProposal) => {
+        ['Je ne sais\u00a0pas'],
+        ['<p>Je ne sais pas</p>'],
+        ['<p><strong>Je ne sais pas.</strong></p>'],
+        ['<p>Je ne sais&nbsp;pas</p>'],
+        ['<p>Je ne sais pas.<br></p>'],
+        ['<p>😕 Je ne sais pas.</p>'],
+        ['<p><strong></strong>Je ne sais pas.<br></p>'],
+      ])('handles "%s"', async (contentProposal) => {
         // given
         const qcuDiscovery = {
           id: 'qcu-discovery-1',
@@ -157,6 +164,27 @@ describe('Unit | Scripts | Modules | Transforms | move-qcu-discovery-idk-proposa
         // then
         expect(numberOfEditedObjects).toBe(1);
         expect(sections[0].grains[0].components[0].element.neutralFeedback).toStrictEqual({ diagnosis: '<p>je suis neutre sur les mathématiques</p>' });
+      });
+    });
+
+    describe('when a proposal contains "Je ne sais pas" with other words', () => {
+      it.each([
+        ['Je ne sais pas compter'],
+        ['<p>Je ne sais pas, mais 52 ?</p>'],
+        ['<p>Je n’utilise pas du tout l’IA générative dans mon travail&nbsp;: je ne sais pas comment l’intégrer ou je ne souhaite pas l’utiliser.</p>'],
+      ])('does not consider "%s" as a "Je ne sais pas" proposal', (contentProposal) => {
+        // given
+        const qcuDiscovery = _buildQcuDiscoveryElement({ neutralProposal: { id: '3', content: contentProposal, feedback: { diagnosis: '<p>Pas neutre</p>' } } });
+        const module = _buildModule({ qcuDiscovery });
+        const moduleToUpdate = domainBuilder.buildModule(module);
+
+        // when
+        const { sections } = moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(moduleToUpdate);
+
+        // then
+        const element = sections[0].grains[0].components[0].element;
+        expect(element.proposals).toHaveLength(3);
+        expect(element.neutralFeedback).toStrictEqual({ diagnosis: '' });
       });
     });
 
