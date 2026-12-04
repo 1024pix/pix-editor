@@ -1,4 +1,4 @@
-import { PixButton, PixButtonLink, PixNotificationAlert } from '@1024pix/nebulix-ember';
+import { PixButton, PixButtonLink } from '@1024pix/nebulix-ember';
 import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
@@ -9,6 +9,7 @@ import { tracked } from '@glimmer/tracking';
 import { eq } from 'ember-truth-helpers';
 
 import CompetenceOverviewSkill from './competence-overview-skill';
+import EmptyCompetenceOverview from './empty-competence-overview';
 
 export default class CompetenceOverview extends Component {
   @service access;
@@ -27,12 +28,6 @@ export default class CompetenceOverview extends Component {
     if (!this.args.locale) return true;
     const areThereThematicOverviews = this.args.competenceOverview.thematicOverviews.length !== 0;
     return areThereThematicOverviews;
-  }
-
-  get isCompetenceUntranslatable() {
-    if (!this.args.locale) return false;
-    const lfts = this.args.localizedFrameworkTubes ?? [];
-    return lfts.every(({ maxLevel }) => maxLevel === 0);
   }
 
   @action
@@ -134,18 +129,12 @@ export default class CompetenceOverview extends Component {
             </div>
           {{/each}}
         </div>
-      {{else if this.isCompetenceUntranslatable}}
-        <PixNotificationAlert @withIcon={{true}} @type="warning">
-          Aucun sujet de cette compétence n'est actuellement traduisible. Vérifiez les paramètres du
-          <PixButtonLink @variant="tertiary" @route="authenticated.v2.localized-framework" style="display: inline;">
-            cadre de traduction
-          </PixButtonLink>.
-        </PixNotificationAlert>
       {{else}}
-        <PixNotificationAlert @withIcon={{true}} @type="info">
-          Aucun sujet en production. Vérifiez qu'il existe bien une épreuve de statut "validé qualité" sur cette
-          compétence
-        </PixNotificationAlert>
+        <EmptyCompetenceOverview
+          @competenceId={{@competenceId}}
+          @locale={{@locale}}
+          @localizedFrameworkTubes={{@localizedFrameworkTubes}}
+        />
       {{/if}}
       <div class="competence-overview-footer">
         {{#if @locale}}

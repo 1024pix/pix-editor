@@ -24,6 +24,7 @@ export default class CompetenceOverviewRoute extends Route {
 
     return {
       competenceOverview,
+      competenceId: competence.id,
       locale,
       localizedFrameworkTubes,
     };
