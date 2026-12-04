@@ -1,4 +1,4 @@
-import { PixButton, PixButtonLink } from '@1024pix/nebulix-ember';
+import { PixButton, PixButtonLink, PixNotificationAlert } from '@1024pix/nebulix-ember';
 import { hash } from '@ember/helper';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
@@ -25,9 +25,14 @@ export default class CompetenceOverview extends Component {
 
   get canDisplayGrid() {
     if (!this.args.locale) return true;
-    const areThereLocalizedFrameworkTubes = this.args.localizedFrameworkTubes?.length !== 0;
     const areThereThematicOverviews = this.args.competenceOverview.thematicOverviews.length !== 0;
-    return areThereLocalizedFrameworkTubes || areThereThematicOverviews;
+    return areThereThematicOverviews;
+  }
+
+  get isCompetenceUntranslatable() {
+    if (!this.args.locale) return false;
+    const lfts = this.args.localizedFrameworkTubes ?? [];
+    return lfts.every(({ maxLevel }) => maxLevel === 0);
   }
 
   @action
@@ -129,18 +134,18 @@ export default class CompetenceOverview extends Component {
             </div>
           {{/each}}
         </div>
+      {{else if this.isCompetenceUntranslatable}}
+        <PixNotificationAlert @withIcon={{true}} @type="warning">
+          Aucun sujet de cette compétence n'est actuellement traduisible. Vérifiez les paramètres du
+          <PixButtonLink @variant="tertiary" @route="authenticated.v2.localized-framework" style="display: inline;">
+            cadre de traduction
+          </PixButtonLink>.
+        </PixNotificationAlert>
       {{else}}
-        <p>
-          Si vous voyez ce message :
-        </p>
-        <ul>
-          <li>
-            Vérifiez qu'un cadre de traduction a bien été créé,
-          </li>
-          <li>
-            Ou qu'il y a bien au moins une épreuve de type validé qualité sur cette compétence
-          </li>
-        </ul>
+        <PixNotificationAlert @withIcon={{true}} @type="info">
+          Aucun sujet en production. Vérifiez qu'il existe bien une épreuve de statut "validé qualité" sur cette
+          compétence
+        </PixNotificationAlert>
       {{/if}}
       <div class="competence-overview-footer">
         {{#if @locale}}
