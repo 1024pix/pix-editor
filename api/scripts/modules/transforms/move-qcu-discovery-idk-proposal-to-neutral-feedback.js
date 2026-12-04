@@ -1,6 +1,7 @@
 import { getElements } from '../helpers/get-elements.js';
 
-const I_DONT_KNOW_REGEX = /^\s*Je ne sais pas\.?\s*$/;
+// Matches "Je ne sais pas", optionally preceded by an emoji (e.g. "😕 Je ne sais pas.") and followed by a punctuation mark.
+const I_DONT_KNOW_REGEX = /^(?:\p{Extended_Pictographic}\uFE0F?\s*)?je ne sais pas\s*[.!…]?$/iu;
 
 /**
  * For every qcu-discovery element of the module:
@@ -21,7 +22,7 @@ export function moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(module) {
   let numberOfEditedObjects = 0;
   const errors = [];
   for (const qcuDiscovery of qcuDiscoveryElements) {
-    const iDontKnowProposal = qcuDiscovery.proposals.find((proposal) => I_DONT_KNOW_REGEX.test(proposal.content));
+    const iDontKnowProposal = qcuDiscovery.proposals.find(isIDontKnowProposal);
 
     if (iDontKnowProposal) {
       if (isTheSolution({ proposalId: iDontKnowProposal.id, solution: qcuDiscovery.solution })) {
@@ -40,6 +41,18 @@ export function moveQcuDiscoveryIDontKnowProposalToNeutralFeedback(module) {
   }
 
   return { sections, numberOfEditedObjects, errors };
+}
+
+function isIDontKnowProposal(proposal) {
+  return I_DONT_KNOW_REGEX.test(normalizeProposalContent(proposal.content));
+}
+
+// Proposals may contain HTML (when hasShortProposals is false) and non-breaking spaces.
+function normalizeProposalContent(content) {
+  return content
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;|\u00a0/g, ' ')
+    .trim();
 }
 
 function isQcuDiscoveryElement(element) {
