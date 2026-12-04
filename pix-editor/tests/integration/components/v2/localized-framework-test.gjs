@@ -8,28 +8,29 @@ import { setupIntlRenderingTest } from '../../../setup-intl-rendering';
 module('Integration | Component | v2/localized-framework', function (hooks) {
   setupIntlRenderingTest(hooks);
 
-  let screen;
-  hooks.beforeEach(async function () {
-    const tubeId = 'tubeId1';
-    const competence = {
-      id: 'competenceId1',
-      sortedThemes: [
-        {
-          name: 'ma thematique',
-          tubes: [
-            {
-              id: tubeId,
-              name: '@tubeName',
-            },
-          ],
-        },
-      ],
-    };
-    const locale = 'nl';
+  const tubeId = 'tubeId1';
+  const competence = {
+    id: 'competenceId1',
+    sortedThemes: [
+      {
+        name: 'ma thematique',
+        tubes: [
+          {
+            id: tubeId,
+            name: '@tubeName',
+          },
+        ],
+      },
+    ],
+  };
+  const locale = 'nl';
+
+  test('it should display a tube without localized framework tube as untranslatable', async function (assert) {
+    // given
     const localizedFrameworkTubes = [];
 
     // when
-    screen = await render(
+    const screen = await render(
       <template>
         <LocalizedFramework
           @competence={{competence}}
@@ -38,31 +39,50 @@ module('Integration | Component | v2/localized-framework', function (hooks) {
         />
       </template>,
     );
-  });
-
-  module('it should warn', function () {
-    test('if max-level is out of range', async function (assert) {
-      // when
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), '30');
-
-      // then
-      assert.dom(screen.getByText('la valeur doit être comprise entre 0 et 8')).exists();
-    });
-
-    test('if max-level is not a number', async function (assert) {
-      // when
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 'george');
-
-      // then
-      assert.dom(screen.getByText('la valeur doit être comprise entre 0 et 8')).exists();
-    });
-  });
-
-  test('save action should be disabled if form is not valid', async function (assert) {
-    // when
-    await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 'george');
 
     // then
-    assert.dom(screen.getByRole('button', { name: 'Enregistrer' })).hasAttribute('aria-disabled', 'true');
+    const slider = screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' });
+    assert.dom(slider).hasValue('0');
+    assert.dom(slider).hasAttribute('aria-valuetext', 'Non traduisible');
+  });
+
+  test('it should display the max level of an existing localized framework tube', async function (assert) {
+    // given
+    const localizedFrameworkTubes = [{ tubeId, locale, maxLevel: 4 }];
+
+    // when
+    const screen = await render(
+      <template>
+        <LocalizedFramework
+          @competence={{competence}}
+          @locale={{locale}}
+          @localizedFrameworkTubes={{localizedFrameworkTubes}}
+        />
+      </template>,
+    );
+
+    // then
+    assert.dom(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' })).hasValue('4');
+  });
+
+  test('it should display the new max level when the slider is moved', async function (assert) {
+    // given
+    const localizedFrameworkTubes = [{ tubeId, locale, maxLevel: 4 }];
+    const screen = await render(
+      <template>
+        <LocalizedFramework
+          @competence={{competence}}
+          @locale={{locale}}
+          @localizedFrameworkTubes={{localizedFrameworkTubes}}
+        />
+      </template>,
+    );
+
+    // when
+    await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), '6');
+
+    // then
+    const slider = screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' });
+    assert.dom(slider).hasAttribute('aria-valuetext', 'Niveau 6 sur 8');
   });
 });

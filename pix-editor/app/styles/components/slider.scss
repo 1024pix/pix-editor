@@ -1,0 +1,119 @@
+@use 'pix-design-tokens/shadows' as *;
+@use 'pix-design-tokens/typography';
+
+.slider {
+  --thumb-width: 2.25rem;
+  --track-inset: 4px;
+
+  position: relative;
+
+  &__track {
+    position: relative;
+    height: 2rem;
+    background: rgba(var(--pix-neutral-900-inline), 0.1);
+    border-radius: 1rem;
+  }
+
+  &__ticks {
+    position: absolute;
+    inset: var(--track-inset);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: calc(var(--thumb-width) / 2);
+  }
+
+  &__tick {
+    width: 4px;
+    height: 4px;
+    background: var(--pix-primary-100);
+    border-radius: 50%;
+  }
+
+  &__fill {
+    position: absolute;
+    top: var(--track-inset);
+    bottom: var(--track-inset);
+    left: var(--track-inset);
+    width: calc(
+      var(--thumb-width) + (100% - 2 * var(--track-inset) - var(--thumb-width)) * var(--value-ratio)
+    );
+    background: var(--pix-primary-300);
+    border-radius: 0.75rem;
+    transition: width 0.15s ease-out;
+  }
+
+  &__thumb {
+    @extend %pix-body-s;
+    @extend %pix-shadow-sm;
+
+    position: absolute;
+    top: 50%;
+    left: calc(
+      var(--track-inset) + (100% - 2 * var(--track-inset) - var(--thumb-width)) * var(--value-ratio)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--thumb-width);
+    height: var(--thumb-width);
+    color: var(--pix-primary-700);
+    font-weight: var(--pix-font-bold);
+    background: var(--pix-neutral-0);
+    border: 3px solid var(--pix-primary-300);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition:
+      left 0.15s ease-out,
+      transform 0.1s ease-out;
+  }
+
+  &__input {
+    position: absolute;
+    top: 50%;
+    left: var(--track-inset);
+    width: calc(100% - 2 * var(--track-inset));
+    height: var(--thumb-width);
+    margin: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-thumb {
+      width: var(--thumb-width);
+      height: var(--thumb-width);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: var(--thumb-width);
+      height: var(--thumb-width);
+      border: none;
+    }
+  }
+
+  &:has(&__input:focus-visible) &__thumb {
+    outline: 2px solid var(--pix-primary-500);
+    outline-offset: 2px;
+  }
+
+  &:hover &__thumb {
+    @extend %pix-shadow-default;
+  }
+
+  &:has(&__input:active) &__thumb {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &--dragging &__fill,
+  &--dragging &__thumb {
+    transition: none;
+  }
+
+  &--at-minimum &__thumb {
+    color: var(--pix-neutral-800);
+    border-color: var(--pix-neutral-500);
+  }
+}
