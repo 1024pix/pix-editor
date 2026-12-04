@@ -196,6 +196,14 @@ export default class ChallengeModel extends Model {
     return '';
   }
 
+  get tagStatusColor() {
+    if (this.isValidated) return 'success';
+    if (this.isDraft) return 'blue-light';
+    if (this.isArchived) return 'neutral';
+    if (this.isObsolete) return 'error';
+    return 'white';
+  }
+
   get computedStatus() {
     if (this.isQualityOk && this.isValidated) {
       return 'validé qualité';

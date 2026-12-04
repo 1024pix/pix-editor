@@ -1,0 +1,13 @@
+@use 'pix-design-tokens/typography';
+
+.prototype-single {
+  &__updated-at {
+    color: var(--pix-neutral-0);
+    background-color: var(--pix-neutral-800);
+    padding: var(--pix-spacing-1x);
+    border-radius: 8px;
+
+
+    @extend %pix-body-s;
+  }
+}

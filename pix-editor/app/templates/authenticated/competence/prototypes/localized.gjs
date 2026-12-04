@@ -9,7 +9,6 @@ import convertLanguageAsFlag from 'pixeditor/helpers/convert-language-as-flag';
 import scrollTop from 'pixeditor/modifiers/scroll-top';
 <template>
   <ChallengeHeader
-    @class=""
     @maximized={{@controller.maximized}}
     @minimize={{@controller.minimize}}
     @maximize={{@controller.maximize}}

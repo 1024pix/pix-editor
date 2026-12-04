@@ -1,4 +1,4 @@
-import { PixIconButton } from '@1024pix/nebulix-ember';
+import { PixIcon, PixIconButton, PixTag, PixTooltip } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import formatDate from 'ember-intl/helpers/format-date';
@@ -15,7 +15,6 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
 
 <template>
   <ChallengeHeader
-    @class={{@controller.challenge.statusCSS}}
     @maximized={{@controller.maximized}}
     @minimize={{@controller.minimize}}
     @maximize={{@controller.maximize}}
@@ -23,18 +22,26 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
   >
     <:actions>
       {{#if @controller.mayAccessLog}}
-        <button class="ui button icon item" {{on "click" @controller.challengeLog}} type="button"><i
-            class="icon window chat"
-          ></i></button>
+        <PixIconButton
+          @iconName="chat"
+          @ariaLabel="Journal"
+          @plainIcon="true"
+          @triggerAction={{@controller.challengeLog}}
+        />
       {{/if}}
       {{#unless @controller.edition}}
         {{#if @controller.mayHaveDifferentChallengeVersions}}
-          <button
-            class="ui button icon item"
-            {{on "click" @controller.showVersions}}
-            type="button"
-            title="Afficher les différentes versions d'épreuves"
-          ><i class="clone icon"></i>&nbsp;v{{@controller.challenge.version}}</button>
+          <PixTooltip @id="check-challenge-versions-tooltip" @position="top-right" @isInline={{true}}>
+            <:triggerElement>
+              <PixIconButton
+                aria-labelledby="check-challenge-versions-tooltip"
+                @iconName="copy"
+                @plainIcon="true"
+                @triggerAction={{@controller.showVersions}}
+              />
+            </:triggerElement>
+            <:tooltip>Afficher les différentes versions d'épreuves (v{{@controller.challenge.version}})</:tooltip>
+          </PixTooltip>
         {{/if}}
         {{#if @controller.shouldDisplayStatusActionsMenu}}
           <div class="challenge-status-actions" id={{@controller.challengeStatusActionsId}}>
@@ -46,32 +53,40 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
               {{on "focusout" @controller.hideStatusActionMenu}}
             />
             {{#if @controller.isStatusActionMenuOpen}}
-              <div class="challenge-status-actions__menu">
+              <ul class="challenge-status-actions__menu">
                 {{#if @controller.mayValidate}}
-                  <button class="ui button validate item" {{on "click" @controller.validate}} type="button">
-                    <i class="checkmark icon"></i>
-                    {{t "common.validate"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.validate}} type="button">
+                      <PixIcon @name="check" @ariaHidden={{true}} />
+                      {{t "common.validate"}}
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayValidateQuality}}
-                  <button class="ui button validate item" {{on "click" @controller.validateQuality}} type="button">
-                    <i class="checkmark icon"></i>
-                    Valider qualité
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.validateQuality}} type="button">
+                      <PixIcon @name="doneAll" @ariaHidden={{true}} />
+                      Valider qualité
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayArchive}}
-                  <button class="ui button archive item" {{on "click" @controller.archive}} type="button">
-                    <i class="archive icon"></i>
-                    {{t "competence.prototypes.archive"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.archive}} type="button">
+                      <PixIcon @name="inventory" @plainIcon="true" @ariaHidden={{true}} />
+                      {{t "competence.prototypes.archive"}}
+                    </button>
+                  </li>
                 {{/if}}
                 {{#if @controller.mayObsolete}}
-                  <button class="ui button archive item" {{on "click" @controller.obsolete}} type="button">
-                    <i class="trash alternate icon"></i>
-                    {{t "competence.prototypes.obsolete"}}
-                  </button>
+                  <li>
+                    <button {{on "click" @controller.obsolete}} type="button">
+                      <PixIcon @name="delete" @plainIcon="true" @ariaHidden={{true}} />
+                      {{t "competence.prototypes.obsolete"}}
+                    </button>
+                  </li>
                 {{/if}}
-              </div>
+              </ul>
             {{/if}}
           </div>
         {{/if}}
@@ -89,10 +104,10 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
       <div class={{if @controller.creation " creation" ""}}>
         {{@controller.challengeTitle}}
       </div>
-      <div class="ui circular label {{@controller.challenge.statusCSS}}">{{@controller.challenge.computedStatus}}</div>
+      <PixTag @color={{@controller.challenge.tagStatusColor}}>{{@controller.challenge.computedStatus}}</PixTag>
       {{#unless @controller.challenge.isNew}}
         <time
-          class="ui colored label"
+          class="prototype-single__updated-at"
           title="Dernière modification"
           datetime="{{@controller.lastUpdatedAtISO}}"
         >{{formatDate @controller.challenge.updatedAt}}</time>
