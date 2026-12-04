@@ -193,6 +193,41 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
       });
     });
 
+    describe('valid', function() {
+      it('should convert Joi.string.valid() with a single value to a readOnly JSON Schema with default', function() {
+        const joiSchema = Joi.string().valid('qcm');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema).to.deep.equal({
+          type: 'string',
+          format: null,
+          enum: ['qcm'],
+          default: 'qcm',
+          readOnly: true,
+          minLength: 1,
+          options: null,
+        });
+      });
+
+      it('should convert Joi.string.valid() with several values to JSON Schema with enum and no readOnly', function() {
+        const joiSchema = Joi.string().valid('text', 'number');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema).to.deep.equal({
+          type: 'string',
+          format: null,
+          enum: ['text', 'number'],
+          minLength: 1,
+          options: null,
+        });
+      });
+
+      it('should not set readOnly when Joi.string allow empty string', function() {
+        const joiSchema = Joi.string().valid('qcm').allow('');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema.readOnly).to.be.undefined;
+        expect(jsonSchema.default).to.be.undefined;
+      });
+    });
+
     describe('external', function() {
       describe('htmlValidation', function() {
         it('should convert Joi.string.external(htmlValidation) to JSON Schema with format jodit', function() {
@@ -447,6 +482,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
               properties: {
                 sport: {
                   enum: ['handball'],
+                  default: 'handball',
+                  readOnly: true,
                   type: 'string',
                   format: null,
                   minLength: 1,
@@ -468,6 +505,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
               properties: {
                 sport: {
                   enum: ['volleyball'],
+                  default: 'volleyball',
+                  readOnly: true,
                   type: 'string',
                   format: null,
                   minLength: 1,
@@ -518,6 +557,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
               properties: {
                 type: {
                   enum: ['handball'],
+                  default: 'handball',
+                  readOnly: true,
                   type: 'string',
                   format: null,
                   minLength: 1,
@@ -539,6 +580,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
               properties: {
                 type: {
                   enum: ['volleyball'],
+                  default: 'volleyball',
+                  readOnly: true,
                   type: 'string',
                   format: null,
                   minLength: 1,
@@ -589,6 +632,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
                   properties: {
                     a: {
                       enum: ['a'],
+                      default: 'a',
+                      readOnly: true,
                       type: 'string',
                       format: null,
                       minLength: 1,
@@ -604,6 +649,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
                   properties: {
                     b: {
                       enum: ['b'],
+                      default: 'b',
+                      readOnly: true,
                       type: 'string',
                       format: null,
                       minLength: 1,
@@ -649,6 +696,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
             properties: {
               type: {
                 enum: ['qcu'],
+                default: 'qcu',
+                readOnly: true,
                 format: null,
                 minLength: 1,
                 type: 'string',
@@ -666,6 +715,8 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
               properties: {
                 type: {
                   enum: ['qcu'],
+                  default: 'qcu',
+                  readOnly: true,
                   format: null,
                   minLength: 1,
                   type: 'string',

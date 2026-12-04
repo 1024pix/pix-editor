@@ -101,6 +101,14 @@ function convertString(joiStringDescribedSchema) {
     if (enumValues.length > 0) {
       jsonSchema.enum = enumValues;
     }
+
+    const isEnumWithOnlyOneValidValue
+      = hasFlag(joiStringDescribedSchema.flags, 'only', true) && enumValues.length === 1 && !allowsEmptyString;
+
+    if (isEnumWithOnlyOneValidValue) {
+      jsonSchema.default = enumValues[0];
+      jsonSchema.readOnly = true;
+    }
   }
 
   const processedSchema = handleNonStandardStringProperties(joiStringDescribedSchema, jsonSchema);
