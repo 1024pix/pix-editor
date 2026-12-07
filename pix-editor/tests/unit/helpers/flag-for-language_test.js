@@ -18,6 +18,14 @@ module('Unit | Helpers | flag for language', function () {
     assert.strictEqual(result, '🇫🇷');
   });
 
+  test('it should return the expected flag emoji for language "en-us"', function (assert) {
+    // when
+    const result = flagForLanguage(['en-us']);
+
+    // then
+    assert.strictEqual(result, '🇺🇸');
+  });
+
   test('it should return the expected flag emoji for language "es"', function (assert) {
     // when
     const result = flagForLanguage(['es']);

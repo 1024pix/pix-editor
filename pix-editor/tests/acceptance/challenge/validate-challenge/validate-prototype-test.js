@@ -254,7 +254,7 @@ module('Acceptance | Validate-Challenge', function (hooks) {
       // when
       const screen = await visit(`/competence/${competence.id}/prototypes/${validatedPrototype.id}`);
 
-      await click(screen.getByTitle("Afficher les différentes versions d'épreuves"));
+      await click(screen.getByRole('button', { name: /Afficher les différentes versions d'épreuves/ }));
       await click(screen.getByText('name v.2'));
 
       await click(await screen.findByRole('cell', { name: 'proposé' }));
