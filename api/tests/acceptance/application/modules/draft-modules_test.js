@@ -767,6 +767,7 @@ describe('Acceptance | Route | draft-modules', () => {
             glossary: draftModule.glossary,
             url: `${config.pixApp.production.baseUrlFr}/modules/${draftModule.shortId}/${draftModule.slug}`,
             'preview-url': `${config.pixApp.production.baseUrlFr}/modules/preview/${draftModule.shortId}/${draftModule.slug}`,
+            'updated-at': expect.any(Date),
           },
           relationships: { 'draft-module': { data: null } },
         },

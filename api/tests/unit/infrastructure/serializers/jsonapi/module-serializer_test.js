@@ -9,7 +9,7 @@ describe('Unit | Serializer | JSONAPI | module-serializer', () => {
   describe('#serialize', () => {
     it('serializes a Module model to a module payload', () => {
       // given
-      const module = domainBuilder.buildModuleForConsultation({ draftModuleId: 'pouet', publishedBy: 'Coco' });
+      const module = domainBuilder.buildModuleForConsultation({ draftModuleId: 'pouet', publishedBy: 'Coco', updatedAt: new Date('2026-12-07T10:00:00Z') });
       const expectedPayload = {
         data: {
           type: 'modules',
@@ -27,6 +27,7 @@ describe('Unit | Serializer | JSONAPI | module-serializer', () => {
             url: `${config.pixApp.production.baseUrlFr}/modules/${module.shortId}/${module.slug}`,
             'preview-url': `${config.pixApp.production.baseUrlFr}/modules/preview/${module.shortId}/${module.slug}`,
             'published-by': 'Coco',
+            'updated-at': new Date('2026-12-07T10:00:00Z'),
           },
           relationships: {
             'draft-module': {
