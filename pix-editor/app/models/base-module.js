@@ -24,6 +24,7 @@ export default class BaseModule extends Model {
   @attr glossary;
   @attr url;
   @attr previewUrl;
+  @attr updatedAt;
 
   get visibilityForDisplay() {
     return visibilityForDisplay[this.visibility] ?? this.visibility;
