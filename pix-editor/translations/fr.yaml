@@ -133,7 +133,9 @@ modules:
     title: Modules
   production-module:
     information-tag: en production
-    published-by: Publié par {publishedBy}
+    publication: Publié
+    published-by: par {publishedBy}
+    date: le
   workbench:
     title: Modules
 prototype:

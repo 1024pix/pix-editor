@@ -15,7 +15,12 @@ module('Acceptance | Modules | Production Module', function (hooks) {
     this.server.create('user', { trigram: 'ABC' });
 
     id = crypto.randomUUID();
-    const module = this.server.create('module', { id, internalTitle: 'MON_BEAU_MODULE', publishedBy: 'XYZ' });
+    const module = this.server.create('module', {
+      id,
+      internalTitle: 'MON_BEAU_MODULE',
+      publishedBy: 'XYZ',
+      updatedAt: new Date(2026, 11, 7, 9, 5),
+    });
     this.server.create('draft-module', { id, module, internalTitle: 'MON_BEAU_MODULE' });
 
     return authenticateSession();
@@ -46,7 +51,7 @@ module('Acceptance | Modules | Production Module', function (hooks) {
       assert.strictEqual(currentURL(), `/modules/production/${id}`);
       assert.dom(screen.getByRole('heading', { name: 'MON_BEAU_MODULE' })).exists();
       assert.dom(screen.getByText('● en production')).exists();
-      assert.dom(screen.getByText('Publié par XYZ')).exists();
+      assert.dom(screen.getByText('Publié par XYZ le 07/12/2026 à 09:05')).exists();
 
       // WORKAROUND: let some time for monaco-editor to settle
       await new Promise((resolve) => setTimeout(resolve, 100));
