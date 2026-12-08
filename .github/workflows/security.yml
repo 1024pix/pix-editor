@@ -12,9 +12,6 @@ on:
 
 permissions: {}
 
-env:
-  DEPENDENCYTRACK_DISABLED: ${{ vars.DEPENDENCYTRACK_DISABLED }}
-
 jobs:
   gate: # runs only on selected labels
     runs-on: ubuntu-latest
@@ -24,7 +21,6 @@ jobs:
       || github.event.label.name == 'deptrack-reload'
     steps:
       - run: echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
-      - if: env.DEPENDENCYTRACK_DISABLED == 'true'
         run: echo "::notice::Dependency-Track upload disabled by DEPENDENCYTRACK_DISABLED variable"
 
   check_risk_score_front:
@@ -42,7 +38,6 @@ jobs:
 
       - name: Generates Front app SBoM and upload to OWASP DTrack
         id: riskscoreFront
-        if: env.DEPENDENCYTRACK_DISABLED != 'true'
         uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
@@ -67,7 +62,6 @@ jobs:
 
       - name: Generates API SBoM and upload to OWASP DTrack
         id: riskscoreAPI
-        if: env.DEPENDENCYTRACK_DISABLED != 'true'
         uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
@@ -92,7 +86,6 @@ jobs:
 
       - name: Generates Challenge-Parser SBoM and upload to OWASP DTrack
         id: riskscoreChallengeParser
-        if: env.DEPENDENCYTRACK_DISABLED != 'true'
         uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
@@ -151,6 +144,7 @@ jobs:
             --body-file "$RUNNER_TEMP/body.md"
 
       - name: Fail on policy violation
+        if: vars.DEPENDENCYTRACK_DISABLED != 'true'
         env:
           STATUS: ${{ needs.fetch_results.outputs.status }}
         run: |
