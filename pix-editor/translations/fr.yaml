@@ -116,7 +116,9 @@ modules:
   draft-module:
     information-tag: brouillon
     edit: Modifier
-    last-modified-at: Dernière modification le {modifiedDate}
+    date: le
+    modifiedBy: par {modifiedBy}
+    last-modification: Dernière modification
     validation-success: Validation en succès
     validation-failure: Validation en échec
     diff:
