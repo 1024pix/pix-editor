@@ -52,6 +52,26 @@ module('Acceptance | Modules | Production Module', function (hooks) {
     });
   });
 
+  module('when user clicks on "Dupliquer"', function () {
+    test('redirects to the duplicated draft module details page', async function (assert) {
+      // given
+      const screen = await visit(`/modules/production/${id}`);
+      await waitForMonacoEditorToSettle();
+
+      // when
+      await click(screen.getByRole('button', { name: 'Dupliquer le module "MON_BEAU_MODULE"' }));
+
+      // then
+      const duplicatedDraftModule = this.server.schema.draftModules.findBy({
+        internalTitle: '[Copie] MON_BEAU_MODULE',
+      });
+      assert.strictEqual(currentURL(), `/modules/workbench/${duplicatedDraftModule.id}`);
+      assert.dom(screen.getByRole('heading', { name: '[Copie] MON_BEAU_MODULE' })).exists();
+
+      await waitForMonacoEditorToSettle();
+    });
+  });
+
   module('when user clicks on "Voir le détail du module en prod"', function () {
     test('displays module details page', async function (assert) {
       // when

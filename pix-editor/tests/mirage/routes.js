@@ -460,6 +460,15 @@ export default function routes() {
 
   this.get('/draft-modules/:id');
 
+  this.post('/modules/:id/duplicate', function (schema, request) {
+    const module = schema.modules.find(request.params.id);
+    return schema.create('draft-module', {
+      ...module.attrs,
+      id: crypto.randomUUID(),
+      internalTitle: `[Copie] ${module.internalTitle}`,
+    });
+  });
+
   this.get('/modules', function (schema, request) {
     const pagination = _getPaginationFromQueryParams(request.queryParams);
 
