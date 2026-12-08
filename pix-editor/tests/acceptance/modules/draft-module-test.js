@@ -1,6 +1,7 @@
 import { clickByName, visit, within } from '@1024pix/ember-testing-library';
 import { click, currentURL } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
+import { waitForMonacoEditorToSettle } from 'pixeditor/tests/helpers/wait-for-monaco-editor-to-settle';
 import { setupApplicationTest } from 'pixeditor/tests/setup-application-rendering';
 import { setupMirage } from 'pixeditor/tests/test-support/setup-mirage';
 import { module, test } from 'qunit';
@@ -35,8 +36,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       assert.dom(within(breadcrumb).getByRole('link', { name: 'Liste des brouillons' })).exists();
       assert.dom(within(breadcrumb).getByText('Détail du brouillon')).exists();
 
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
     });
 
     test('displays module details page on click', async function (assert) {
@@ -51,31 +51,27 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       assert.dom(screen.getByText('● brouillon')).exists();
       assert.dom(screen.getByText('Dernière modification le 14/08/2026')).exists();
 
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
     });
 
     module('when user clicks on "Modifier"', function () {
       test('displays draft module edition page', async function (assert) {
         // when
         const screen = await visit(`/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
         await clickByName('Modifier');
 
         // then
         assert.strictEqual(currentURL(), `/modules/workbench/${id}/edit`);
         assert.dom(screen.getByRole('heading', { name: 'MON_BEAU_MODULE' })).exists();
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // when
         await clickByName('Enregistrer');
 
         // then
         assert.strictEqual(currentURL(), `/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
       });
     });
 
@@ -83,8 +79,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       test('publishes module and navigates to module’s details page', async function (assert) {
         // given
         const screen = await visit(`/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         await click(
           screen.getByRole('button', {
@@ -106,8 +101,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
         assert.dom(await screen.findByText('Le module "MON_BEAU_MODULE" a été publié.')).exists();
         assert.strictEqual(currentURL(), `/modules/production/${id}`);
 
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
       });
     });
 
@@ -126,8 +120,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
 
         // when
         const screen = await visit(`/modules/workbench/${moduleWithErrors.id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert.dom(screen.getByText('2 erreurs de validation')).exists();
@@ -146,8 +139,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
 
         // when
         const screen = await visit(`/modules/workbench/${moduleWithErrors.id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert.dom(screen.queryByRole('button', { name: 'Publier' })).doesNotExist();
@@ -158,8 +150,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       test('it should not display errors', async function (assert) {
         // given
         const screen = await visit(`/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert
@@ -175,8 +166,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
         // given
         // when
         const screen = await visit(`/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert.dom(screen.getByRole('button', { name: 'Publier le brouillon "MON_BEAU_MODULE"' })).exists();
@@ -199,8 +189,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
 
       // when
       const screen = await visit(`/modules/workbench/${id}`);
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
 
       // then
       assert.dom(screen.queryByRole('link', { name: 'Modifier' })).doesNotExist();
@@ -221,8 +210,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
 
         // when
         const screen = await visit(`/modules/workbench/${id}`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert.dom(screen.queryByRole('button', { name: 'Publier le brouillon "MON_BEAU_MODULE"' })).doesNotExist();

@@ -1,6 +1,7 @@
 import { visit, within } from '@1024pix/ember-testing-library';
 import { click, currentURL } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
+import { waitForMonacoEditorToSettle } from 'pixeditor/tests/helpers/wait-for-monaco-editor-to-settle';
 import { setupApplicationTest } from 'pixeditor/tests/setup-application-rendering';
 import { setupMirage } from 'pixeditor/tests/test-support/setup-mirage';
 import { module, test } from 'qunit';
@@ -31,8 +32,7 @@ module('Acceptance | Modules | Production Module', function (hooks) {
     assert.dom(within(breadcrumb).getByRole('link', { name: 'Liste des modules en production' })).exists();
     assert.dom(within(breadcrumb).getByText('Détail du module')).exists();
 
-    // WORKAROUND: let some time for monaco-editor to settle
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await waitForMonacoEditorToSettle();
   });
 
   module('when user clicks on "Voir le détail"', function () {
@@ -48,8 +48,7 @@ module('Acceptance | Modules | Production Module', function (hooks) {
       assert.dom(screen.getByText('● en production')).exists();
       assert.dom(screen.getByText('Publié par XYZ')).exists();
 
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
     });
   });
 
@@ -63,8 +62,7 @@ module('Acceptance | Modules | Production Module', function (hooks) {
       // then
       assert.strictEqual(currentURL(), `/modules/production/${id}`);
 
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
     });
   });
 });
