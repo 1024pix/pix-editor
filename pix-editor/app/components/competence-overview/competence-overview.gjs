@@ -9,6 +9,7 @@ import { tracked } from '@glimmer/tracking';
 import { eq } from 'ember-truth-helpers';
 
 import CompetenceOverviewSkill from './competence-overview-skill';
+import EmptyCompetenceOverview from './empty-competence-overview';
 
 export default class CompetenceOverview extends Component {
   @service access;
@@ -25,9 +26,8 @@ export default class CompetenceOverview extends Component {
 
   get canDisplayGrid() {
     if (!this.args.locale) return true;
-    const areThereLocalizedFrameworkTubes = this.args.localizedFrameworkTubes?.length !== 0;
     const areThereThematicOverviews = this.args.competenceOverview.thematicOverviews.length !== 0;
-    return areThereLocalizedFrameworkTubes || areThereThematicOverviews;
+    return areThereThematicOverviews;
   }
 
   @action
@@ -130,17 +130,11 @@ export default class CompetenceOverview extends Component {
           {{/each}}
         </div>
       {{else}}
-        <p>
-          Si vous voyez ce message :
-        </p>
-        <ul>
-          <li>
-            Vérifiez qu'un cadre de traduction a bien été créé,
-          </li>
-          <li>
-            Ou qu'il y a bien au moins une épreuve de type validé qualité sur cette compétence
-          </li>
-        </ul>
+        <EmptyCompetenceOverview
+          @competenceId={{@competenceId}}
+          @locale={{@locale}}
+          @localizedFrameworkTubes={{@localizedFrameworkTubes}}
+        />
       {{/if}}
       <div class="competence-overview-footer">
         {{#if @locale}}

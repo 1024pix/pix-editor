@@ -1,10 +1,9 @@
 import { PixButton } from '@1024pix/nebulix-ember';
 import { concat } from '@ember/helper';
 import { action } from '@ember/object';
-import { trackedArray } from '@ember/reactive/collections';
+import { trackedObject } from '@ember/reactive/collections';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
-import { tracked } from '@glimmer/tracking';
 
 import LocalizedFrameworkTube from './field/localized-framework-tube';
 
@@ -12,14 +11,9 @@ export default class LocalizedFramework extends Component {
   @service store;
   @service router;
 
-  @tracked tubeMaxLevelById = Object.fromEntries(
-    this.args.localizedFrameworkTubes.map(({ tubeId, maxLevel }) => [tubeId, maxLevel]),
+  tubeMaxLevelById = trackedObject(
+    Object.fromEntries(this.args.localizedFrameworkTubes.map(({ tubeId, maxLevel }) => [tubeId, maxLevel])),
   );
-  @tracked inputStateList = trackedArray([]);
-
-  get isInvalidForm() {
-    return this.inputStateList.some((state) => state === 'error');
-  }
 
   @action
   getMaxLevelLocalizedFrameworkTube(tubeId) {
@@ -47,12 +41,21 @@ export default class LocalizedFramework extends Component {
       }
     }
     await Promise.all(localizedFrameworkTubesToSave.map((localizedFramework) => localizedFramework.save()));
-    this.router.transitionTo('authenticated.v2.competence-overview', this.args.competence.id, 'challenges-production');
+    await this.goToCompetenceOverview();
   }
 
   @action
-  cancel() {
-    this.router.transitionTo('authenticated.v2.competence-overview', this.args.competence.id, 'challenges-production');
+  async cancel() {
+    await this.goToCompetenceOverview();
+  }
+
+  async goToCompetenceOverview() {
+    await this.router.transitionTo(
+      'authenticated.v2.competence-overview',
+      this.args.competence.id,
+      'challenges-production',
+    );
+    this.router.refresh('authenticated.v2');
   }
 
   @action
@@ -67,36 +70,33 @@ export default class LocalizedFramework extends Component {
           class="competence-overview-actions__fetch"
           @size="small"
           @isBorderVisible={{true}}
-          @variant="primary"
-          @loadingColor="grey"
-          @isDisabled={{this.isInvalidForm}}
-          @triggerAction={{this.save}}
-        >
-          Enregistrer
-        </PixButton>
-        <PixButton
-          class="competence-overview-actions__fetch"
-          @size="small"
-          @isBorderVisible={{true}}
           @variant="secondary"
           @loadingColor="grey"
           @triggerAction={{this.cancel}}
         >
           Annuler
         </PixButton>
+        <PixButton
+          class="competence-overview-actions__fetch"
+          @size="small"
+          @isBorderVisible={{true}}
+          @variant="primary"
+          @loadingColor="grey"
+          @triggerAction={{this.save}}
+        >
+          Enregistrer
+        </PixButton>
       </div>
       <div class="competence-overview-grid">
         {{#each @competence.sortedThemes as |theme|}}
           <div class="thematic" style={{concat "--tubes-count: " theme.tubes.length ";"}}>
             <h3>{{theme.name}}</h3>
-            {{#each theme.tubes as |tube index|}}
+            {{#each theme.tubes as |tube|}}
               <div class="tube">
                 <h4>{{tube.name}}</h4>
                 <LocalizedFrameworkTube
                   @tube={{tube}}
-                  @index={{index}}
                   @updateMaxLevel={{this.updateMaxLevel}}
-                  @inputStateList={{this.inputStateList}}
                   @value={{this.getMaxLevelLocalizedFrameworkTube tube.id}}
                 />
               </div>

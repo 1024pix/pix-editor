@@ -1,42 +1,28 @@
-import { PixInput } from '@1024pix/nebulix-ember';
-import { on } from '@ember/modifier';
 import { action } from '@ember/object';
-import { service } from '@ember/service';
 import Component from '@glimmer/component';
-import { tracked } from '@glimmer/tracking';
+import Slider from 'pixeditor/components/slider';
+
+const MAX_LEVEL = 8;
 
 export default class LocalizedFrameworkTube extends Component {
-  @service store;
-  @service router;
-  @tracked validationStatus = 'default';
-
-  @tracked errorMessage = 'la valeur doit être comprise entre 0 et 8';
+  get valueText() {
+    if (this.args.value === 0) return 'Non traduisible';
+    return `Niveau ${this.args.value} sur ${MAX_LEVEL}`;
+  }
 
   @action
-  updateMaxLevel(e) {
-    const maxLevel = parseInt(e.target.value, 10);
-    if (Number.isNaN(maxLevel) || 0 > maxLevel || maxLevel > 8) {
-      this.args.inputStateList[this.args.index] = 'error';
-      this.validationStatus = 'error';
-      return;
-    }
-    this.args.updateMaxLevel(this.args.tube.id, maxLevel);
-    this.args.inputStateList[this.args.index] = '';
-    this.validationStatus = 'default';
+  updateMaxLevel(level) {
+    this.args.updateMaxLevel(this.args.tube.id, level);
   }
 
   <template>
-    <PixInput
-      max="8"
-      min="0"
-      type="number"
-      @screenReaderOnly={{true}}
-      @validationStatus={{this.validationStatus}}
-      @errorMessage={{this.errorMessage}}
+    <Slider
+      class="localized-framework-tube-slider"
+      @label="Niveau max du sujet {{@tube.name}}"
       @value={{@value}}
-      {{on "change" this.updateMaxLevel}}
-    >
-      <:label>Modifier le niveau max du tube {{@tube.name}}</:label>
-    </PixInput>
+      @max={{MAX_LEVEL}}
+      @valueText={{this.valueText}}
+      @onChange={{this.updateMaxLevel}}
+    />
   </template>
 }

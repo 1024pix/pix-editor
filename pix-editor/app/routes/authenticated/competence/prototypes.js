@@ -10,6 +10,7 @@ export default class PrototypesRoute extends Route {
   @service multipanelManager;
 
   refreshing = false;
+  localizedFrameworkTubes = null;
 
   beforeModel(transition) {
     if (!['production', 'workbench', 'workbench-list'].includes(transition.to.queryParams.view)) {
@@ -44,7 +45,18 @@ export default class PrototypesRoute extends Route {
     let id = `${competence.pixId}:challenges-${view}`;
     if (view === 'production' && locale) id += `:${locale}`;
     this.refreshing = false;
+    this.localizedFrameworkTubes = null;
+    if (view === 'production' && locale) {
+      this.localizedFrameworkTubes = await this.store.query('localized-framework-tube', {
+        filter: { competenceId: competence.id, locale },
+      });
+    }
     return this.store.findRecord('competence-overview', id);
+  }
+
+  setupController(controller, model) {
+    super.setupController(controller, model);
+    controller.localizedFrameworkTubes = this.localizedFrameworkTubes;
   }
 
   afterModel(model, transition) {

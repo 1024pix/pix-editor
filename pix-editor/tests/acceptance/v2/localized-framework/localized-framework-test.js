@@ -213,7 +213,7 @@ module('Acceptance | v2 | Localized-framework', function (hooks) {
       const localizedFrameworkTubesBeforeSave = await store.peekAll('localized-framework-tube');
       assert.strictEqual(localizedFrameworkTubesBeforeSave.length, 0);
 
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 5);
+      await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), 5);
       await clickByText('Enregistrer');
 
       const localizedFrameworkTubes = await store.peekAll('localized-framework-tube');
@@ -231,7 +231,7 @@ module('Acceptance | v2 | Localized-framework', function (hooks) {
       this.server.create('localized-framework-tube', { id: 'lft-1', maxLevel: 2, tubeId: 'recTube1', locale: 'nl' });
       const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
 
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 5);
+      await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), 5);
       await clickByText('Enregistrer');
 
       const localizedFrameworkTube = await store.peekRecord('localized-framework-tube', 'lft-1');
@@ -256,7 +256,7 @@ module('Acceptance | v2 | Localized-framework', function (hooks) {
       this.server.create('localized-framework-tube', { id: 'lft-1', maxLevel: 2, tubeId: 'recTube1', locale: 'nl' });
       const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
 
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 5);
+      await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), 5);
       await click(screen.getByRole('button', { name: 'Annuler' }));
 
       const localizedFrameworkTube = await store.peekRecord('localized-framework-tube', 'lft-1');
@@ -270,11 +270,63 @@ module('Acceptance | v2 | Localized-framework', function (hooks) {
       this.server.create('localized-framework-tube', { id: 'lft-1', maxLevel: 2, tubeId: 'recTube1', locale: 'nl' });
       const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
 
-      await fillIn(screen.getByLabelText('Modifier le niveau max du tube @tubeName'), 5);
+      await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), 5);
 
       await clickByText('V1');
 
       assert.strictEqual(currentURL(), '/competence/competence1-1/prototypes?languageFilter=nl&view=production');
+    });
+  });
+  module('when user is on V1', (hooks) => {
+    hooks.beforeEach(async function () {
+      window.localStorage.setItem('v2', 'false');
+      this.server.create('user', { apiKey: window.crypto.randomUUID(), trigram: 'ABC', access: 'editor' });
+      await authenticateSession();
+    });
+
+    test('it should display the localized framework editor without redirecting to V1', async function (assert) {
+      // when
+      const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
+
+      // then
+      assert.strictEqual(currentURL(), '/v2/competences/competence1-1/localized-framework?locale=nl');
+      assert.dom(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' })).exists();
+    });
+
+    test('it should navigate to localized framework editor from V1 competence page', async function (assert) {
+      // given
+      const screen = await visit('/competence/competence1-1/prototypes?view=production&languageFilter=nl');
+
+      // when
+      await click(await screen.findByRole('link', { name: 'Cadre de traduction' }));
+
+      // then
+      assert.strictEqual(currentURL(), '/v2/competences/competence1-1/localized-framework?locale=nl');
+    });
+
+    test('it should redirect to V1 overview when user saves', async function (assert) {
+      // given
+      this.server.create('localized-framework-tube', { id: 'lft-1', maxLevel: 2, tubeId: 'recTube1', locale: 'nl' });
+      const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
+
+      // when
+      await fillIn(screen.getByRole('slider', { name: 'Niveau max du sujet @tubeName' }), 5);
+      await clickByText('Enregistrer');
+
+      // then
+      assert.strictEqual(currentURL(), '/competence/competence1-1/prototypes?languageFilter=nl&view=production');
+    });
+
+    test('it should stay on localized framework editor when changing locale', async function (assert) {
+      // given
+      const screen = await visit('/v2/competences/competence1-1/localized-framework?locale=nl');
+
+      // when
+      await click(screen.getByRole('button', { name: 'Choix de la langue' }));
+      await clickByText('Anglais');
+
+      // then
+      assert.strictEqual(currentURL(), '/v2/competences/competence1-1/localized-framework?locale=en');
     });
   });
 });

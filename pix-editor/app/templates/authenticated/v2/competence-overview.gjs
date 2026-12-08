@@ -18,6 +18,7 @@ export default class CompetenceOverviewTemplate extends Component {
     {{#if this.displayRouteOverview}}
       <CompetenceOverview
         @competenceOverview={{@controller.model.competenceOverview}}
+        @competenceId={{@controller.model.competenceId}}
         @locale={{@controller.model.locale}}
         @localizedFrameworkTubes={{@controller.model.localizedFrameworkTubes}}
       />

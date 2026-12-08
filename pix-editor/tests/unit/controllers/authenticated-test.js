@@ -50,4 +50,23 @@ module('Unit | Controller | authenticated', function (hooks) {
     // then
     assert.false(reloadStub.calledOnce, 'window.location.reload() called');
   });
+  module('#shouldApplyV2Styles', function () {
+    [
+      ['authenticated.v2.localized-framework', true],
+      ['authenticated.competence.prototypes.index', false],
+    ].forEach(([routeName, expected]) => {
+      test(`it should return ${expected} when current route is ${routeName}, whatever the selected version`, function (assert) {
+        // given
+        window.localStorage.setItem('v2', 'false');
+        const router = this.owner.lookup('service:router');
+        sinon.stub(router, 'currentRouteName').get(() => routeName);
+
+        // when
+        const result = controller.shouldApplyV2Styles;
+
+        // then
+        assert.strictEqual(result, expected);
+      });
+    });
+  });
 });

@@ -24,7 +24,6 @@ export default class AuthenticatedController extends Controller {
   @service store;
   @service window;
   @service session;
-  @service versionManager;
 
   messages = new TrackedArray([]);
 
@@ -59,7 +58,7 @@ export default class AuthenticatedController extends Controller {
   }
 
   get shouldApplyV2Styles() {
-    return this.versionManager.getV2() && this.router.currentRouteName.includes('v2');
+    return this.router.currentRouteName.startsWith('authenticated.v2');
   }
 
   isLoading(message) {

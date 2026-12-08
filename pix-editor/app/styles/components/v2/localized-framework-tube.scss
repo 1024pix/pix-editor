@@ -1,13 +1,16 @@
 @use 'pix-design-tokens/shadows' as *;
 
 .localized-framework-tube {
-  .pix-input {
+  &-slider {
     grid-column: span 7;
+    align-self: center;
+    margin: var(--pix-spacing-2x);
   }
 
   &-actions {
     display: flex;
     align-items: stretch;
+    justify-content: flex-end;
     background: white;
     padding: 0 var(--pix-spacing-6x);
     @extend %pix-shadow-sm;
