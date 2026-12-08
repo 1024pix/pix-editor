@@ -1,7 +1,6 @@
 import { PixBreadcrumb, PixButtonLink } from '@1024pix/nebulix-ember';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
-import formatDate from 'ember-intl/helpers/format-date';
 import t from 'ember-intl/helpers/t';
 import DraftModuleDiff from 'pixeditor/components/modules/draft-module-diff';
 import ModuleForm from 'pixeditor/components/modules/module-form';
@@ -9,6 +8,7 @@ import ModuleNotification from 'pixeditor/components/modules/module-notification
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
 import ModuleValidationErrors from 'pixeditor/components/modules/validation-errors';
 import ModuleValidationSuccess from 'pixeditor/components/modules/validation-success';
+import formatDateTime from 'pixeditor/helpers/format-date-time';
 
 export default class DraftModule extends Component {
   @service intl;
@@ -52,10 +52,14 @@ export default class DraftModule extends Component {
           </div>
           <p class="draft-module-header__last-modified-at"><span
               class="draft-module-header__last-modified-at--bullet"
-            >&#65372;</span>{{t
-              "modules.draft-module.last-modified-at"
-              modifiedDate=(formatDate @model.draftModule.updatedAt "DD/MM/YYYY")
-            }}</p>
+            >&#65372;</span>
+            {{t "modules.draft-module.last-modification"}}
+            {{#if @model.draftModule.modifiedBy}}
+              {{t "modules.draft-module.modifiedBy" modifiedBy=@model.draftModule.modifiedBy}}
+            {{/if}}
+            {{t "modules.draft-module.date"}}
+            {{formatDateTime @model.draftModule.updatedAt}}
+          </p>
         </div>
       </div>
 
