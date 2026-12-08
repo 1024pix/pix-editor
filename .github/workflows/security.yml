@@ -20,7 +20,9 @@ jobs:
       || github.event.label.name == '🛡️ security update'
       || github.event.label.name == 'deptrack-reload'
     steps:
-      - run: echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
+      - run: |
+          echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
+          echo "::notice::Dependency-Track upload disabled by DEPENDENCYTRACK_DISABLED variable"
 
   check_risk_score_front:
     runs-on: ubuntu-latest
@@ -37,12 +39,13 @@ jobs:
 
       - name: Generates Front app SBoM and upload to OWASP DTrack
         id: riskscoreFront
-        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
+        uses: 1024pix/check-dependency-track-action/node@07b77038ced395b6f52707554d6720aa7854b43c # v1.4.0
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
           directory: 'pix-editor/'
           wait_for_status: 'false'
+          ignore_upload_errors: '${{ vars.DEPENDENCYTRACK_DISABLED }}'
           basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
           basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
 
@@ -61,12 +64,13 @@ jobs:
 
       - name: Generates API SBoM and upload to OWASP DTrack
         id: riskscoreAPI
-        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
+        uses: 1024pix/check-dependency-track-action/node@07b77038ced395b6f52707554d6720aa7854b43c # v1.4.0
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
           directory: 'api/'
           wait_for_status: 'false'
+          ignore_upload_errors: '${{ vars.DEPENDENCYTRACK_DISABLED }}'
           basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
           basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
 
@@ -85,12 +89,13 @@ jobs:
 
       - name: Generates Challenge-Parser SBoM and upload to OWASP DTrack
         id: riskscoreChallengeParser
-        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
+        uses: 1024pix/check-dependency-track-action/node@07b77038ced395b6f52707554d6720aa7854b43c # v1.4.0
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
           directory: 'challenge-parser/'
           wait_for_status: 'false'
+          ignore_upload_errors: '${{ vars.DEPENDENCYTRACK_DISABLED }}'
           basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
           basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
 
@@ -102,18 +107,19 @@ jobs:
       - check_risk_score_front
       - check_risk_score_api
       - check_risk_score_challenge_parser
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.gate.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.gate.result == 'success' && vars.DEPENDENCYTRACK_DISABLED != 'true' }}
     outputs:
       status: ${{ steps.fetch_all_scores.outputs.status }}
       markdown: ${{ steps.fetch_all_scores.outputs.markdown }}
     steps:
       - id: fetch_all_scores
-        uses: 1024pix/check-dependency-track-action/fetch@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
+        uses: 1024pix/check-dependency-track-action/fetch@07b77038ced395b6f52707554d6720aa7854b43c # v1.4.0
         with:
           url: '${{ secrets.DEPENDENCYTRACK_URL }}'
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
           basic_user: '${{ vars.DEPENDENCYTRACK_BASIC_USER }}'
           basic_password: '${{ secrets.DEPENDENCYTRACK_BASIC_PASSWORD }}'
+          ignore_upload_errors: '${{ vars.DEPENDENCYTRACK_DISABLED }}'
           projects: |
             ${{ needs.check_risk_score_front.outputs.upload }}
             ${{ needs.check_risk_score_api.outputs.upload }}
@@ -143,6 +149,7 @@ jobs:
             --body-file "$RUNNER_TEMP/body.md"
 
       - name: Fail on policy violation
+        if: vars.DEPENDENCYTRACK_DISABLED != 'true'
         env:
           STATUS: ${{ needs.fetch_results.outputs.status }}
         run: |
