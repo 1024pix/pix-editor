@@ -6,7 +6,7 @@ import { ScriptRunner } from '../../lib/application/scripts/script-runner.js';
 export class MoveQcuDiscoveryIDontKnowProposalToNeutralFeedbackScript extends Script {
   constructor() {
     super({
-      description: 'Script pour déplacer le feedback de la proposition "Je ne sais pas" dans l\'attribut neutralFeedback des modules et des brouillons',
+      description: 'Script pour déplacer le feedback de la proposition "Je ne sais pas" dans l\'attribut neutralFeedback des modules et des brouillons et supprimer la proposition derrière',
       permanent: false,
       options: {
         dryRun: {

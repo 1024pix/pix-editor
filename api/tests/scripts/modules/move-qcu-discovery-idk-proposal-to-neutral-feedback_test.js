@@ -145,7 +145,10 @@ describe('Acceptance | Script | MoveQcuDiscoveryIDontKnowProposalToNeutralFeedba
 
       // then
       await expect(execution).rejects.toThrow('Modules transformation failed.');
-      expect(spiedLogger.error.mock.calls).toStrictEqual([[`${qcuDiscoveryWithIdkProposalAsSolution.id}: La solution du QCU Discovery est la proposition "Je ne sais pas".`], [`${qcuDiscoveryWithIdkProposalAsSolution.id}: La solution du QCU Discovery est la proposition "Je ne sais pas".`]]);
+      expect(spiedLogger.error.mock.calls).toStrictEqual([
+        [`module ${moduleInError.id}: La solution du QCU Discovery est la proposition "Je ne sais pas". (elementId : ${qcuDiscoveryWithIdkProposalAsSolution.id})`],
+        [`draft-module ${draftModuleInError.id}: La solution du QCU Discovery est la proposition "Je ne sais pas". (elementId : ${qcuDiscoveryWithIdkProposalAsSolution.id})`],
+      ]);
 
       const unchangedModules = await knex('modules').select('internalTitle', 'version', 'sections').orderBy('internalTitle');
       expect(unchangedModules).toStrictEqual([

@@ -27,8 +27,8 @@ export async function runModulesTransform({ transform, options, logger }) {
 
   const modulesAndDraftsWithError = _getTransformationErrors({ modulesToUpdate, draftModulesToUpdate });
   if (modulesAndDraftsWithError.length > 0) {
-    for (const { elementId, message } of modulesAndDraftsWithError) {
-      logger.error(`${elementId}: ${message}`);
+    for (const { type, module, errors } of modulesAndDraftsWithError) {
+      logger.error(`${type} ${module.id}: ${errors[0].message} (elementId : ${errors[0].elementId})`);
     }
     throw new Error('Modules transformation failed.');
   }
@@ -154,7 +154,8 @@ function toLogSummary({ id, internalTitle, version }) {
 }
 
 function _getTransformationErrors({ modulesToUpdate, draftModulesToUpdate }) {
-  const modulesWithErrors = modulesToUpdate.flatMap((module) => module.errors);
-  const draftModulesWithErrors = draftModulesToUpdate.flatMap((draftModule) => draftModule.errors);
-  return [...modulesWithErrors, ...draftModulesWithErrors];
+  return [
+    ...modulesToUpdate.map(({ module, errors }) => ({ type: 'module', module, errors })),
+    ...draftModulesToUpdate.map(({ draftModule, errors }) => ({ type: 'draft-module', module: draftModule, errors })),
+  ].filter(({ errors }) => errors.length > 0);
 }
