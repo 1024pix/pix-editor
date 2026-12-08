@@ -185,7 +185,7 @@ describe('Acceptance | Route | modules', () => {
     let module, draftModule;
 
     beforeEach(async () => {
-      module = domainBuilder.buildModule({ version: '2.0' });
+      module = domainBuilder.buildModule({ version: '2.0', updatedAt: new Date('2026-12-07T10:00:00Z') });
       databaseBuilder.factory.buildModule(module);
       databaseBuilder.factory.buildModuleVersion({ ...module, id: undefined, moduleId: module.id, version: '1.0' });
       databaseBuilder.factory.buildModuleVersion({ ...module, id: undefined, moduleId: module.id, publishedBy: editorUser.id });
@@ -225,6 +225,7 @@ describe('Acceptance | Route | modules', () => {
             url: `${config.pixApp.production.baseUrlFr}/modules/${module.shortId}/${module.slug}`,
             'preview-url': `${config.pixApp.production.baseUrlFr}/modules/preview/${module.shortId}/${module.slug}`,
             'published-by': editorUser.trigram,
+            'updated-at': new Date('2026-12-07T10:00:00Z'),
           },
           relationships: {
             'draft-module': {

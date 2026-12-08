@@ -16,6 +16,7 @@ const defaultAttributes = [
   'url',
   'previewUrl',
   'publishedBy',
+  'updatedAt',
 ];
 
 export function serialize(module, { attributes = defaultAttributes, meta } = {}) {

@@ -6,6 +6,7 @@ import CreateModuleButton from 'pixeditor/components/modules/create-module-butto
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModuleNotification from 'pixeditor/components/modules/module-notification';
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
+import formatDateTime from 'pixeditor/helpers/format-date-time';
 
 export default class ProductionModule extends Component {
   @service intl;
@@ -33,12 +34,15 @@ export default class ProductionModule extends Component {
             &#9679;
             {{t "modules.production-module.information-tag"}}
           </div>
-          {{#if @model.module.publishedBy}}
-            <p class="module-header__published-by">
-              <span class="module-header__published-by--bullet">&#65372;</span>
+          <p class="module-header__publication-information">
+            <span class="module-header__publication-information--bullet">&#65372;</span>
+            {{t "modules.production-module.publication"}}
+            {{#if @model.module.publishedBy}}
               {{t "modules.production-module.published-by" publishedBy=@model.module.publishedBy}}
-            </p>
-          {{/if}}
+            {{/if}}
+            {{t "modules.production-module.date"}}
+            {{formatDateTime @model.module.updatedAt}}
+          </p>
         </div>
       </div>
       <div class="page-actions">

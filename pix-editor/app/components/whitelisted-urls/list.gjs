@@ -14,6 +14,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import RelatedSkillCell from 'pixeditor/components/whitelisted-urls/related-skill-cell';
+import formatDateTime from 'pixeditor/helpers/format-date-time';
 
 export default class WhitelistedUrlList extends Component {
   <template>
@@ -148,37 +149,20 @@ export default class WhitelistedUrlList extends Component {
   };
 
   formatCreationString = (whitelistedUrl) => {
-    const date = new Date(whitelistedUrl.createdAt);
-    const DDMMYYYY = this.formatDateToDDMMYYY(date);
-    const HHMM = this.formatDateToHHMM(date);
+    const dateTime = formatDateTime(whitelistedUrl.createdAt);
     if (!whitelistedUrl.creatorName) {
-      return `${DDMMYYYY} à ${HHMM}`;
+      return dateTime;
     }
-    return `${DDMMYYYY} à ${HHMM} par ${whitelistedUrl.creatorName} `;
+    return `${dateTime} par ${whitelistedUrl.creatorName} `;
   };
 
   formatUpdateString = (whitelistedUrl) => {
-    const date = new Date(whitelistedUrl.updatedAt);
-    const DDMMYYYY = this.formatDateToDDMMYYY(date);
-    const HHMM = this.formatDateToHHMM(date);
+    const dateTime = formatDateTime(whitelistedUrl.updatedAt);
     if (!whitelistedUrl.latestUpdatorName) {
-      return `${DDMMYYYY} à ${HHMM}`;
+      return dateTime;
     }
-    return `${DDMMYYYY} à ${HHMM} par ${whitelistedUrl.latestUpdatorName}`;
+    return `${dateTime} par ${whitelistedUrl.latestUpdatorName}`;
   };
-
-  formatDateToDDMMYYY(date) {
-    const formater = new Intl.DateTimeFormat('fr');
-    return formater.format(date);
-  }
-
-  formatDateToHHMM(date) {
-    const formater = new Intl.DateTimeFormat('fr', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    return formater.format(date);
-  }
 
   @action
   async copyUrl(whitelistedUrl, event) {
