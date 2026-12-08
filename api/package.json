@@ -67,7 +67,7 @@
     "file-saver": "2.0.5",
     "html-validate": "11.22.1",
     "joi": "18.3.2",
-    "js-crypto-random": "1.0.5",
+    "js-crypto-random": "1.0.6",
     "json-stream-es": "1.2.1",
     "jsonapi-serializer": "3.6.9",
     "knex": "3.3.0",
