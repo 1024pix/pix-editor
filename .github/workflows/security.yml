@@ -20,8 +20,9 @@ jobs:
       || github.event.label.name == '🛡️ security update'
       || github.event.label.name == 'deptrack-reload'
     steps:
-      - run: echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
-        run: echo "::notice::Dependency-Track upload disabled by DEPENDENCYTRACK_DISABLED variable"
+      - run: |
+          echo "Security scan triggered by ${{ github.event_name }}/${{ github.event.action }}"
+          echo "::notice::Dependency-Track upload disabled by DEPENDENCYTRACK_DISABLED variable"
 
   check_risk_score_front:
     runs-on: ubuntu-latest
