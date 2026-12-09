@@ -2,12 +2,13 @@ import { draftModuleRepository, moduleRepository } from '../../infrastructure/re
 import { DraftModuleInternalTitleAlreadyUsedError } from '../errors.js';
 import { DraftModule } from '../models/index.js';
 import { createDraftModule } from './create-draft-module.js';
+import { validateDraftModule } from './validate-draft-module.js';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const COPY_TITLE_PREFIX = '[Copie] ';
 const COPY_SLUG_SUFFIX = '-copie';
 
-export async function duplicateModule({ moduleId, userId }, dependencies = { moduleRepository, draftModuleRepository, createDraftModule }) {
+export async function duplicateModule({ moduleId, userId }, dependencies = { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule }) {
   const module = await dependencies.moduleRepository.getById({ id: moduleId });
 
   const title = `${COPY_TITLE_PREFIX}${module.title}`;
@@ -29,7 +30,8 @@ export async function duplicateModule({ moduleId, userId }, dependencies = { mod
     glossary: module.glossary,
   });
 
-  return dependencies.createDraftModule({ draftModule, userId });
+  const savedDraftModule = await dependencies.createDraftModule({ draftModule, userId });
+  return dependencies.validateDraftModule(savedDraftModule);
 }
 
 function _recursivelyRegenerateUuids(node) {

@@ -57,6 +57,10 @@ modules:
     create-module-button:
       create-draft: Créer un brouillon
       create-module: Créer un module
+    duplicate-module-button:
+      aria-label: Dupliquer le module "{title}"
+      duplicate: Dupliquer
+      error: Erreur lors de la duplication du module.
     module-form:
       cancel: Annuler
       content-label: Contenu (JSON)

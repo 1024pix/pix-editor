@@ -21,4 +21,8 @@ export default class Module extends BaseModule {
   get isEditionDraft() {
     return false;
   }
+
+  duplicate() {
+    return this.store.queryRecord('draft-module', { moduleId: this.id }, { adapterOptions: { duplicate: true } });
+  }
 }

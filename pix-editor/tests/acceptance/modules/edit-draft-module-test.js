@@ -3,6 +3,7 @@ import Service from '@ember/service';
 import { click, currentURL } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
 import { Response } from 'miragejs';
+import { waitForMonacoEditorToSettle } from 'pixeditor/tests/helpers/wait-for-monaco-editor-to-settle';
 import { setupApplicationTest } from 'pixeditor/tests/setup-application-rendering';
 import { setupMirage } from 'pixeditor/tests/test-support/setup-mirage';
 import { module, test } from 'qunit';
@@ -30,8 +31,7 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
 
       // when
       const screen = await visit(`/modules/workbench/${module.id}/edit`);
-      // WORKAROUND: let some time for monaco-editor to settle
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitForMonacoEditorToSettle();
 
       // then
       const breadcrumb = screen.getByRole('navigation');
@@ -55,8 +55,7 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
 
         // when
         const screen = await visit(`/modules/workbench/${moduleWithErrors.id}/edit`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert.dom(await screen.findByText('2 erreurs de validation')).exists();
@@ -105,8 +104,7 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
         );
 
         const screen = await visit(`/modules/workbench/${moduleWithErrors.id}/edit`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // when
         await click(await screen.findByRole('button', { name: 'Enregistrer' }));
@@ -128,8 +126,7 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
         });
 
         const screen = await visit(`/modules/workbench/${module.id}/edit`);
-        // WORKAROUND: let some time for monaco-editor to settle
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await waitForMonacoEditorToSettle();
 
         // then
         assert

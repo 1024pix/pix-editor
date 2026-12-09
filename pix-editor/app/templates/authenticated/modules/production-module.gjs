@@ -3,6 +3,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import t from 'ember-intl/helpers/t';
 import CreateModuleButton from 'pixeditor/components/modules/create-module-button';
+import DuplicateModuleButton from 'pixeditor/components/modules/duplicate-module-button';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModuleNotification from 'pixeditor/components/modules/module-notification';
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
@@ -46,6 +47,8 @@ export default class ProductionModule extends Component {
         </div>
       </div>
       <div class="page-actions">
+        <DuplicateModuleButton @module={{@model.module}} />
+
         <PlayModuleButtons @module={{@model.module}} />
 
         <CreateModuleButton @module={{@model.module}} />

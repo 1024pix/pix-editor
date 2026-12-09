@@ -6,7 +6,7 @@ import { DraftModule } from '../../../../lib/domain/models/index.js';
 import { DraftModuleInternalTitleAlreadyUsedError } from '../../../../lib/domain/errors.js';
 
 describe('Unit | Domain | Use Cases | duplicateModule', () => {
-  let module, moduleRepository, draftModuleRepository, createDraftModule, savedDraftModule;
+  let module, moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule, savedDraftModule, validatedDraftModule;
 
   beforeEach(() => {
     module = domainBuilder.buildModule({
@@ -37,25 +37,28 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
     moduleRepository = { getById: vi.fn().mockResolvedValueOnce(module) };
     draftModuleRepository = { isInternalTitleUsed: vi.fn().mockResolvedValueOnce(false) };
     savedDraftModule = Symbol('savedDraftModule');
+    validatedDraftModule = Symbol('validatedDraftModule');
     createDraftModule = vi.fn().mockResolvedValueOnce(savedDraftModule);
+    validateDraftModule = vi.fn().mockResolvedValueOnce(validatedDraftModule);
   });
 
-  it('creates and returns a draft module duplicated from the module', async () => {
+  it('creates, validates and returns a draft module duplicated from the module', async () => {
     // given
     const userId = 42;
 
     // when
-    const duplicatedDraftModule = await duplicateModule({ moduleId: module.id, userId }, { moduleRepository, draftModuleRepository, createDraftModule });
+    const duplicatedDraftModule = await duplicateModule({ moduleId: module.id, userId }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
-    expect(duplicatedDraftModule).toBe(savedDraftModule);
+    expect(duplicatedDraftModule).toBe(validatedDraftModule);
     expect(moduleRepository.getById).toHaveBeenCalledExactlyOnceWith({ id: module.id });
     expect(createDraftModule).toHaveBeenCalledExactlyOnceWith({ draftModule: expect.any(DraftModule), userId });
+    expect(validateDraftModule).toHaveBeenCalledExactlyOnceWith(savedDraftModule);
   });
 
   it('prefixes internal title and title with "[Copie] " and suffixes slug with "-copie"', async () => {
     // when
-    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
     const [{ draftModule: createdDraftModule }] = createDraftModule.mock.calls[0];
@@ -66,7 +69,7 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
 
   it('does not link the draft module to the duplicated module and lets its creation set id, shortId and version', async () => {
     // when
-    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
     const [{ draftModule: createdDraftModule }] = createDraftModule.mock.calls[0];
@@ -78,7 +81,7 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
 
   it('regenerates every UUID "id" field in sections, at every depth', async () => {
     // when
-    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
     const [{ draftModule: createdDraftModule }] = createDraftModule.mock.calls[0];
@@ -93,7 +96,7 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
 
   it('leaves non-UUID "id" fields untouched', async () => {
     // when
-    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
     const [{ draftModule: createdDraftModule }] = createDraftModule.mock.calls[0];
@@ -102,7 +105,7 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
 
   it('keeps other fields of the module', async () => {
     // when
-    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+    await duplicateModule({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
     // then
     const [{ draftModule: createdDraftModule }] = createDraftModule.mock.calls[0];
@@ -118,7 +121,7 @@ describe('Unit | Domain | Use Cases | duplicateModule', () => {
       draftModuleRepository.isInternalTitleUsed = vi.fn().mockResolvedValueOnce(true);
 
       // when
-      const error = await catchErr(duplicateModule)({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule });
+      const error = await catchErr(duplicateModule)({ moduleId: module.id }, { moduleRepository, draftModuleRepository, createDraftModule, validateDraftModule });
 
       // then
       expect(error).toBeInstanceOf(DraftModuleInternalTitleAlreadyUsedError);
