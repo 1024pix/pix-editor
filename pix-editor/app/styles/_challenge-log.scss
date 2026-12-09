@@ -64,16 +64,17 @@
     .item {
       color: #2185d0;
     }
-
   }
 
   .ui.form {
-    .field.disabled, .field.disabled label {
+    .field.disabled,
+    .field.disabled label {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .field.disabled textarea, .field.disabled .selection {
+    .field.disabled textarea,
+    .field.disabled .selection {
       background-color: #f9f9f9;
     }
   }

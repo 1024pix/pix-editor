@@ -1,8 +1,8 @@
-@use "global";
+@use 'global';
 
 .main-title-filters {
   display: flex;
-  gap: 2rem
+  gap: 2rem;
 }
 
 .competence-header__language-filter {
@@ -34,7 +34,6 @@
     margin: 0;
     border: none;
   }
-
 }
 
 .competence-grid {
@@ -76,14 +75,12 @@
       }
     }
 
-
     &.tube-cell {
       width: 160px;
       padding-left: 10px;
       font-weight: bold;
       background: rgba(0, 0, 0, 0.03);
       border-left: 1px solid rgba(34, 36, 38, 0.15);
-
     }
 
     &.empty-row {
@@ -288,20 +285,18 @@
           }
 
           .half-tutorial {
-            color: var(--pix-neutral-500)
+            color: var(--pix-neutral-500);
           }
         }
 
         &.active {
           .quality {
             box-shadow: var(--pix-shadow-100) 0 0 7px;
-            opacity: .8;
+            opacity: 0.8;
           }
-
         }
       }
     }
-
 
     .add-skill {
       display: block;
@@ -316,7 +311,6 @@
         visibility: visible;
       }
     }
-
 
     .quality-indication {
       display: flex;
@@ -416,12 +410,12 @@
     font-weight: bold;
     font-size: 12px;
     font-style: normal;
-    content: ".fr";
+    content: '.fr';
   }
 }
 
 .ui.icon.menu .item > .icon:not(.dropdown) {
-  margin-right: .5em;
+  margin-right: 0.5em;
 }
 
 .ui.icon.menu .item.production {
