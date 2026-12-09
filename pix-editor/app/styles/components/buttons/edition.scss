@@ -1,0 +1,26 @@
+@use 'pix-design-tokens/typography';
+
+.edition-button {
+  display: flex;
+  gap: var(--pix-spacing-2x);
+  align-items: center;
+  padding: var(--pix-spacing-2x) var(--pix-spacing-3x);
+  color: var(--pix-neutral-800);
+  cursor: pointer;
+  width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid var(--pix-primary-300);
+    outline-offset: -2px;
+  }
+
+  &--important {
+    color: var(--pix-security-dark);
+  }
+
+  &--alternatives {
+    color: var(--pix-info-500);
+  }
+
+  @extend %pix-body-s;
+}
