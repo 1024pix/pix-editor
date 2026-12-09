@@ -1,3 +1,4 @@
+import { PixTag } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import CopyLink from 'pixeditor/components/buttons/copy-link';
@@ -20,9 +21,9 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         title={{@controller.localizedChallenge.locale}}
       ></i>
       {{@controller.challengeTitle}}
-      <div
-        class="ui circular label {{@controller.localizedChallenge.statusCSS}}"
-      >{{@controller.localizedChallenge.statusText}}</div>
+      <PixTag
+        @color={{@controller.localizedChallenge.tagStatusColor}}
+      >{{@controller.localizedChallenge.statusText}}</PixTag>
     </:default>
   </ChallengeHeader>
   <div class="challenge">
