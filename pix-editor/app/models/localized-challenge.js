@@ -49,6 +49,10 @@ export default class LocalizedChallengeModel extends Model {
     return this.isInProduction ? 'validated' : 'suggested';
   }
 
+  get tagStatusColor() {
+    return this.isInProduction ? 'success' : 'blue-light';
+  }
+
   get statusText() {
     return this.isInProduction ? 'En prod' : 'Pas en prod';
   }
