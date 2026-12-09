@@ -91,12 +91,16 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
           </div>
         {{/if}}
         {{#if @controller.mayMove}}
-          <button
-            title="Déplacer l'épreuve"
-            class="ui icon button item"
-            {{on "click" @controller.movePrototype}}
-            type="button"
-          ><i class="icon random"></i></button>
+          <PixTooltip @id="move-prototype-tooltip" @position="top-right" @isInline={{true}}>
+            <:triggerElement>
+              <PixIconButton
+                aria-labelledby="move-prototype-tooltip"
+                @iconName="readMore"
+                @triggerAction={{@controller.movePrototype}}
+              />
+            </:triggerElement>
+            <:tooltip>Déplacer l'épreuve</:tooltip>
+          </PixTooltip>
         {{/if}}
       {{/unless}}
     </:actions>
