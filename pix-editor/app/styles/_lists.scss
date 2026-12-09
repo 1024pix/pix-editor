@@ -1,4 +1,4 @@
-@use "global";
+@use 'global';
 
 // stylelint-disable color-no-hex, color-named
 .skill-tab {
@@ -6,7 +6,7 @@
     display: inline-block;
     width: 1em;
     height: 1em;
-    margin-left: .5em;
+    margin-left: 0.5em;
     border-radius: 50%;
 
     &.validated {
@@ -34,12 +34,11 @@
     th {
       padding: 10px;
       text-align: left;
-      background-color: #F9FAFB;
+      background-color: #f9fafb;
       border-bottom: 1px solid rgba(34, 36, 38, 0.1);
       border-left: 1px solid rgba(34, 36, 38, 0.1);
 
       .et-sort-indicator {
-
         &::before {
           display: inline-block;
           color: #b9b9b9;
