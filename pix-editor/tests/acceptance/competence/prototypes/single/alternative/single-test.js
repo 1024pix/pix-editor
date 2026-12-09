@@ -110,7 +110,7 @@ module('Acceptance | Controller | Get Alternative challenge', function (hooks) {
     await click(screen.getByRole('link', { name: 'Code Title' }));
 
     await click(screen.getByRole('link', { name: '@sujet1 2' }));
-    await click(screen.getByRole('button', { name: 'Déclinaisons >>' }));
+    await click(screen.getByRole('button', { name: 'Déclinaisons >' }));
     await click(screen.getByRole('cell', { name: 'Ma consigne déclinée' }));
 
     // then

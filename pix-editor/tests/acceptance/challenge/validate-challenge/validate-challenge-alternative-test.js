@@ -93,7 +93,7 @@ module('Acceptance | Validate Alternative Challenge', function (hooks) {
   test('validate an alternative challenge', async function (assert) {
     // when
     const screen = await visit(`/competence/${competence.id}/prototypes/${validatedPrototype.id}`);
-    await click(screen.getByRole('button', { name: 'Déclinaisons >>' }));
+    await click(screen.getByRole('button', { name: 'Déclinaisons >' }));
     await click(await screen.findByRole('cell', { name: 'Déclinaison' }));
 
     await click(await screen.findByRole('cell', { name: 'proposé' }));
@@ -116,7 +116,7 @@ module('Acceptance | Validate Alternative Challenge', function (hooks) {
     test('validate an alternative challenge', async function (assert) {
       // when
       const screen = await visit(`/competence/${competence.id}/prototypes/${proposedPrototype.id}`);
-      await click(screen.getByRole('button', { name: 'Déclinaisons >>' }));
+      await click(screen.getByRole('button', { name: 'Déclinaisons >' }));
       await click(await screen.findByRole('cell', { name: 'Déclinaison' }));
 
       await click(await screen.findByRole('cell', { name: 'proposé' }));
