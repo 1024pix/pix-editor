@@ -284,12 +284,14 @@ describe('Acceptance | Route | modules', () => {
       // then
       expect(response.statusCode).toBe(201);
 
-      const [duplicatedDraftModule] = await knex.select('id', 'internalTitle', 'moduleId', 'modifiedBy').from('draft-modules');
+      const [duplicatedDraftModule] = await knex.select('id', 'internalTitle', 'moduleId', 'modifiedBy', 'hasBeenValidated', 'validationErrors').from('draft-modules');
       const expectedDuplicatedDraftModule = {
         id: expect.stringMatching(uuidRegExp),
         internalTitle: '[Copie] IAGenAmi_CLA',
         moduleId: null,
         modifiedBy: editorUser.id,
+        hasBeenValidated: true,
+        validationErrors: [],
       };
       expect(duplicatedDraftModule).toStrictEqual(expectedDuplicatedDraftModule);
 
