@@ -1,5 +1,31 @@
 @use 'pix-design-tokens/typography';
 
+.edition-menu {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--pix-neutral-100);
+  background-color: var(--pix-neutral-0);
+
+  li {
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--pix-neutral-100);
+    }
+
+    &:hover,
+    &:focus {
+      background-color: var(--pix-neutral-50);
+    }
+
+    a {
+      &:hover,
+      &:focus {
+        color: var(--pix-neutral-800);
+      }
+    }
+  }
+}
+
 .edition-button, .edition-link {
   display: flex;
   gap: var(--pix-spacing-2x);
