@@ -45,7 +45,7 @@
     "@embroider/core": "4.6.10",
     "@embroider/vite": "1.8.3",
     "@glimmer/component": "2.2.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@rollup/plugin-babel": "7.2.0",
     "@typescript-eslint/parser": "8.74.0",
     "acorn": "8.19.0",
