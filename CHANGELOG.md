@@ -1,5 +1,43 @@
 
 
+## v4.70.0 (09/12/2026)
+
+
+### :rocket: Amélioration
+- [#1915](https://github.com/1024pix/pix-editor/pull/1915) [FEATURE] Mieux communiquer l'absence de cadre de traduction (PIX-25474).
+- [#1916](https://github.com/1024pix/pix-editor/pull/1916) [FEATURE] Afficher la date de publication du module de production (PIX-25229).
+
+### :building_construction: Tech
+- [#1931](https://github.com/1024pix/pix-editor/pull/1931) [TECH] Permettre de désactiver les actions du Dependency Tracker.
+- [#1913](https://github.com/1024pix/pix-editor/pull/1913) [TECH] Reprise de données pour les QCU Découverte avec un feedback neutre (PIX-25258).
+- [#1914](https://github.com/1024pix/pix-editor/pull/1914) [TECH] Ajouter la propriété readonly sur les champs de type enum avec une seule valeur dans le JSON schema (PIX-25462).
+- [#1875](https://github.com/1024pix/pix-editor/pull/1875) [TECH] Nettoyage (Partie 4) (PIX-25376).
+
+### :bug: Correction
+- [#1912](https://github.com/1024pix/pix-editor/pull/1912) [BUGFIX] Rétablir les boutons secondaires.
+
+### :arrow_up: Montée de version
+- [#1927](https://github.com/1024pix/pix-editor/pull/1927) [BUMP] Update linters (pix-editor,api).
+- [#1923](https://github.com/1024pix/pix-editor/pull/1923) [BUMP] Update ember-intl (pix-editor).
+- [#1899](https://github.com/1024pix/pix-editor/pull/1899) [BUMP] Update dependency monaco-editor to v0.58.0 (pix-editor).
+- [#1937](https://github.com/1024pix/pix-editor/pull/1937) [BUMP] Update dependency globals to v17.15.0 (pix-editor,api).
+- [#1936](https://github.com/1024pix/pix-editor/pull/1936) [BUMP] Update dependency phrase-js to v3.36.1 (api).
+- [#1935](https://github.com/1024pix/pix-editor/pull/1935) [BUMP] Update dependency pg-boss to v12.40.1 (api).
+- [#1933](https://github.com/1024pix/pix-editor/pull/1933) [BUMP] Update dependency ember-source to v7.4.2 (pix-editor).
+- [#1932](https://github.com/1024pix/pix-editor/pull/1932) [BUMP] Update dependency @playwright/test to v1.65.2 (pix-editor).
+- [#1928](https://github.com/1024pix/pix-editor/pull/1928) [BUMP] Update Node.js to v26.14.0 (.circleci,root,pix-editor,api).
+- [#1926](https://github.com/1024pix/pix-editor/pull/1926) [BUMP] Update dependency html-validate to v11.24.0 (api).
+- [#1925](https://github.com/1024pix/pix-editor/pull/1925) [BUMP] Update dependency @rollup/plugin-babel to v7.2.0 (pix-editor).
+- [#1924](https://github.com/1024pix/pix-editor/pull/1924) [BUMP] Update embroider monorepo (pix-editor).
+- [#1922](https://github.com/1024pix/pix-editor/pull/1922) [BUMP] Update dependency postcss to v8.5.34 (pix-editor).
+- [#1921](https://github.com/1024pix/pix-editor/pull/1921) [BUMP] Update dependency @1024pix/nebulix-ember to v1.6.0 (pix-editor).
+- [#1920](https://github.com/1024pix/pix-editor/pull/1920) [BUMP] Update dependency nock to v15.0.7 (api).
+- [#1919](https://github.com/1024pix/pix-editor/pull/1919) [BUMP] Update dependency js-crypto-random to v1.0.6 (api).
+- [#1918](https://github.com/1024pix/pix-editor/pull/1918) [BUMP] Update dependency @ember/test-helpers to v5.8.1 (pix-editor).
+- [#1917](https://github.com/1024pix/pix-editor/pull/1917) [BUMP] Update dependency @1024pix/oppsy to v1.1.11 (api).
+- [#1910](https://github.com/1024pix/pix-editor/pull/1910) [BUMP] Update linters (pix-editor).
+- [#1896](https://github.com/1024pix/pix-editor/pull/1896) [BUMP] Met à jour Ember en version 7.
+
 ## v4.69.0 (03/12/2026)
 
 
