@@ -1,6 +1,6 @@
 @use 'pix-design-tokens/typography';
 
-.edition-button {
+.edition-button, .edition-link {
   display: flex;
   gap: var(--pix-spacing-2x);
   align-items: center;
