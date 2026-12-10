@@ -1,5 +1,14 @@
 
 
+## v4.72.0 (10/12/2026)
+
+
+### :rocket: Amélioration
+- [#1930](https://github.com/1024pix/pix-editor/pull/1930) [FEATURE] Afficher le trigramme de l'utilisateur ayant créé/modifié le draft-module et la date-heure (PIX-25228).
+
+### :building_construction: Tech
+- [#1939](https://github.com/1024pix/pix-editor/pull/1939) [TECH] Envoyer une notification à Jira lorsqu'une release de Pix Editor est publiée (PIX-25386).
+
 ## v4.71.0 (10/12/2026)
 
 
