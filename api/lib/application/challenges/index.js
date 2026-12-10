@@ -14,9 +14,9 @@ import {
   updateChallenge,
 } from '../../domain/usecases/index.js';
 import { extractParameters } from '../../infrastructure/utils/query-params-utils.js';
+import { challengeId } from '../types.js';
 
-const challengeIdType = Joi.string()
-  .pattern(/^(rec|challenge)[a-zA-Z0-9]+$/)
+const challengeIdType = challengeId()
   .required();
 
 async function _refreshCache({ challenge }) {
