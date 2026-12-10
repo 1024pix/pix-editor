@@ -2,6 +2,7 @@ import { PixIcon, PixTag } from '@1024pix/nebulix-ember';
 import { LinkTo } from '@ember/routing';
 import CopyLink from 'pixeditor/components/buttons/copy-link';
 import EditionButton from 'pixeditor/components/buttons/edition-button';
+import EditionLink from 'pixeditor/components/buttons/edition-link';
 import ChallengeHeader from 'pixeditor/components/competence/prototypes/challenge-header';
 import LocalizedChallenge from 'pixeditor/components/form/localized-challenge';
 import Confirm from 'pixeditor/components/pop-in/confirm';
@@ -63,10 +64,7 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         </li>
       {{else}}
         <li>
-          <a class="edition-button" href={{@controller.previewUrl}} target="_blank">
-            <PixIcon @name="eye" @plainIcon={{true}} @ariaHidden={{true}} />
-            Prévisualiser
-          </a>
+          <EditionLink @href={{@controller.previewUrl}} @label="Prévisualiser" @icon="eye" />
         </li>
         <li>
           <CopyLink @link={{@controller.previewUrl}} />
@@ -78,10 +76,12 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
           </LinkTo>
         </li>
         <li>
-          <a class="edition-button" href={{@controller.translationsUrl}} target="_blank" referrerpolicy="strict-origin">
-            <PixIcon @name="book" @ariaHidden={{true}} />
-            Traductions
-          </a>
+          <EditionLink
+            @href={{@controller.translationsUrl}}
+            @label="Traductions"
+            @icon="book"
+            referrerpolicy="strict-origin"
+          />
         </li>
         {{#if @controller.mayEdit}}
           <li>
