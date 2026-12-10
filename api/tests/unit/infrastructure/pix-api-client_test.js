@@ -100,10 +100,35 @@ describe('Unit | Infrastructure | PIX API Client', () => {
         }
 
         // then
-        expect(loggerSpy).toHaveBeenCalledWith('something went wrong when reaching PixAPI Client', { status: 401, content: 'Non' });
+        expect(loggerSpy).toHaveBeenCalledWith(
+          { status: 401, content: 'Non', url: 'https://api.test.pix.fr/api/cache/model/id' },
+          'something went wrong when reaching PixAPI Client',
+        );
         expect(firstRequestInterceptor.isDone()).to.be.true;
         expect(authInterceptor.isDone()).to.be.true;
         expect(secondRequestInterceptor.isDone()).to.be.true;
+      });
+
+      it('should log and throw the status error even when reading the response body fails', async () => {
+        // given
+        vi.spyOn(cache, 'get').mockReturnValue('token');
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+          ok: false,
+          status: 500,
+          url: 'https://api.test.pix.fr/api/cache/model/id',
+          text: () => Promise.reject(new Error('body read failure')),
+        });
+        const loggerSpy = vi.spyOn(logger, 'error');
+
+        // when
+        const promise = pixApiClient.request({ url: '/api/cache/model/id', payload: {} });
+
+        // then
+        await expect(promise).rejects.toThrow('something went wrong when reaching PixAPI Client, with status 500');
+        expect(loggerSpy).toHaveBeenCalledWith(
+          { status: 500, content: null, url: 'https://api.test.pix.fr/api/cache/model/id' },
+          'something went wrong when reaching PixAPI Client',
+        );
       });
     });
 
@@ -160,6 +185,26 @@ describe('Unit | Infrastructure | PIX API Client', () => {
 
         // then
         expect(cache.set).toHaveBeenCalled();
+      });
+
+      it('should log and throw when authentication fails', async () => {
+        // given
+        vi.spyOn(cache, 'get').mockReturnValue(null);
+        const loggerSpy = vi.spyOn(logger, 'error');
+
+        nock('https://api.test.pix.fr')
+          .post('/api/token', 'username=adminUser&password=123&grant_type=password')
+          .reply(400, 'Bad credentials');
+
+        // when
+        const promise = pixApiClient.request({ url: '/api/cache/model/id', payload: {} });
+
+        // then
+        await expect(promise).rejects.toThrow('fetching token to pix API failed with status 400');
+        expect(loggerSpy).toHaveBeenCalledWith(
+          { status: 400, content: 'Bad credentials' },
+          'Error when fetching token to pix API',
+        );
       });
     });
   });

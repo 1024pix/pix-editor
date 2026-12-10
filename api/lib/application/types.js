@@ -21,7 +21,7 @@ export function frameworkId() {
 }
 
 export function challengeId() {
-  return Joi.string().pattern(/^(rec|challenge)[a-zA-Z0-9]+$/);
+  return Joi.string().pattern(/^(rec|challenge)[a-zA-Z0-9\-]+$/);
 }
 
 export function competenceId() {

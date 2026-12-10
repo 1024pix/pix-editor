@@ -18,7 +18,8 @@ export class SlackNotifier {
         headers: { 'content-type': 'application/json' },
       });
       if (!response.ok) {
-        logger.error('error while sending notification to Slack', { status: response.status, content: await response.text().catch() });
+        const content = await response.text().catch(() => null);
+        logger.error({ status: response.status, content }, 'error while sending notification to Slack');
         throw new Error(`error while sending notification to Slack with status ${response.status}`);
       };
     } catch (err) {

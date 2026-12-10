@@ -1,5 +1,6 @@
 import * as config from '../../config.js';
 import { UnauthorizedError } from '../errors.js';
+import { logger } from '../logger.js';
 
 export async function create() {
   const payload = {
@@ -29,7 +30,8 @@ export async function create() {
   });
   if (response.status === 401) throw new UnauthorizedError();
   if (!response.ok) {
-    logger.error('error while fetching file storage token', { status: response.status, content: await response.text().catch() });
+    const content = await response.text().catch(() => null);
+    logger.error({ status: response.status, content }, 'error while fetching file storage token');
     throw new Error(`error while fetching file storage token with status ${response.status}`);
   }
   const jsonResponse = await response.json();
