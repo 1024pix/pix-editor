@@ -1,5 +1,17 @@
 
 
+## v4.71.0 (10/12/2026)
+
+
+### :rocket: Amélioration
+- [#1929](https://github.com/1024pix/pix-editor/pull/1929) [FEATURE] Ajouter le bouton de duplication sur la page de détail d'un module en production (PIX-25107).
+
+### :bug: Correction
+- [#1938](https://github.com/1024pix/pix-editor/pull/1938) [BUGFIX] Réparer la prévisualisation des épreuves anglaises (PIX-25509).
+
+### :arrow_up: Montée de version
+- [#1934](https://github.com/1024pix/pix-editor/pull/1934) [BUMP] Update dependency @1024pix/stylelint-config to v7 (pix-editor).
+
 ## v4.70.0 (09/12/2026)
 
 
