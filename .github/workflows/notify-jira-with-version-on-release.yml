@@ -1,0 +1,44 @@
+name: Notify Jira with version on release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+jobs:
+  notify-jira-with-version-on-release:
+    if: github.event.created
+    runs-on: arc-runner-set
+    steps:
+      - name: Extract version from tag
+        id: version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: echo "name=${TAG_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate version format
+        env:
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version '$VERSION' is not a valid release version (expected X.Y.Z)"
+            exit 1
+          fi
+          echo "::notice::Notifying Jira with creation of release $VERSION"
+
+      - name: Send version to Jira automation webhook
+        env:
+          VERSION: ${{ steps.version.outputs.name }}
+          WEBHOOK_URL: ${{ vars.JIRA_AUTOMATION_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.JIRA_AUTOMATION_WEBHOOK_SECRET }}
+        run: |
+          curl --fail-with-body \
+            --silent \
+            --show-error \
+            --retry 3 \
+            --request POST "$WEBHOOK_URL" \
+            --header "Content-Type: application/json" \
+            --header "X-Automation-Webhook-Token: $WEBHOOK_SECRET" \
+            --data "{\"version\":\"$VERSION\"}"
