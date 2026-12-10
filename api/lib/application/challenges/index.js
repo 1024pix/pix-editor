@@ -1,5 +1,5 @@
 import Joi from 'joi';
-import { logger } from '../../infrastructure/logger.js';
+import { child } from '../../infrastructure/logger.js';
 import { attachmentRepository, challengeRepository } from '../../infrastructure/repositories/index.js';
 import { challengeSerializer } from '../../infrastructure/serializers/jsonapi/index.js';
 import * as securityPreHandlers from '../security-pre-handlers.js';
@@ -15,6 +15,8 @@ import {
 } from '../../domain/usecases/index.js';
 import { extractParameters } from '../../infrastructure/utils/query-params-utils.js';
 import { challengeId } from '../types.js';
+
+const logger = child('application:challenges', { event: 'challenge-preview' });
 
 const challengeIdType = challengeId()
   .required();
@@ -33,7 +35,7 @@ async function _refreshCache({ challenge }) {
       pixApiClient,
     });
   } catch (err) {
-    logger.error(err);
+    logger.error({ err, challengeId: challenge.id, locale: challenge.locales[0] }, 'Pix API cache refresh failed, preview may be stale');
   }
 }
 

@@ -1,9 +1,25 @@
 import nock from 'nock';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { create } from '../../../../lib/infrastructure/repositories/file-storage-token-repository.js';
+import { logger } from '../../../../lib/infrastructure/logger.js';
 
 describe('Integration | Repository | file-storage-token-repository', () => {
   describe('#create', () => {
+    it('logs and throws when the storage auth fails', async function() {
+      const loggerSpy = vi.spyOn(logger, 'error');
+      nock('https://storage.auth.example.net')
+        .post('/api/auth')
+        .reply(500, 'Storage down');
+
+      const promise = create();
+
+      await expect(promise).rejects.toThrow('error while fetching file storage token with status 500');
+      expect(loggerSpy).toHaveBeenCalledWith(
+        { status: 500, content: 'Storage down' },
+        'error while fetching file storage token',
+      );
+    });
+
     it('fetches correctly', async function() {
       const payload = {
         auth: {

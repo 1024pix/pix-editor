@@ -31,7 +31,8 @@ async function _callAPIWithRetry(fn, renewToken = false) {
   const response = await fn(token);
   if (response.status === 401 && !renewToken) return _callAPIWithRetry(fn, true);
   if (!response.ok) {
-    logger.error('something went wrong when reaching PixAPI Client', { status: response.status, content: await response.text().catch() });
+    const content = await response.text().catch(() => null);
+    logger.error({ status: response.status, content, url: response.url }, 'something went wrong when reaching PixAPI Client');
     throw new Error(`something went wrong when reaching PixAPI Client, with status ${response.status}`);
   }
 }
@@ -49,7 +50,8 @@ async function _authenticate() {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
   });
   if (!response.ok) {
-    logger.error('Error when fetching token to pix API', { status: response.status, content: await response.text().catch() });
+    const content = await response.text().catch(() => null);
+    logger.error({ status: response.status, content }, 'Error when fetching token to pix API');
     throw new Error(`fetching token to pix API failed with status ${response.status}`);
   };
 
