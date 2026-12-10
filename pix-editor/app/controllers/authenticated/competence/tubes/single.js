@@ -34,13 +34,6 @@ export default class SingleController extends Controller {
     return this.access.mayMoveTube(this.tube);
   }
 
-  get disableSaveButton() {
-    if (!this.creation) {
-      return false;
-    }
-    return this.isEmptyMandatoryField;
-  }
-
   @action
   maximize() {
     this.parentController.maximizeLeft(true);
