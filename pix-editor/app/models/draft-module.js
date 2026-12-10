@@ -8,6 +8,7 @@ export default class DraftModule extends BaseModule {
 
   @attr hasBeenValidated;
   @attr validationErrors;
+  @attr modifiedBy;
 
   get isDraft() {
     return true;

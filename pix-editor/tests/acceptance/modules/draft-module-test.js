@@ -19,7 +19,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       this.server.create('draft-module', {
         id,
         internalTitle: 'MON_BEAU_MODULE',
-        updatedAt: '2026-08-14T08:54:10.449Z',
+        updatedAt: new Date(2026, 7, 14, 10, 54),
       });
 
       return authenticateSession();
@@ -49,7 +49,7 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       assert.strictEqual(currentURL(), `/modules/workbench/${id}`);
       assert.dom(screen.getByRole('heading', { name: 'MON_BEAU_MODULE' })).exists();
       assert.dom(screen.getByText('● brouillon')).exists();
-      assert.dom(screen.getByText('Dernière modification le 14/08/2026')).exists();
+      assert.dom(screen.getByText('Dernière modification par ABC le 14/08/2026 à 10:54')).exists();
 
       await waitForMonacoEditorToSettle();
     });

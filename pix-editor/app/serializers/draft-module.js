@@ -9,5 +9,6 @@ export default class DraftModuleSerializer extends ApplicationSerializer {
     hasBeenValidated: { serialize: false },
     validationErrors: { serialize: false },
     updatedAt: { serialize: false },
+    modifiedBy: { serialize: false },
   };
 }
