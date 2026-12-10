@@ -1,5 +1,11 @@
 
 
+## v4.72.1 (10/12/2026)
+
+
+### :bug: Correction
+- [#1940](https://github.com/1024pix/pix-editor/pull/1940) [BUGFIX] Utiliser le bon runner pour l'action de notification de Jira (PIX-25386).
+
 ## v4.72.0 (10/12/2026)
 
 
