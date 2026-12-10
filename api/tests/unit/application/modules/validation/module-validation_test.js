@@ -391,9 +391,9 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           proposals: Array.from(Array(4)).map((_, i) => ({
             id: `${i + 1}`,
             content: `Proposition ${i + 1}`,
-            feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>` },
+            isSolution: i === 0,
+            feedback: { state: i === 0 ? 'Bien joué !' : 'Eh non.', diagnosis: `<p> Diagnostic ${i + 1}</p>` },
           })),
-          solution: '1',
           neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
@@ -1012,7 +1012,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
       });
     });
 
-    describe('when a QCU discovery solution does not match any proposal', function() {
+    describe('when no QCU discovery proposal is marked as solution', function() {
       it('should reject the element', async function() {
         // given
         const sample = {
@@ -1020,11 +1020,10 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           type: 'qcu-discovery',
           instruction: '<p>Une question découverte ?</p>',
           proposals: [
-            { id: '1', content: 'Proposition 1', feedback: { diagnosis: '<p>1</p>' } },
-            { id: '2', content: 'Proposition 2', feedback: { diagnosis: '<p>2</p>' } },
-            { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' } },
+            { id: '1', content: 'Proposition 1', isSolution: false, feedback: { state: 'Eh non.', diagnosis: '<p>1</p>' } },
+            { id: '2', content: 'Proposition 2', isSolution: false, feedback: { state: 'Eh non.', diagnosis: '<p>2</p>' } },
+            { id: '3', content: 'Proposition 3', isSolution: false, feedback: { state: 'Eh non.', diagnosis: '<p>3</p>' } },
           ],
-          solution: '4',
           neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
@@ -1035,7 +1034,34 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           throw new Error('Joi validation should have thrown');
         } catch (joiError) {
           // then
-          expect(joiError.message).to.equal('"value" : La solution doit correspondre à une proposition existante');
+          expect(joiError.message).to.equal('"value" : Exactement une proposition doit être marquée comme solution');
+        }
+      });
+    });
+
+    describe('when multiple QCU discovery proposals are marked as solution', function() {
+      it('should reject the element', async function() {
+        // given
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [
+            { id: '1', content: 'Proposition 1', isSolution: true, feedback: { state: 'Bien joué !', diagnosis: '<p>1</p>' } },
+            { id: '2', content: 'Proposition 2', isSolution: true, feedback: { state: 'Bien joué !', diagnosis: '<p>2</p>' } },
+            { id: '3', content: 'Proposition 3', isSolution: false, feedback: { state: 'Eh non.', diagnosis: '<p>3</p>' } },
+          ],
+          neutralFeedback: { diagnosis: '' },
+          hasShortProposals: false,
+        };
+
+        // when
+        try {
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          throw new Error('Joi validation should have thrown');
+        } catch (joiError) {
+          // then
+          expect(joiError.message).to.equal('"value" : Exactement une proposition doit être marquée comme solution');
         }
       });
     });
@@ -1103,7 +1129,6 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           type: 'qcu-discovery',
           instruction: '<p>Une question découverte ?</p>',
           proposals: [],
-          solution: '1',
           neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
@@ -1127,9 +1152,9 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
           proposals: [{
             id: '1',
             content: 'contenu',
-            feedback: { diagnosis: '' },
+            isSolution: true,
+            feedback: { state: 'Bien joué !', diagnosis: '' },
           }],
-          solution: '1',
           neutralFeedback: { diagnosis: '' },
           hasShortProposals: false,
         };
