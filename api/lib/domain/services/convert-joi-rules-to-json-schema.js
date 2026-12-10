@@ -239,12 +239,18 @@ function generateIfThenOtherwiseSchema(match) {
   const conditionalKeyName = Object.keys(match.is.keys)[0];
   const schemaProperties = { [conditionalKeyName]: { const: match.is.keys[conditionalKeyName].allow[0].override } };
 
-  return {
+  const schema = {
     ...baseSchema,
-    title: match.otherwise.keys.type.allow[0],
     if: { properties: schemaProperties },
     then: { properties: convertFromType(match.then).properties },
   };
+
+  const title = match.otherwise.keys?.type?.allow?.[0];
+  if (title !== undefined) {
+    schema.title = title;
+  }
+
+  return schema;
 }
 
 function convertAlternatives(joiAlternativesDescribedSchema) {
