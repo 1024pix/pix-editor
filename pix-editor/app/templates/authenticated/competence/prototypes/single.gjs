@@ -5,6 +5,7 @@ import formatDate from 'ember-intl/helpers/format-date';
 import t from 'ember-intl/helpers/t';
 import CopyLink from 'pixeditor/components/buttons/copy-link';
 import EditionButton from 'pixeditor/components/buttons/edition-button';
+import EditionLink from 'pixeditor/components/buttons/edition-link';
 import ChallengeHeader from 'pixeditor/components/competence/prototypes/challenge-header';
 import Challenge from 'pixeditor/components/form/challenge';
 import ChallengeLog from 'pixeditor/components/pop-in/challenge-log';
@@ -162,10 +163,7 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         </li>
       {{else}}
         <li>
-          <a class="edition-button" href={{@controller.challenge.previewUrl}} target="_blank">
-            <PixIcon @name="eye" @plainIcon={{true}} @ariaHidden={{true}} />
-            Prévisualiser
-          </a>
+          <EditionLink @href={{@controller.challenge.previewUrl}} @label="Prévisualiser" @icon="eye" />
         </li>
         <li><CopyLink @link={{@controller.challenge.previewUrl}} />
         </li>
