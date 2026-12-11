@@ -54,6 +54,20 @@
   .ui.button {
     color: black !important;
   }
+
+  &--centered-title {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    .skill-header__title {
+      grid-column: 2;
+    }
+
+    > :last-child {
+      justify-self: end;
+    }
+  }
 }
 
 .skill-status-actions {

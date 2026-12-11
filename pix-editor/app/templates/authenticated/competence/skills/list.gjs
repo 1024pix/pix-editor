@@ -1,16 +1,13 @@
+import { PixIconButton } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import Skills from 'pixeditor/components/list/skills';
 <template>
-  <div class="main-title skill-header">
-    <h1 class="ui header">
-      <div class="ui right floated menu">
-        <button class="ui button icon item" {{on "click" @controller.close}} type="button"><i
-            class="icon window close"
-          ></i></button>
-      </div>
+  <div class="skill-header skill-header--centered-title">
+    <h1 class="skill-header__title">
       Versions de
       {{@controller.firstSkill.name}}
     </h1>
+    <PixIconButton @ariaLabel="Fermer la fenêtre" @iconName="close" @triggerAction={{@controller.close}} />
   </div>
   <div class="ui attached segment competence">
     <Skills @list={{@controller.model.sortedSkills}} />

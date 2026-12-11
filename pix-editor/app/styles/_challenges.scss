@@ -97,6 +97,7 @@ img.clickable {
 
 .challenge-header {
   z-index: 1;
+  min-height: 50px;
   background-color: var(--pix-secondary-50);
   border-bottom: 1px solid var(--pix-secondary-300);
 
