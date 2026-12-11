@@ -3,6 +3,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import t from 'ember-intl/helpers/t';
 import DraftModuleDiff from 'pixeditor/components/modules/draft-module-diff';
+import EmptyDiagnosesNotification from 'pixeditor/components/modules/empty-diagnoses-notification';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModuleNotification from 'pixeditor/components/modules/module-notification';
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
@@ -81,6 +82,7 @@ export default class DraftModule extends Component {
     <main class="page-body">
       <section class="page-section module-form">
         <ModuleNotification @module={{@model.draftModule}} />
+        <EmptyDiagnosesNotification @module={{@model.draftModule}} />
         {{#if this.hasValidationErrors}}
           <ModuleValidationErrors @validationErrors={{this.validationErrors}} />
         {{else}}

@@ -79,6 +79,12 @@ modules:
       no-results: Aucun résultat
       production-detail: Voir le détail du module en prod
       status: Statut
+    empty-diagnoses-notification:
+      title: '{count, plural, one {1 QCU découverte a} other {# QCU découverte ont}} un feedback neutre vide'
+      information: Pensez à compléter le diagnosis du feedback neutre des éléments ci-dessous.
+      collapse: Tout replier
+      element-id: "Id de l'élément :"
+      expand: '{count, plural, one {Voir l’élément concerné} other {Voir les éléments concernés}}'
     module-notification:
       draft-information: Ce module possède une version disponible en production.
       draft-redirection: Voir le détail du module en prod
