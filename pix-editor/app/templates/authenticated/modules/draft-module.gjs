@@ -19,7 +19,7 @@ export default class DraftModule extends Component {
   }
 
   get hasValidationErrors() {
-    return !this.args.model.draftModule.hasBeenValidated && this.validationErrors?.length > 0;
+    return this.args.model.draftModule.hasDisplayedValidationErrors;
   }
 
   get validationErrors() {

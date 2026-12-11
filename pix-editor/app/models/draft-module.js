@@ -1,8 +1,12 @@
+import { service } from '@ember/service';
 import { attr, belongsTo } from '@ember-data/model';
+import { findQcuDiscoveriesWithEmptyNeutralDiagnosis } from 'pixeditor/utils/empty-diagnoses';
 
 import BaseModule from './base-module';
 
 export default class DraftModule extends BaseModule {
+  @service intl;
+
   @belongsTo('module', { inverse: 'draftModule', async: true }) module;
   @belongsTo('draft-module-diff', { inverse: null, async: true }) diff;
 
@@ -15,7 +19,27 @@ export default class DraftModule extends BaseModule {
   }
 
   get displayedValidationErrors() {
-    return this.validationErrors ?? [];
+    return this.displayedValidationErrorsFor(this.sections);
+  }
+
+  get hasDisplayedValidationErrors() {
+    return this.hasDisplayedValidationErrorsFor(this.sections);
+  }
+
+  displayedValidationErrorsFor(sections) {
+    return [...(this.validationErrors ?? []), ...this._emptyNeutralDiagnosisErrors(sections)];
+  }
+
+  hasDisplayedValidationErrorsFor(sections) {
+    const hasApiValidationErrors = !this.hasBeenValidated && this.validationErrors?.length > 0;
+    return hasApiValidationErrors || this._emptyNeutralDiagnosisErrors(sections).length > 0;
+  }
+
+  _emptyNeutralDiagnosisErrors(sections) {
+    return findQcuDiscoveriesWithEmptyNeutralDiagnosis(sections).map(({ elementId }) => ({
+      message: this.intl.t('modules.components.validation-errors.empty-neutral-diagnosis', { elementId }),
+      isSchemaError: false,
+    }));
   }
 
   get moduleId() {
