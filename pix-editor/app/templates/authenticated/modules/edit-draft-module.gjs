@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModulixEditorButton from 'pixeditor/components/modules/modulix-editor-button';
 import ModuleValidationErrors from 'pixeditor/components/modules/validation-errors';
@@ -13,6 +14,19 @@ export default class NewModule extends Component {
   @service notifications;
   @service router;
   @service store;
+
+  @tracked editedSections;
+
+  @action
+  onModuleDataChange(moduleData) {
+    if (moduleData) {
+      this.editedSections = moduleData.sections;
+    }
+  }
+
+  get sectionsToValidate() {
+    return this.editedSections ?? this.args.model.draftModule.sections;
+  }
 
   @action
   async saveModule({ internalTitle, title, isBeta, slug, visibility, details, sections, glossary }) {
@@ -64,11 +78,11 @@ export default class NewModule extends Component {
   }
 
   get hasValidationErrors() {
-    return !this.args.model.draftModule.hasBeenValidated && this.validationErrors?.length > 0;
+    return this.args.model.draftModule.hasDisplayedValidationErrorsFor(this.sectionsToValidate);
   }
 
   get validationErrors() {
-    return this.args.model.draftModule.displayedValidationErrors;
+    return this.args.model.draftModule.displayedValidationErrorsFor(this.sectionsToValidate);
   }
 
   get links() {
@@ -107,7 +121,11 @@ export default class NewModule extends Component {
           <ModuleValidationErrors @validationErrors={{this.validationErrors}} @isEditPage={{true}} />
         {{/if}}
 
-        <ModuleForm @module={{@model.draftModule}} @saveModule={{this.saveModule}} />
+        <ModuleForm
+          @module={{@model.draftModule}}
+          @saveModule={{this.saveModule}}
+          @onModuleDataChange={{this.onModuleDataChange}}
+        />
       </section>
     </main>
   </template>
