@@ -351,7 +351,8 @@
                           }
                         }
                       ],
-                      "solution": "1"
+                      "solution": "1",
+                      "neutralFeedback": {"diagnosis":  "Il y en a 8 !"}
                     }
                   ]
                 }
@@ -484,17 +485,10 @@
                     "feedback": {
                       "diagnosis": "<p>Un gâteau moelleux et gourmand qui se marie parfaitement avec une tasse de thé ou de café.</p>"
                     }
-                  },
-                  {
-                    "id": "5",
-                    "content": "Je ne sais pas",
-                    "feedback": {
-                      "diagnosis": "<p>Tous les goûts sont dans la nature !</p>"
-                    }
                   }
                 ],
                 "solution": "1",
-                "neutralFeedback": { "diagnosis": "" }
+                "neutralFeedback": { "diagnosis": "Tous les goûts sont dans la nature !" }
               }
             }
           ]
@@ -541,6 +535,7 @@
                     }
                   }
                 ],
+                "neutralFeedback": { "diagnosis": "Tous les goûts sont dans la nature !" },
                 "solution": "1"
               }
             },
@@ -574,7 +569,8 @@
                     }
                   }
                 ],
-                "solution": "2"
+                "solution": "2",
+                "neutralFeedback": { "diagnosis": "2🐶/2🐱" }
               }
             }
           ]

@@ -24,7 +24,7 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
       .min(1)
       .required(),
     solution: proposalIdSchema.required(),
-    neutralFeedback: feedbackNeutralSchema,
+    neutralFeedback: feedbackNeutralSchema.required(),
   }).custom((value, helpers) => {
     const proposalIds = value.proposals.map((proposal) => proposal.id);
     if (!proposalIds.includes(value.solution)) {
