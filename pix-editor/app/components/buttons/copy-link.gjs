@@ -1,3 +1,4 @@
+import { PixIcon } from '@1024pix/nebulix-ember';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
@@ -17,8 +18,8 @@ export default class CopyLink extends Component {
   }
 
   <template>
-    <button class="ui button item" {{on "click" this.copyLink}} type="button">
-      <i class="linkify icon"></i>
+    <button class="edition-button" {{on "click" this.copyLink}} type="button">
+      <PixIcon @name="link" @ariaHidden={{true}} />
       Copier le lien
     </button>
   </template>

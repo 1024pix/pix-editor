@@ -235,7 +235,7 @@ module('Acceptance | Localized-Challenge', function (hooks) {
       await clickByText('Nom du domaine');
       await clickByText('1.1 Nom de compétence');
       await clickByText('@acquis2');
-      await clickByText('Déclinaisons >>');
+      await clickByText('Déclinaisons >');
       await clickByText('Instruction de la déclinaison');
       await clickByText('Version nl');
 

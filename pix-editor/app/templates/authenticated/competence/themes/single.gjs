@@ -1,6 +1,8 @@
 import { on } from '@ember/modifier';
+import EditionButton from 'pixeditor/components/buttons/edition-button';
 import Theme from 'pixeditor/components/form/theme';
 import scrollTop from 'pixeditor/modifiers/scroll-top';
+
 <template>
   <div class="tube-header">
     <div class="ui menu">
@@ -22,24 +24,26 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
     <div class="tube-data" {{scrollTop @controller.edition}}>
       <Theme @theme={{@controller.theme}} @edition={{@controller.edition}} />
     </div>
-    <div class="ui vertical compact labeled icon menu tube-menu">
+    <ul class="edition-menu">
       {{#if @controller.edition}}
-        <button class="ui button item important-action" type="button" {{on "click" @controller.save}}>
-          <i class="save icon"></i>
-          Enregistrer
-        </button>
-        <button class="ui button item" type="button" {{on "click" @controller.cancelEdit}}>
-          <i class="ban icon"></i>
-          Annuler
-        </button>
+        <li>
+          <EditionButton
+            @class="edition-button--important"
+            @action={{@controller.save}}
+            @label="Enregistrer"
+            @icon="check"
+          />
+        </li>
+        <li>
+          <EditionButton @action={{@controller.cancelEdit}} @label="Annuler" @icon="close" />
+        </li>
       {{else}}
         {{#if @controller.mayEdit}}
-          <button class="ui button item" type="button" {{on "click" @controller.edit}}>
-            <i class="edit icon"></i>
-            Modifier
-          </button>
+          <li>
+            <EditionButton @action={{@controller.edit}} @label="Modifier" @icon="edit" />
+          </li>
         {{/if}}
       {{/if}}
-    </div>
+    </ul>
   </div>
 </template>

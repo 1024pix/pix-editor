@@ -8,8 +8,4 @@
   &__data {
     @extend .challenge-data;
   }
-
-  &__menu {
-    @extend %challenge-menu;
-  }
 }

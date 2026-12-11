@@ -4,6 +4,8 @@ import { LinkTo } from '@ember/routing';
 import formatDate from 'ember-intl/helpers/format-date';
 import t from 'ember-intl/helpers/t';
 import CopyLink from 'pixeditor/components/buttons/copy-link';
+import EditionButton from 'pixeditor/components/buttons/edition-button';
+import EditionLink from 'pixeditor/components/buttons/edition-link';
 import ChallengeHeader from 'pixeditor/components/competence/prototypes/challenge-header';
 import Challenge from 'pixeditor/components/form/challenge';
 import ChallengeLog from 'pixeditor/components/pop-in/challenge-log';
@@ -91,12 +93,16 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
           </div>
         {{/if}}
         {{#if @controller.mayMove}}
-          <button
-            title="Déplacer l'épreuve"
-            class="ui icon button item"
-            {{on "click" @controller.movePrototype}}
-            type="button"
-          ><i class="icon random"></i></button>
+          <PixTooltip @id="move-prototype-tooltip" @position="top-right" @isInline={{true}}>
+            <:triggerElement>
+              <PixIconButton
+                aria-labelledby="move-prototype-tooltip"
+                @iconName="readMore"
+                @triggerAction={{@controller.movePrototype}}
+              />
+            </:triggerElement>
+            <:tooltip>Déplacer l'épreuve</:tooltip>
+          </PixTooltip>
         {{/if}}
       {{/unless}}
     </:actions>
@@ -136,82 +142,81 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         @checkEmbedURL={{@controller.checkEmbedURL}}
       />
     </div>
-    <div class="ui vertical compact labeled icon menu challenge-menu">
+    <ul class="edition-menu">
       {{#if @controller.edition}}
-        <button
-          data-test-save-challenge-button
-          class="ui button item important-action"
-          {{on "click" @controller.save}}
-          type="button"
-        >
-          <i class="save icon"></i>
-          Enregistrer
-        </button>
-        <button
-          data-test-cancel-challenge-button
-          class="ui button item"
-          {{on "click" @controller.cancelEdit}}
-          type="button"
-        >
-          <i class="ban icon"></i>
-          Annuler
-        </button>
+        <li>
+          <EditionButton
+            data-test-save-challenge-button
+            @class="edition-button--important"
+            @action={{@controller.save}}
+            @label="Enregistrer"
+            @icon="check"
+          />
+        </li>
+        <li>
+          <EditionButton
+            data-test-cancel-challenge-button
+            @action={{@controller.cancelEdit}}
+            @label="Annuler"
+            @icon="close"
+          />
+        </li>
       {{else}}
-        <a class="ui button item" href={{@controller.challenge.previewUrl}} target="_blank">
-          <i class="eye icon"></i>
-          Prévisualiser
-        </a>
-        <CopyLink @link={{@controller.challenge.previewUrl}} />
+        <li>
+          <EditionLink @href={{@controller.challenge.previewUrl}} @label="Prévisualiser" @icon="eye" />
+        </li>
+        <li><CopyLink @link={{@controller.challenge.previewUrl}} />
+        </li>
         {{#each @controller.challenge.otherLocalizedChallenges as |localizedChallenge|}}
-          <LinkTo
-            @route={{@controller.localizedChallengeLinkRoute}}
-            @models={{@controller.getLocalizedChallengeLinkModels localizedChallenge}}
-            class="ui button item"
-          >
-            <i class="globe icon"></i>
-            Version
-            {{localizedChallenge.locale}}
-          </LinkTo>
+          <li>
+            <LinkTo
+              class="edition-button"
+              @route={{@controller.localizedChallengeLinkRoute}}
+              @models={{@controller.getLocalizedChallengeLinkModels localizedChallenge}}
+            >
+              <PixIcon @name="globe" @ariaHidden={{true}} />
+              Version
+              {{localizedChallenge.locale}}
+            </LinkTo>
+          </li>
         {{/each}}
         {{#if @controller.mayEdit}}
-          <button
-            data-test-modify-challenge-button={{@controller.challenge.id}}
-            class="ui button item"
-            {{on "click" @controller.edit}}
-            type="button"
-          >
-            <i class="edit icon"></i>
-            Modifier
-          </button>
+          <li>
+            <EditionButton
+              data-test-modify-challenge-button={{@controller.challenge.id}}
+              @action={{@controller.edit}}
+              @label="Modifier"
+              @icon="edit"
+            />
+          </li>
         {{/if}}
         {{#if @controller.mayDuplicate}}
-          <button class="ui button item" {{on "click" @controller.duplicate}} type="button">
-            <i class="copy icon"></i>
-            Dupliquer
-          </button>
+          <li>
+            <EditionButton @action={{@controller.duplicate}} @label="Dupliquer" @icon="copy" />
+          </li>
         {{/if}}
         {{#if @controller.mayAccessAlternatives}}
-          <button class="ui button item alternatives" {{on "click" @controller.showAlternatives}} type="button">
-            <i class="cubes icon"></i>
-            Déclinaisons &gt;&gt;
-          </button>
+          <li>
+            <EditionButton
+              @class="edition-button--alternatives"
+              @action={{@controller.showAlternatives}}
+              @label="Déclinaisons &gt;"
+              @icon="extension"
+            />
+          </li>
         {{/if}}
         {{#if @controller.maySwitchGenealogy}}
-          <button
-            class="ui button item switch-genealogy"
-            {{on "click" @controller.switchGenealogy}}
-            type="button"
-            title="Inverser cette déclinaison avec le prototype"
-          >
-            <i class="exchange icon"></i>
-            <span>
-              Inverser avec
-              <br />le prototype
-            </span>
-          </button>
+          <li>
+            <EditionButton
+              title="Inverser cette déclinaison avec le prototype"
+              @action={{@controller.switchGenealogy}}
+              @label="Inverser avec le prototype"
+              @icon="signpost"
+            />
+          </li>
         {{/if}}
       {{/if}}
-    </div>
+    </ul>
   </div>
   <ChallengeLog
     @challenge={{@controller.challenge}}

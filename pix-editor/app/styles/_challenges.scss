@@ -76,25 +76,6 @@ img.clickable {
   margin: auto;
 }
 
-.dropdown-content-challenge {
-  & > .item {
-    margin: 0;
-    padding: 0.7em 1.4em;
-    font-size: 16px !important;
-    border-radius: 0;
-
-    &.validate {
-      color: global.$production-color !important;
-      background-color: global.$production-background-color !important;
-    }
-
-    &.archive {
-      color: global.$archived-color !important;
-      background-color: global.$archived-background-color !important;
-    }
-  }
-}
-
 .challenge-header {
   z-index: 1;
   background-color: var(--pix-secondary-50);
@@ -222,49 +203,6 @@ img.clickable {
       }
     }
   }
-}
-
-%challenge-menu {
-  margin-top: 0;
-  border: none;
-  border-left: 1px solid rgba(34, 36, 38, 0.15);
-  box-shadow: none;
-
-  div.item::before {
-    display: none;
-  }
-
-  .item {
-    &.alternatives {
-      color: #2185d0;
-    }
-  }
-
-  .switch-genealogy {
-    display: flex;
-    flex-direction: row !important;
-    gap: 0.25rem;
-    align-items: center;
-
-    i {
-      width: 16px !important;
-      margin-bottom: 0;
-    }
-  }
-}
-
-.ui.menu.challenge-menu {
-  @extend %challenge-menu;
-}
-
-#copyZone {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  color: #fff;
-  background: transparent;
-  border: none;
-  outline: none;
 }
 
 .file-remove {
