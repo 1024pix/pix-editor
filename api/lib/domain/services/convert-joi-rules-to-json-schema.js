@@ -97,17 +97,33 @@ function convertString(joiStringDescribedSchema) {
   }
 
   if (joiStringDescribedSchema.allow?.length > 0) {
-    const enumValues = joiStringDescribedSchema.allow.filter((allow) => allow.length > 0);
-    if (enumValues.length > 0) {
+    // With Joi.valid() (flag "only"), an empty string is a legit enum value
+    const isEnum = hasFlag(joiStringDescribedSchema.flags, 'only', true);
+    const enumValues = joiStringDescribedSchema.allow.filter((allow) => isEnum || allow.length > 0);
+    if (enumValues.some((allow) => allow.length > 0)) {
       jsonSchema.enum = enumValues;
     }
 
-    const isEnumWithOnlyOneValidValue
-      = hasFlag(joiStringDescribedSchema.flags, 'only', true) && enumValues.length === 1 && !allowsEmptyString;
+    const isEnumWithOnlyOneValidValue = isEnum && enumValues.length === 1 && !allowsEmptyString;
 
     if (isEnumWithOnlyOneValidValue) {
       jsonSchema.default = enumValues[0];
       jsonSchema.readOnly = true;
+    }
+
+    const enumGroups = getMeta(joiStringDescribedSchema, 'enumGroups');
+    if (enumGroups !== undefined && jsonSchema.enum !== undefined) {
+      // Consumed by modulix-editor to render a <select> with <optgroup>
+      jsonSchema.options = { ...jsonSchema.options, enum_groups: enumGroups };
+    }
+
+    const enumTitles = getMeta(joiStringDescribedSchema, 'enumTitles');
+    if (enumTitles !== undefined && jsonSchema.enum !== undefined) {
+      // JSON Editor expects titles in the same order as enum values
+      jsonSchema.options = {
+        ...jsonSchema.options,
+        enum_titles: jsonSchema.enum.map((value) => enumTitles[value] ?? value),
+      };
     }
   }
 
@@ -271,6 +287,10 @@ function convertAlternatives(joiAlternativesDescribedSchema) {
 
 function convertRegex(regex) {
   return regex.slice(1, -1).replace(/\\d/g, '[0-9]');
+}
+
+function getMeta(joiDescribedSchema, metaName) {
+  return joiDescribedSchema.metas?.find((meta) => meta[metaName] !== undefined)?.[metaName];
 }
 
 function getCustomErrorMessage(rules) {

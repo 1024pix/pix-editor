@@ -226,6 +226,72 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
         expect(jsonSchema.readOnly).to.be.undefined;
         expect(jsonSchema.default).to.be.undefined;
       });
+
+      it('should keep empty string in enum when Joi.string.valid() contains it', function() {
+        const joiSchema = Joi.string().valid('', 'Eh oui !', 'Eh non.');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema).to.deep.equal({
+          type: 'string',
+          format: null,
+          enum: [
+            '',
+            'Eh oui !',
+            'Eh non.',
+          ],
+          options: null,
+        });
+      });
+
+      describe('enumGroups meta', function() {
+        it('should convert Joi.string.valid().meta({ enumGroups }) to JSON Schema with options enum_groups', function() {
+          const enumGroups = { 'Groupe A': ['a1', 'a2'], 'Groupe B': ['b1'] };
+          const joiSchema = Joi.string().valid('a1', 'a2', 'b1').meta({ enumGroups });
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+          expect(jsonSchema).to.deep.equal({
+            type: 'string',
+            format: null,
+            enum: [
+              'a1',
+              'a2',
+              'b1',
+            ],
+            minLength: 1,
+            options: { enum_groups: enumGroups },
+          });
+        });
+
+        it('should keep options infoText alongside enum_groups', function() {
+          const enumGroups = { 'Groupe A': ['a1'], 'Groupe B': ['b1'] };
+          const joiSchema = Joi.string().valid('a1', 'b1').description('cool gang').meta({ enumGroups });
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+          expect(jsonSchema.options).to.deep.equal({ infoText: 'cool gang', enum_groups: enumGroups });
+        });
+
+        it('should ignore enumGroups meta when there is no enum', function() {
+          const joiSchema = Joi.string().meta({ enumGroups: { 'Groupe A': ['a1'] } });
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+          expect(jsonSchema.options).to.be.null;
+        });
+      });
+
+      describe('enumTitles meta', function() {
+        it('should convert Joi.string.valid().meta({ enumTitles }) to JSON Schema with options enum_titles in enum order', function() {
+          const joiSchema = Joi.string().valid('', 'Eh oui !', 'Eh non.').meta({ enumTitles: { '': 'Aucun' } });
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+          expect(jsonSchema.options).to.deep.equal({ enum_titles: [
+            'Aucun',
+            'Eh oui !',
+            'Eh non.',
+          ] });
+        });
+
+        it('should keep enum_groups alongside enum_titles when both metas are in the same .meta()', function() {
+          const enumGroups = { Neutre: [''], Positif: ['Eh oui !'] };
+          const joiSchema = Joi.string().valid('', 'Eh oui !').meta({ enumGroups, enumTitles: { '': 'Aucun' } });
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+          expect(jsonSchema.options).to.deep.equal({ enum_groups: enumGroups, enum_titles: ['Aucun', 'Eh oui !'] });
+        });
+      });
     });
 
     describe('external', function() {
