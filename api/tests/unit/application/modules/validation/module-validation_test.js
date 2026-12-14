@@ -1040,6 +1040,36 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
       });
     });
 
+    describe('when a QCU discovery proposal feedback state is not an allowed value', function() {
+      it('should reject the element', async function() {
+        // given
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [{ id: '1', content: 'Proposition 1', feedback: { state: 'Bravo !', diagnosis: '<p>1</p>' } }],
+          solution: '1',
+          neutralFeedback: { diagnosis: '' },
+          hasShortProposals: false,
+        };
+
+        // when
+        try {
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          throw new Error('Joi validation should have thrown');
+        } catch (joiError) {
+          // then
+          expect(joiError.details[0].path).to.deep.equal([
+            'proposals',
+            0,
+            'feedback',
+            'state',
+          ]);
+          expect(joiError.details[0].type).to.equal('any.only');
+        }
+      });
+    });
+
     describe('when a QCU discovery solution does not have a neutralFeedback', function() {
       it('should reject the element', async function() {
         // given
