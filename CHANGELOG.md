@@ -1,5 +1,37 @@
 
 
+## v4.73.0 (15/12/2026)
+
+
+### :building_construction: Tech
+- [#1963](https://github.com/1024pix/pix-editor/pull/1963) [TECH] Mise à jour de vite vers 7.3.8.
+- [#1951](https://github.com/1024pix/pix-editor/pull/1951) [TECH] Rendre le `neutralFeedback` obligatoire (PIX-25259).
+
+### :bug: Correction
+- [#1941](https://github.com/1024pix/pix-editor/pull/1941) [BUGFIX] Correction du contraste sur le header du Skill .
+
+### :arrow_up: Montée de version
+- [#1968](https://github.com/1024pix/pix-editor/pull/1968) [BUMP] Update dependency ember-qunit to v9.2.2 (pix-editor).
+- [#1967](https://github.com/1024pix/pix-editor/pull/1967) [BUMP] Update linters (api,pix-editor).
+- [#1966](https://github.com/1024pix/pix-editor/pull/1966) [BUMP] Update dependency ember-resolver to v13.3.0 (pix-editor).
+- [#1965](https://github.com/1024pix/pix-editor/pull/1965) [BUMP] Update dependency shiki to v4.6.1 (api).
+- [#1964](https://github.com/1024pix/pix-editor/pull/1964) [BUMP] Update dependency @1024pix/oppsy to v1.1.13 (api).
+- [#1962](https://github.com/1024pix/pix-editor/pull/1962) [BUMP] Update dependency @1024pix/stylelint-config to v7.0.4 (pix-editor).
+- [#1960](https://github.com/1024pix/pix-editor/pull/1960) [BUMP] Update dependency html-validate to v11.27.0 (api).
+- [#1959](https://github.com/1024pix/pix-editor/pull/1959) [BUMP] Update dependency standardwebhooks to v1.4.2 (api).
+- [#1957](https://github.com/1024pix/pix-editor/pull/1957) [BUMP] Update dependency @rollup/plugin-commonjs to v29.1.0 (api).
+- [#1955](https://github.com/1024pix/pix-editor/pull/1955) [BUMP] Update dependency js-yaml to v5.5.1 (pix-editor).
+- [#1958](https://github.com/1024pix/pix-editor/pull/1958) [BUMP] Update dependency html-validate to v11.26.0 (api).
+- [#1956](https://github.com/1024pix/pix-editor/pull/1956) [BUMP] Update dependency p-map to v7.1.2 (api).
+- [#1949](https://github.com/1024pix/pix-editor/pull/1949) [BUMP] Update dependency phrase-js to v3.37.0 (api).
+- [#1948](https://github.com/1024pix/pix-editor/pull/1948) [BUMP] Update dependency pg-boss to v12.41.0 (api).
+- [#1947](https://github.com/1024pix/pix-editor/pull/1947) [BUMP] Update dependency html-validate to v11.25.0 (api).
+- [#1946](https://github.com/1024pix/pix-editor/pull/1946) [BUMP] Update stylelint (pix-editor).
+- [#1945](https://github.com/1024pix/pix-editor/pull/1945) [BUMP] Update dependency eslint-plugin-ember to v13.11.10 (pix-editor).
+- [#1943](https://github.com/1024pix/pix-editor/pull/1943) [BUMP] Update dependency @babel/plugin-transform-runtime to v7.29.17 (pix-editor).
+- [#1944](https://github.com/1024pix/pix-editor/pull/1944) [BUMP] Update dependency @embroider/core to v4.6.11 (pix-editor).
+- [#1942](https://github.com/1024pix/pix-editor/pull/1942) [BUMP] Update dependency @1024pix/oppsy to v1.1.12 (api).
+
 ## v4.72.1 (10/12/2026)
 
 
