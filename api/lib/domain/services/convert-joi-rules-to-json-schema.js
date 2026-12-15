@@ -5,6 +5,8 @@ import { child, SCOPES } from '../../infrastructure/logger.js';
 
 const logger = child('devcomp:joi-to-json-schema', { event: SCOPES.DEVCOMP });
 
+const EMPTY_ENUM_VALUE_TITLE = 'Aucun';
+
 export function convertJoiToJsonSchema(joiSchema) {
   if (!Joi.isSchema(joiSchema)) {
     throw new Error('Not a Joi schema');
@@ -98,13 +100,23 @@ function convertString(joiStringDescribedSchema) {
   }
 
   if (joiStringDescribedSchema.allow?.length > 0) {
-    const enumValues = joiStringDescribedSchema.allow.filter((allow) => allow.length > 0);
-    if (enumValues.length > 0) {
+    const isStrictEnum = hasFlag(joiStringDescribedSchema.flags, 'only', true);
+    const nonEmptyValues = joiStringDescribedSchema.allow.filter((allow) => allow.length > 0);
+    // With .valid(), '' is a real choice: keep it in the enum so that JSON Editor can select and validate it,
+    // and give it a readable title instead of a blank option.
+    const enumValues = isStrictEnum && allowsEmptyString ? joiStringDescribedSchema.allow : nonEmptyValues;
+    if (nonEmptyValues.length > 0) {
       jsonSchema.enum = enumValues;
+
+      if (enumValues.includes('')) {
+        jsonSchema.options = {
+          ...jsonSchema.options,
+          enum_titles: enumValues.map((value) => (value === '' ? EMPTY_ENUM_VALUE_TITLE : value)),
+        };
+      }
     }
 
-    const isEnumWithOnlyOneValidValue
-      = hasFlag(joiStringDescribedSchema.flags, 'only', true) && enumValues.length === 1 && !allowsEmptyString;
+    const isEnumWithOnlyOneValidValue = isStrictEnum && nonEmptyValues.length === 1 && !allowsEmptyString;
 
     if (isEnumWithOnlyOneValidValue) {
       jsonSchema.default = enumValues[0];

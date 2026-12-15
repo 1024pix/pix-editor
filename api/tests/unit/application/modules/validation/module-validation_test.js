@@ -404,6 +404,26 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
       }
     });
 
+    it('should validate sample qcu discovery structure with a neutral state on an incorrect proposal', async function() {
+      try {
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [
+            { id: '1', content: 'Proposition 1', isSolution: true, feedback: { state: 'Bien joué !', diagnosis: '<p>1</p>' } },
+            { id: '2', content: 'Proposition 2', isSolution: false, feedback: { state: '', diagnosis: '<p>2</p>' } },
+          ],
+          neutralFeedback: { diagnosis: '' },
+          hasShortProposals: false,
+        };
+
+        await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+      } catch (joiError) {
+        expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
+      }
+    });
+
     it('should validate sample qrocm structure', async function() {
       try {
         const sample = {

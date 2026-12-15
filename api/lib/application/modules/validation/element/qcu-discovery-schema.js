@@ -1,7 +1,7 @@
 import Joi from 'joi';
 
 import { htmlSchema, proposalIdSchema, uuidSchema } from '../utils.js';
-import { feedbackDiscoveryIncorrectSchema, feedbackDiscoverySolutionSchema } from './feedback-discovery-schema.js';
+import { feedbackDiscoveryIncorrectOrNeutralSchema, feedbackDiscoverySolutionSchema } from './feedback-discovery-schema.js';
 import { feedbackNeutralSchema } from './feedback-neutral-schema.js';
 import { proposalContentSchema, shortProposalContentSchema } from './proposal-content-schema.js';
 
@@ -22,7 +22,7 @@ function _getProposalSchema(proposalContentSchema) {
       id: proposalIdSchema.required(),
       content: proposalContentSchema.required(),
       isSolution: Joi.boolean().required(),
-      feedback: feedbackDiscoveryIncorrectSchema.required(),
+      feedback: feedbackDiscoveryIncorrectOrNeutralSchema.required(),
     }),
   });
 }

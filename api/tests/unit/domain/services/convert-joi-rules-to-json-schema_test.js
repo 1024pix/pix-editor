@@ -226,6 +226,39 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
         expect(jsonSchema.readOnly).to.be.undefined;
         expect(jsonSchema.default).to.be.undefined;
       });
+
+      it('should keep empty string in enum and display it as "Aucun" when Joi.string.valid() includes it', function() {
+        const joiSchema = Joi.string().valid('Eh non.', 'Pas tout à fait.', '').default('Eh non.').required();
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema).to.deep.equal({
+          type: 'string',
+          format: null,
+          default: 'Eh non.',
+          enum: [
+            'Eh non.',
+            'Pas tout à fait.',
+            '',
+          ],
+          options: { enum_titles: [
+            'Eh non.',
+            'Pas tout à fait.',
+            'Aucun',
+          ] },
+        });
+      });
+
+      it('should keep description in options when adding enum titles', function() {
+        const joiSchema = Joi.string().valid('qcm', '').description('Type');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema.options).to.deep.equal({ infoText: 'Type', enum_titles: ['qcm', 'Aucun'] });
+      });
+
+      it('should not add empty string in enum nor enum titles when Joi.string.allow() is not strict', function() {
+        const joiSchema = Joi.string().allow('Hello', '');
+        const jsonSchema = convertJoiToJsonSchema(joiSchema);
+        expect(jsonSchema.enum).to.deep.equal(['Hello']);
+        expect(jsonSchema.options).to.be.null;
+      });
     });
 
     describe('external', function() {
