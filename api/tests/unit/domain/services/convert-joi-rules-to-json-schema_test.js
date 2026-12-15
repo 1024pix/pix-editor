@@ -699,6 +699,30 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
           expect(jsonSchema.then.properties.feedback).to.exist;
         });
 
+        it('should not keep otherwise-only constraints in the base schema so that the then branch can be satisfied', function() {
+          // given
+          const joiSchema = Joi.alternatives().conditional(Joi.object({ isSolution: true }).unknown(), {
+            then: Joi.object({
+              isSolution: Joi.boolean().required(),
+              state: Joi.string().valid('Eh oui !').required(),
+            }),
+            otherwise: Joi.object({
+              isSolution: Joi.boolean().required(),
+              state: Joi.string().valid('Eh non.').required(),
+            }),
+          });
+
+          // when
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+
+          // then
+          expect(jsonSchema.properties).to.deep.equal({ isSolution: { type: 'boolean' }, state: {} });
+          expect(jsonSchema.then.properties.state.enum).to.deep.equal(['Eh oui !']);
+          expect(jsonSchema.else.properties.state.enum).to.deep.equal(['Eh non.']);
+          expect(jsonSchema.additionalProperties).to.be.false;
+          expect(jsonSchema.required).to.deep.equal(['isSolution', 'state']);
+        });
+
         it('should convert simple schema to json schema', function() {
           // given
           const joiSchema = Joi.alternatives().conditional(Joi.object({ isNumber: true }).unknown(), {
@@ -725,14 +749,28 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
                 type: 'string',
                 options: null,
               },
-              value: {
-                format: null,
-                minLength: 1,
-                type: 'string',
-                options: null,
-              },
+              value: {},
             },
             required: ['type'],
+            else: {
+              properties: {
+                type: {
+                  enum: ['qcu'],
+                  default: 'qcu',
+                  readOnly: true,
+                  format: null,
+                  minLength: 1,
+                  type: 'string',
+                  options: null,
+                },
+                value: {
+                  format: null,
+                  minLength: 1,
+                  type: 'string',
+                  options: null,
+                },
+              },
+            },
             then: {
               properties: {
                 type: {
