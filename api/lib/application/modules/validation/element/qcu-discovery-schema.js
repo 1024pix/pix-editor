@@ -39,6 +39,7 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
       .items({
         id: proposalIdSchema.required(),
         content: proposalContentSchema.required(),
+        isSolution: Joi.boolean().optional().default(false),
         feedback: qcuDiscoveryFeedbackSchema.required(),
       })
       .min(1)

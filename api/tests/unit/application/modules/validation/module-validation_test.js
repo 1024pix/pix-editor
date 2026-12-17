@@ -396,6 +396,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
             proposals: Array.from(Array(4)).map((_, i) => ({
               id: `${i + 1}`,
               content: `Proposition ${i + 1}`,
+              isSolution: true,
               feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: SOLUTION_STATES[0] },
             })),
             solution: '1',
@@ -419,6 +420,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
               proposals: Array.from(Array(4)).map((_, i) => ({
                 id: `${i + 1}`,
                 content: `Proposition ${i + 1}`,
+                isSolution: false,
                 feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: NEUTRAL_STATE },
               })),
               solution: '1',
@@ -433,7 +435,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
         });
       });
 
-      describe('while state is optional on qcu discovery', function() {
+      describe('while state and isSolution are optionals on qcu discovery', function() {
         it('should validate sample qcu discovery structure', async function() {
           try {
             const sample = {
