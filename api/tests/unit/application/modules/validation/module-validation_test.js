@@ -396,7 +396,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
             proposals: Array.from(Array(4)).map((_, i) => ({
               id: `${i + 1}`,
               content: `Proposition ${i + 1}`,
-              isSolution: true,
+              isSolution: i === 0,
               feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: SOLUTION_STATES[0] },
             })),
             solution: '1',
@@ -1119,6 +1119,34 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
         } catch (joiError) {
           // then
           expect(joiError.message).to.equal('"neutralFeedback" is required');
+        }
+      });
+    });
+
+    describe('when a QCU discovery contains several proposals flagged as solution', function() {
+      it('should reject the element', async function() {
+        // given
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [
+            { id: '1', content: 'Proposition 1', feedback: { diagnosis: '<p>1</p>' }, isSolution: true },
+            { id: '2', content: 'Proposition 2', feedback: { diagnosis: '<p>2</p>' }, isSolution: true },
+            { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' }, isSolution: false },
+          ],
+          solution: '1',
+          hasShortProposals: false,
+          neutralFeedback: { diagnosis: 'coucou' },
+        };
+
+        // when
+        try {
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          throw new Error('Joi validation should have thrown');
+        } catch (joiError) {
+          // then
+          expect(joiError.message).to.equal('"value" : une seule proposition doit être indiquée comme solution');
         }
       });
     });

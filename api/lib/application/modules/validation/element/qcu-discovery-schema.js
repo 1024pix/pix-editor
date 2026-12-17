@@ -51,6 +51,10 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
     if (!proposalIds.includes(value.solution)) {
       return helpers.message('{{#label}} : La solution doit correspondre à une proposition existante');
     }
+    const solutionCount = value.proposals.filter((proposal) => proposal.isSolution).length;
+    if (solutionCount > 1) {
+      return helpers.message('{{#label}} : une seule proposition doit être indiquée comme solution');
+    }
     return value;
   });
 }
