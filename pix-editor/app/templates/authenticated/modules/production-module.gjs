@@ -4,6 +4,7 @@ import Component from '@glimmer/component';
 import t from 'ember-intl/helpers/t';
 import CreateModuleButton from 'pixeditor/components/modules/create-module-button';
 import DuplicateModuleButton from 'pixeditor/components/modules/duplicate-module-button';
+import ModuleEmptyNeutralFeedbackErrors from 'pixeditor/components/modules/empty-neutral-feedback-errors';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModuleNotification from 'pixeditor/components/modules/module-notification';
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
@@ -22,6 +23,10 @@ export default class ProductionModule extends Component {
         label: this.intl.t('modules.breadcrumb.production-module.label'),
       },
     ];
+  }
+
+  get hasNeutralFeedbackErrors() {
+    return this.args.model.module.elementsWithEmptyNeutralFeedbackDiagnosis.length > 0;
   }
 
   <template>
@@ -57,6 +62,13 @@ export default class ProductionModule extends Component {
     <main class="page-body">
       <section class="page-section module-form">
         <ModuleNotification @module={{@model.module}} />
+
+        {{#if this.hasNeutralFeedbackErrors}}
+          <ModuleEmptyNeutralFeedbackErrors
+            @elementsWithError={{@model.module.elementsWithEmptyNeutralFeedbackDiagnosis}}
+          />
+        {{/if}}
+
         <ModuleForm @module={{@model.module}} @readonly={{true}} />
       </section>
     </main>
