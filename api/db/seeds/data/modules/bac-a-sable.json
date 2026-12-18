@@ -339,15 +339,19 @@
                         {
                           "id": "1",
                           "content": "<p>8</p>",
+                          "isSolution": true,
                           "feedback": {
+                            "state": "Eh oui !",
                             "diagnosis": "<p>Bien joué !</p>"
                           }
                         },
                         {
                           "id": "2",
                           "content": "<p>9</p>",
+                          "isSolution": false,
                           "feedback": {
-                            "diagnosis": "<p>Eh non ! Y'a un bagel dans votre calcul 🥯</p>"
+                            "state": "Eh non.",
+                            "diagnosis": "<p>Y'a un bagel dans votre calcul 🥯</p>"
                           }
                         }
                       ],
@@ -461,28 +465,36 @@
                   {
                     "id": "1",
                     "content": "Des cookies maison tout chauds",
+                    "isSolution": false,
                     "feedback": {
+                      "state": "Aucun",
                       "diagnosis": "<p>Il n’y a rien de plus réconfortant que des cookies tout juste sortis du four !</p>"
                     }
                   },
                   {
                     "id": "2",
                     "content": "Des mini-éclairs au chocolat",
+                    "isSolution": false,
                     "feedback": {
+                      "state": "Aucun",
                       "diagnosis": "<p>Les éclairs, c’est un peu l’élégance à l’état pur. Légers, crémeux, et surtout irrésistibles.</p>"
                     }
                   },
                   {
                     "id": "3",
                     "content": "Un plateau de fruits frais et de fromage",
+                    "isSolution": false,
                     "feedback": {
+                      "state": "Aucun",
                       "diagnosis": "<p>Parfait pour ceux qui préfèrent un goûter plus léger, mais tout aussi délicieux.</p>"
                     }
                   },
                   {
                     "id": "4",
                     "content": "Une part de gâteau marbré au chocolat et à la vanille",
+                    "isSolution": false,
                     "feedback": {
+                      "state": "Aucun",
                       "diagnosis": "<p>Un gâteau moelleux et gourmand qui se marie parfaitement avec une tasse de thé ou de café.</p>"
                     }
                   }
@@ -550,22 +562,28 @@
                   {
                     "id": "1",
                     "content": "3🐶/3😺",
+                    "isSolution": false,
                     "feedback": {
+                      "state": "Ce n'est pas ça.",
                       "diagnosis": "<p>Non 😔</p>"
                     }
                   },
                   {
                     "id": "2",
                     "content": "2🐶/2😺",
+                    "isSolution": true,
                     "feedback": {
+                      "state": "Bien joué !",
                       "diagnosis": "<p>Ouiiii ! 🐶😺</p>"
                     }
                   },
                   {
                     "id": "3",
                     "content": "2🐶/3😺",
+                    "isSolution": false,
                     "feedback": {
-                      "diagnosis": "<p>Non, un certain E.LLM n'a pas adopté de chat encore 😛</p>"
+                      "state": "Eh non.",
+                      "diagnosis": "<p>Un certain E.LLM n'a pas adopté de chien encore 😛</p>"
                     }
                   }
                 ],

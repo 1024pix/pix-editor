@@ -12,7 +12,11 @@ import { qabElementSchema } from '../../../../../lib/application/modules/validat
 import { qcmDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-declarative-schema.js';
 import { qcmElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-schema.js';
 import { qcuDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-declarative-schema.js';
-import { qcuDiscoveryElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
+import {
+  NEUTRAL_STATE,
+  qcuDiscoveryElementSchema,
+  SOLUTION_STATES,
+} from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
 import { qcuElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-schema.js';
 import {
   blockInputSchema,
@@ -382,26 +386,78 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
       }
     });
 
-    it('should validate sample qcu discovery structure', async function() {
-      try {
-        const sample = {
-          id: randomUUID(),
-          type: 'qcu-discovery',
-          instruction: '<p>Une question découverte ?</p>',
-          proposals: Array.from(Array(4)).map((_, i) => ({
-            id: `${i + 1}`,
-            content: `Proposition ${i + 1}`,
-            feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>` },
-          })),
-          solution: '1',
-          neutralFeedback: { diagnosis: '' },
-          hasShortProposals: false,
-        };
+    describe('on qcu discovery', function() {
+      it('should validate sample qcu discovery structure', async function() {
+        try {
+          const sample = {
+            id: randomUUID(),
+            type: 'qcu-discovery',
+            instruction: '<p>Une question découverte ?</p>',
+            proposals: Array.from(Array(4)).map((_, i) => ({
+              id: `${i + 1}`,
+              content: `Proposition ${i + 1}`,
+              isSolution: i === 0,
+              feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: SOLUTION_STATES[0] },
+            })),
+            solution: '1',
+            neutralFeedback: { diagnosis: '' },
+            hasShortProposals: false,
+          };
 
-        await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
-      } catch (joiError) {
-        expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
-      }
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+        } catch (joiError) {
+          expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
+        }
+      });
+
+      describe('while state contain temporary neutral value', function() {
+        it('should allow neutral state', async function() {
+          try {
+            const sample = {
+              id: randomUUID(),
+              type: 'qcu-discovery',
+              instruction: '<p>Une question découverte ?</p>',
+              proposals: Array.from(Array(4)).map((_, i) => ({
+                id: `${i + 1}`,
+                content: `Proposition ${i + 1}`,
+                isSolution: false,
+                feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: NEUTRAL_STATE },
+              })),
+              solution: '1',
+              neutralFeedback: { diagnosis: '' },
+              hasShortProposals: false,
+            };
+
+            await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          } catch (joiError) {
+            expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
+          }
+        });
+      });
+
+      describe('while state and isSolution are optionals on qcu discovery', function() {
+        it('should validate sample qcu discovery structure', async function() {
+          try {
+            const sample = {
+              id: randomUUID(),
+              type: 'qcu-discovery',
+              instruction: '<p>Une question découverte ?</p>',
+              proposals: Array.from(Array(4)).map((_, i) => ({
+                id: `${i + 1}`,
+                content: `Proposition ${i + 1}`,
+                feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>` },
+              })),
+              solution: '1',
+              neutralFeedback: { diagnosis: '' },
+              hasShortProposals: false,
+            };
+
+            await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          } catch (joiError) {
+            expect(joiError, JSON.stringify(joiError?.details)).to.equal(undefined);
+          }
+        });
+      });
     });
 
     it('should validate sample qrocm structure', async function() {
@@ -1012,34 +1068,6 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
       });
     });
 
-    describe('when a QCU discovery solution does not match any proposal', function() {
-      it('should reject the element', async function() {
-        // given
-        const sample = {
-          id: randomUUID(),
-          type: 'qcu-discovery',
-          instruction: '<p>Une question découverte ?</p>',
-          proposals: [
-            { id: '1', content: 'Proposition 1', feedback: { diagnosis: '<p>1</p>' } },
-            { id: '2', content: 'Proposition 2', feedback: { diagnosis: '<p>2</p>' } },
-            { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' } },
-          ],
-          solution: '4',
-          neutralFeedback: { diagnosis: '' },
-          hasShortProposals: false,
-        };
-
-        // when
-        try {
-          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
-          throw new Error('Joi validation should have thrown');
-        } catch (joiError) {
-          // then
-          expect(joiError.message).to.equal('"value" : La solution doit correspondre à une proposition existante');
-        }
-      });
-    });
-
     describe('when a QCU discovery solution does not have a neutralFeedback', function() {
       it('should reject the element', async function() {
         // given
@@ -1052,7 +1080,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
             { id: '2', content: 'Proposition 2', feedback: { diagnosis: '<p>2</p>' } },
             { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' } },
           ],
-          solution: '4',
+          solution: '0',
           hasShortProposals: false,
         };
 
@@ -1063,6 +1091,34 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
         } catch (joiError) {
           // then
           expect(joiError.message).to.equal('"neutralFeedback" is required');
+        }
+      });
+    });
+
+    describe('when a QCU discovery contains several proposals flagged as solution', function() {
+      it('should reject the element', async function() {
+        // given
+        const sample = {
+          id: randomUUID(),
+          type: 'qcu-discovery',
+          instruction: '<p>Une question découverte ?</p>',
+          proposals: [
+            { id: '1', content: 'Proposition 1', feedback: { diagnosis: '<p>1</p>' }, isSolution: true },
+            { id: '2', content: 'Proposition 2', feedback: { diagnosis: '<p>2</p>' }, isSolution: true },
+            { id: '3', content: 'Proposition 3', feedback: { diagnosis: '<p>3</p>' }, isSolution: false },
+          ],
+          solution: '1',
+          hasShortProposals: false,
+          neutralFeedback: { diagnosis: 'coucou' },
+        };
+
+        // when
+        try {
+          await qcuDiscoveryElementSchema.validateAsync(sample, { abortEarly: false });
+          throw new Error('Joi validation should have thrown');
+        } catch (joiError) {
+          // then
+          expect(joiError.message).to.equal('"value" : une seule proposition doit être indiquée comme solution');
         }
       });
     });
