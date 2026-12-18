@@ -187,7 +187,7 @@ module('Acceptance | Modify-Challenge', function (hooks) {
       await clickByText(
         "Cliquer sur instructions du proto pour aller sur ma page principale depuis la liste des épreuves de l'acquis",
       );
-      await clickByText('Déclinaisons >>');
+      await clickByText('Déclinaisons >');
       await clickByText('Cliquer sur instructions de la décli pour interagir avec');
       await click('[data-test-modify-challenge-button="recChallenge2"]');
       await clickByText("Ajouter des URLs nécessaires à la résolution de l'épreuve");
