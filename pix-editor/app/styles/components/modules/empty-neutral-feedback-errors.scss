@@ -24,8 +24,8 @@
   &__content {
     color: var(--pix-neutral-900);
     background-color: var(--pix-neutral-0);
-    border-bottom-right-radius: 8px;
-    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: var(--pix-spacing-2x);
+    border-bottom-left-radius: var(--pix-spacing-2x);
   }
 
   &__item:not(:last-child) {
