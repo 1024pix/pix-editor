@@ -1,5 +1,32 @@
 
 
+## v4.73.1 (18/12/2026)
+
+
+### :rocket: Amélioration
+- [#1981](https://github.com/1024pix/pix-editor/pull/1981) [FEATURE] Ajouter isSolution et state dans qcu-discovery (PIX-25561).
+
+### :arrow_up: Montée de version
+- [#1988](https://github.com/1024pix/pix-editor/pull/1988) [BUMP] Update Node.js to v26.15.1 (.circleci,root,pix-editor,api).
+- [#1987](https://github.com/1024pix/pix-editor/pull/1987) [BUMP] Update dependency ember-source to v7.5.0 (pix-editor).
+- [#1986](https://github.com/1024pix/pix-editor/pull/1986) [BUMP] Update dependency @playwright/test to v1.66.0 (pix-editor).
+- [#1985](https://github.com/1024pix/pix-editor/pull/1985) [BUMP] Update dependency @googleapis/sheets to v18.3.0 (api).
+- [#1983](https://github.com/1024pix/pix-editor/pull/1983) [BUMP] Update dependency @rollup/plugin-commonjs to v29.1.1 (api).
+- [#1982](https://github.com/1024pix/pix-editor/pull/1982) [BUMP] Update dependency @rollup/plugin-babel to v7.2.1 (pix-editor).
+- [#1984](https://github.com/1024pix/pix-editor/pull/1984) [BUMP] Update dependency prettier-plugin-ember-template-tag to v2.1.9 (pix-editor).
+- [#1980](https://github.com/1024pix/pix-editor/pull/1980) [BUMP] Update dependency html-validate to v11.28.0 (api).
+- [#1979](https://github.com/1024pix/pix-editor/pull/1979) [BUMP] Update dependency qs to v6.17.2 (api).
+- [#1978](https://github.com/1024pix/pix-editor/pull/1978) [BUMP] Update dependency js-yaml to v5.6.0 (pix-editor).
+- [#1977](https://github.com/1024pix/pix-editor/pull/1977) [BUMP] Update dependency eslint-plugin-ember to v13.11.12 (pix-editor).
+- [#1976](https://github.com/1024pix/pix-editor/pull/1976) [BUMP] Update dependency sass-embedded to v1.109.0 (pix-editor).
+- [#1961](https://github.com/1024pix/pix-editor/pull/1961) [BUMP] Update Node.js to v26.15.0 (.circleci,root,pix-editor,api).
+- [#1975](https://github.com/1024pix/pix-editor/pull/1975) [BUMP] Update dependency eslint-config-prettier to v10.2.0 (pix-editor).
+- [#1974](https://github.com/1024pix/pix-editor/pull/1974) [BUMP] Update dependency ember-qunit to v9.3.0 (pix-editor).
+- [#1972](https://github.com/1024pix/pix-editor/pull/1972) [BUMP] Update dependency form-data to v4.0.7 (api).
+- [#1973](https://github.com/1024pix/pix-editor/pull/1973) [BUMP] Update dependency yargs to v18.2.1 (api).
+- [#1971](https://github.com/1024pix/pix-editor/pull/1971) [BUMP] Update dependency ember-concurrency to v5.3.1 (pix-editor).
+- [#1970](https://github.com/1024pix/pix-editor/pull/1970) [BUMP] Update dependency @babel/plugin-transform-runtime to v7.29.18 (pix-editor).
+
 ## v4.73.0 (15/12/2026)
 
 
