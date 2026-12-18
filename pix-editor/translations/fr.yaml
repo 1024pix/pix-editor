@@ -117,6 +117,10 @@ modules:
     validation-success:
       title: Aucune erreur de validation.
       subtitle: Il est désormais possible de publier ce brouillon.
+    empty-neutral-feedback-errors:
+      title: '{count} QCU Découverte {count, plural, one {n’a} other {n’ont}} pas d’option "Je ne sais pas", car le feedback neutre est vide'
+      subtitle: Pensez à compléter le champ diagnosis du feedback neutre des éléments ci-dessous.
+      expand: '{count, plural, one {Voir l’élément} other {Voir les éléments}}'
   draft-module:
     information-tag: brouillon
     edit: Modifier

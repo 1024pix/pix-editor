@@ -3,6 +3,7 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import t from 'ember-intl/helpers/t';
 import DraftModuleDiff from 'pixeditor/components/modules/draft-module-diff';
+import ModuleEmptyNeutralFeedbackErrors from 'pixeditor/components/modules/empty-neutral-feedback-errors';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModuleNotification from 'pixeditor/components/modules/module-notification';
 import PlayModuleButtons from 'pixeditor/components/modules/play-module-buttons';
@@ -37,6 +38,10 @@ export default class DraftModule extends Component {
         label: this.intl.t('modules.breadcrumb.draft-module.label'),
       },
     ];
+  }
+
+  get hasNeutralFeedbackErrors() {
+    return this.args.model.draftModule.elementsWithEmptyNeutralFeedbackDiagnosis.length > 0;
   }
 
   <template>
@@ -85,6 +90,12 @@ export default class DraftModule extends Component {
           <ModuleValidationErrors @validationErrors={{this.validationErrors}} />
         {{else}}
           <ModuleValidationSuccess @draftModule={{@model.draftModule}} />
+        {{/if}}
+
+        {{#if this.hasNeutralFeedbackErrors}}
+          <ModuleEmptyNeutralFeedbackErrors
+            @elementsWithError={{@model.draftModule.elementsWithEmptyNeutralFeedbackDiagnosis}}
+          />
         {{/if}}
 
         {{#if @model.draftModule.isEditionDraft}}

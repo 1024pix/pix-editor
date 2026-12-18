@@ -54,6 +54,93 @@ module('Acceptance | Modules | Draft Module', function (hooks) {
       await waitForMonacoEditorToSettle();
     });
 
+    module('when some qcu-discovery diagnoses are empty', function () {
+      test('displays a warning banner', async function (assert) {
+        // given
+        const idDraft = 'acc46679-bdf6-4dd8-9d80-894d20bf5d6f';
+        this.server.create('draft-module', {
+          id: idDraft,
+          internalTitle: 'MODUL empty diagnoses pouet',
+          updatedAt: new Date(2026, 7, 14, 10, 54),
+          sections: [
+            {
+              grains: [
+                {
+                  components: [
+                    {
+                      type: 'element',
+                      element: {
+                        id: '0c397035-a940-441f-8936-050db7f997af',
+                        type: 'qcu-discovery',
+                        instruction: '<p>Quel est le dessert classique idéal lors d’un goûter&nbsp;?</p>',
+                        hasShortProposals: false,
+                        proposals: [
+                          {
+                            id: '1',
+                            content: 'Des cookies maison tout chauds',
+                            feedback: {
+                              diagnosis:
+                                '<p>Il n’y a rien de plus réconfortant que des cookies tout juste sortis du four !</p>',
+                            },
+                          },
+                          {
+                            id: '2',
+                            content: 'Des mini-éclairs au chocolat',
+                            feedback: {
+                              diagnosis:
+                                '<p>Les éclairs, c’est un peu l’élégance à l’état pur. Légers, crémeux, et surtout irrésistibles.</p>',
+                            },
+                          },
+                          {
+                            id: '3',
+                            content: 'Un plateau de fruits frais et de fromage',
+                            feedback: {
+                              diagnosis:
+                                '<p>Parfait pour ceux qui préfèrent un goûter plus léger, mais tout aussi délicieux.</p>',
+                            },
+                          },
+                          {
+                            id: '4',
+                            content: 'Une part de gâteau marbré au chocolat et à la vanille',
+                            feedback: {
+                              diagnosis:
+                                '<p>Un gâteau moelleux et gourmand qui se marie parfaitement avec une tasse de thé ou de café.</p>',
+                            },
+                          },
+                        ],
+                        solution: '1',
+                        neutralFeedback: { diagnosis: '' },
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        });
+
+        // when
+        const screen = await visit(`/modules/workbench/${idDraft}`);
+        await waitForMonacoEditorToSettle();
+
+        // then
+        assert
+          .dom(
+            await screen.findByText(
+              '1 QCU Découverte n’a pas d’option "Je ne sais pas", car le feedback neutre est vide',
+            ),
+          )
+          .exists();
+        assert
+          .dom(
+            await screen.findByText(
+              'Pensez à compléter le champ diagnosis du feedback neutre des éléments ci-dessous.',
+            ),
+          )
+          .exists();
+      });
+    });
+
     module('when user clicks on "Modifier"', function () {
       test('displays draft module edition page', async function (assert) {
         // when
