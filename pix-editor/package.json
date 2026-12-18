@@ -101,7 +101,7 @@
     "p-queue": "10.0.0",
     "postcss": "8.5.34",
     "postcss-url": "10.1.4",
-    "prettier-plugin-ember-template-tag": "2.1.8",
+    "prettier-plugin-ember-template-tag": "2.1.9",
     "qunit": "2.26.0",
     "qunit-dom": "3.6.0",
     "sass-embedded": "1.109.0",
