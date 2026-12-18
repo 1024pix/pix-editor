@@ -64,6 +64,55 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
       });
     });
 
+    module('when some qcu-discovery neutral feedback diagnoses are empty', function () {
+      test('displays a warning banner', async function (assert) {
+        // given
+        const module = this.server.create('draft-module', {
+          id: crypto.randomUUID(),
+          internalTitle: 'MODULE_DRAFT',
+          validationErrors: [],
+          sections: _buildSectionsWithQcuDiscovery({ neutralFeedbackDiagnosis: '' }),
+        });
+
+        // when
+        const screen = await visit(`/modules/workbench/${module.id}/edit`);
+        await waitForMonacoEditorToSettle();
+
+        // then
+        assert
+          .dom(
+            await screen.findByText(
+              '1 QCU Découverte n’a pas d’option "Je ne sais pas", car le feedback neutre est vide',
+            ),
+          )
+          .exists();
+        assert
+          .dom(screen.getByText('Pensez à compléter le champ diagnosis du feedback neutre des éléments ci-dessous.'))
+          .exists();
+      });
+    });
+
+    module('when all qcu-discovery neutral feedback diagnoses are filled', function () {
+      test('does not display the warning banner', async function (assert) {
+        // given
+        const module = this.server.create('draft-module', {
+          id: crypto.randomUUID(),
+          internalTitle: 'MODULE_DRAFT',
+          validationErrors: [],
+          sections: _buildSectionsWithQcuDiscovery({ neutralFeedbackDiagnosis: '<p>Je ne sais pas</p>' }),
+        });
+
+        // when
+        const screen = await visit(`/modules/workbench/${module.id}/edit`);
+        await waitForMonacoEditorToSettle();
+
+        // then
+        assert
+          .dom(screen.queryByText('Pensez à compléter le champ diagnosis du feedback neutre des éléments ci-dessous.'))
+          .doesNotExist();
+      });
+    });
+
     module('when saving fails with a payload validation error', function () {
       test('it displays the error detail in the notification', async function (assert) {
         // given
@@ -162,3 +211,39 @@ module('Acceptance | Modules | Edit Draft Module', function (hooks) {
     });
   });
 });
+
+function _buildSectionsWithQcuDiscovery({ neutralFeedbackDiagnosis }) {
+  return [
+    {
+      grains: [
+        {
+          components: [
+            {
+              type: 'element',
+              element: {
+                id: '0c397035-a940-441f-8936-050db7f997af',
+                type: 'qcu-discovery',
+                instruction: '<p>Quel est le dessert classique idéal lors d’un goûter&nbsp;?</p>',
+                hasShortProposals: false,
+                proposals: [
+                  {
+                    id: '1',
+                    content: 'Des cookies maison tout chauds',
+                    feedback: { diagnosis: '<p>Rien de plus réconfortant !</p>' },
+                  },
+                  {
+                    id: '2',
+                    content: 'Des mini-éclairs au chocolat',
+                    feedback: { diagnosis: '<p>L’élégance à l’état pur.</p>' },
+                  },
+                ],
+                solution: '1',
+                neutralFeedback: { diagnosis: neutralFeedbackDiagnosis },
+              },
+            },
+          ],
+        },
+      ],
+    },
+  ];
+}
