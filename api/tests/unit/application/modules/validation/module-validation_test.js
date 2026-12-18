@@ -12,11 +12,8 @@ import { qabElementSchema } from '../../../../../lib/application/modules/validat
 import { qcmDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-declarative-schema.js';
 import { qcmElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-schema.js';
 import { qcuDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-declarative-schema.js';
-import {
-  NEUTRAL_STATE,
-  qcuDiscoveryElementSchema,
-  SOLUTION_STATES,
-} from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
+import { NEUTRAL_STATE, SOLUTION_STATES } from '../../../../../lib/application/modules/validation/element/qcu-discovery-feedback-schema.js';
+import { qcuDiscoveryElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
 import { qcuElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-schema.js';
 import {
   blockInputSchema,
