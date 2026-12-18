@@ -677,6 +677,53 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
       });
 
       describe('if then otherwise statement', function() {
+        it('should convert conditional schema without a type key to json schema (no title added)', function() {
+          // given
+          const joiSchema = Joi.alternatives().conditional(Joi.object({ isSolution: true }).unknown(), {
+            then: Joi.object({
+              isSolution: Joi.boolean().required(),
+              feedback: Joi.object({ state: Joi.string().required(), diagnosis: Joi.string() }),
+            }),
+            otherwise: Joi.object({
+              isSolution: Joi.boolean().required(),
+              feedback: Joi.object({ state: Joi.string().allow('').required(), diagnosis: Joi.string() }),
+            }),
+          });
+
+          // when
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+
+          // then
+          expect(jsonSchema.title).to.be.undefined;
+          expect(jsonSchema.if).to.deep.equal({ properties: { isSolution: { const: true } }, required: ['isSolution'] });
+          expect(jsonSchema.then.properties.feedback).to.exist;
+        });
+
+        it('should use the allowed value as const when condition is declared with Joi.valid()', function() {
+          // given
+          const joiSchema = Joi.alternatives().conditional(
+            Joi.object({ isSolution: Joi.valid(true).required() }).unknown(),
+            {
+              then: Joi.object({
+                isSolution: Joi.boolean(),
+                feedback: Joi.object({ state: Joi.string().valid('Eh oui !') }),
+              }),
+              otherwise: Joi.object({
+                isSolution: Joi.boolean(),
+                feedback: Joi.object({ state: Joi.string().valid('Eh non.') }),
+              }),
+            },
+          );
+
+          // when
+          const jsonSchema = convertJoiToJsonSchema(joiSchema);
+
+          // then
+          expect(jsonSchema.if).to.deep.equal({ properties: { isSolution: { const: true } }, required: ['isSolution'] });
+          expect(jsonSchema.properties.feedback.properties.state.enum).to.deep.equal(['Eh non.']);
+          expect(jsonSchema.then.properties.feedback.properties.state.enum).to.deep.equal(['Eh oui !']);
+        });
+
         it('should convert simple schema to json schema', function() {
           // given
           const joiSchema = Joi.alternatives().conditional(Joi.object({ isNumber: true }).unknown(), {
@@ -692,7 +739,7 @@ describe('Unit | Domain | Service | convert-joi-rules-to-json-schema', function(
 
           const expectedJsonSchema = {
             additionalProperties: false,
-            if: { properties: { isNumber: { const: true } } },
+            if: { properties: { isNumber: { const: true } }, required: ['isNumber'] },
             properties: {
               type: {
                 enum: ['qcu'],

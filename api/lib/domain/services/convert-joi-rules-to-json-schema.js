@@ -237,14 +237,25 @@ function generateIfThenOtherwiseSchema(match) {
   const baseSchema = convertFromType(match.otherwise);
 
   const conditionalKeyName = Object.keys(match.is.keys)[0];
-  const schemaProperties = { [conditionalKeyName]: { const: match.is.keys[conditionalKeyName].allow[0].override } };
+  const conditionalValue = match.is.keys[conditionalKeyName].allow.find((value) => !isJoiOverrideMarker(value));
+  const schemaProperties = { [conditionalKeyName]: { const: conditionalValue } };
 
-  return {
+  const schema = {
     ...baseSchema,
-    title: match.otherwise.keys.type.allow[0],
-    if: { properties: schemaProperties },
+    if: { properties: schemaProperties, required: [conditionalKeyName] },
     then: { properties: convertFromType(match.then).properties },
   };
+
+  const title = match.otherwise.keys?.type?.allow?.[0];
+  if (title !== undefined) {
+    schema.title = title;
+  }
+
+  return schema;
+}
+
+function isJoiOverrideMarker(value) {
+  return value !== null && typeof value === 'object' && 'override' in value;
 }
 
 function convertAlternatives(joiAlternativesDescribedSchema) {
