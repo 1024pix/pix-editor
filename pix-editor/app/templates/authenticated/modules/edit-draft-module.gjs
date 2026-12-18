@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
+import ModuleEmptyNeutralFeedbackErrors from 'pixeditor/components/modules/empty-neutral-feedback-errors';
 import ModuleForm from 'pixeditor/components/modules/module-form';
 import ModulixEditorButton from 'pixeditor/components/modules/modulix-editor-button';
 import ModuleValidationErrors from 'pixeditor/components/modules/validation-errors';
@@ -67,8 +68,16 @@ export default class NewModule extends Component {
     return !this.args.model.draftModule.hasBeenValidated && this.validationErrors?.length > 0;
   }
 
+  get hasElementsWithError() {
+    return this.elementsWithError.length > 0;
+  }
+
   get validationErrors() {
     return this.args.model.draftModule.displayedValidationErrors;
+  }
+
+  get elementsWithError() {
+    return this.args.model.draftModule.elementsWithEmptyNeutralFeedbackDiagnosis;
   }
 
   get links() {
@@ -105,6 +114,9 @@ export default class NewModule extends Component {
       <section class="page-section module-form">
         {{#if this.hasValidationErrors}}
           <ModuleValidationErrors @validationErrors={{this.validationErrors}} @isEditPage={{true}} />
+        {{/if}}
+        {{#if this.hasElementsWithError}}
+          <ModuleEmptyNeutralFeedbackErrors @elementsWithError={{this.elementsWithError}} />
         {{/if}}
 
         <ModuleForm @module={{@model.draftModule}} @saveModule={{this.saveModule}} />
