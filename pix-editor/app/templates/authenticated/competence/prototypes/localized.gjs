@@ -1,6 +1,8 @@
-import { on } from '@ember/modifier';
+import { PixIcon, PixTag } from '@1024pix/nebulix-ember';
 import { LinkTo } from '@ember/routing';
 import CopyLink from 'pixeditor/components/buttons/copy-link';
+import EditionButton from 'pixeditor/components/buttons/edition-button';
+import EditionLink from 'pixeditor/components/buttons/edition-link';
 import ChallengeHeader from 'pixeditor/components/competence/prototypes/challenge-header';
 import LocalizedChallenge from 'pixeditor/components/form/localized-challenge';
 import Confirm from 'pixeditor/components/pop-in/confirm';
@@ -20,9 +22,9 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         title={{@controller.localizedChallenge.locale}}
       ></i>
       {{@controller.challengeTitle}}
-      <div
-        class="ui circular label {{@controller.localizedChallenge.statusCSS}}"
-      >{{@controller.localizedChallenge.statusText}}</div>
+      <PixTag
+        @color={{@controller.localizedChallenge.tagStatusColor}}
+      >{{@controller.localizedChallenge.statusText}}</PixTag>
     </:default>
   </ChallengeHeader>
   <div class="challenge">
@@ -47,44 +49,56 @@ import scrollTop from 'pixeditor/modifiers/scroll-top';
         @invalidUrlsToConsult={{@controller.invalidUrlsToConsult}}
       />
     </div>
-    <div class="ui vertical compact labeled icon menu challenge-menu">
+    <ul class="edition-menu">
       {{#if @controller.edition}}
-        <button class="ui button item important-action" {{on "click" @controller.save}} type="button">
-          <i class="save icon"></i>
-          Enregistrer
-        </button>
-        <button class="ui button item" {{on "click" @controller.cancelEdit}} type="button">
-          <i class="ban icon"></i>
-          Annuler
-        </button>
+        <li>
+          <EditionButton
+            class="edition-button--important"
+            @action={{@controller.save}}
+            @label="Enregistrer"
+            @icon="check"
+          />
+        </li>
+        <li>
+          <EditionButton @action={{@controller.cancelEdit}} @label="Annuler" @icon="close" />
+        </li>
       {{else}}
-        <a class="ui button item" href={{@controller.previewUrl}} target="_blank">
-          <i class="eye icon"></i>
-          Prévisualiser
-        </a>
-        <CopyLink @link={{@controller.previewUrl}} />
-        <LinkTo @route={{@controller.challengeRoute}} @models={{@controller.challengeModels}} class="ui button item">
-          <i class="globe icon"></i>
-          Version originale
-        </LinkTo>
-        <a class="ui button item" href={{@controller.translationsUrl}} target="_blank" referrerpolicy="strict-origin">
-          <i class="language icon"></i>
-          Traductions
-        </a>
+        <li>
+          <EditionLink @href={{@controller.previewUrl}} @label="Prévisualiser" @icon="eye" />
+        </li>
+        <li>
+          <CopyLink @link={{@controller.previewUrl}} />
+        </li>
+        <li>
+          <LinkTo @route={{@controller.challengeRoute}} @models={{@controller.challengeModels}} class="edition-button">
+            <PixIcon @name="globe" @ariaHidden={{true}} />
+            Version originale
+          </LinkTo>
+        </li>
+        <li>
+          <EditionLink
+            @href={{@controller.translationsUrl}}
+            @label="Traductions"
+            @icon="book"
+            referrerpolicy="strict-origin"
+          />
+        </li>
         {{#if @controller.mayEdit}}
-          <button class="ui button item" {{on "click" @controller.edit}} type="button">
-            <i class="edit icon"></i>
-            Modifier
-          </button>
+          <li>
+            <EditionButton @action={{@controller.edit}} @label="Modifier" @icon="edit" />
+          </li>
         {{/if}}
         {{#if @controller.mayChangeStatus}}
-          <button class="ui button item" {{on "click" @controller.editStatus}} type="button">
-            <i class="{{@controller.changeStatusButtonIcon}} icon"></i>
-            {{@controller.changeStatusButtonText}}
-          </button>
+          <li>
+            <EditionButton
+              @action={{@controller.editStatus}}
+              @label={{@controller.changeStatusButtonText}}
+              @icon={{@controller.changeStatusButtonIcon}}
+            />
+          </li>
         {{/if}}
       {{/if}}
-    </div>
+    </ul>
     <Confirm
       @title={{@controller.confirmTitle}}
       @content={{@controller.confirmContent}}
