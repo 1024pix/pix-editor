@@ -1,23 +1,5 @@
 @use 'global';
 
-.main-title-filters {
-  display: flex;
-  gap: 2rem;
-}
-
-.competence-header__language-filter {
-  width: 200px;
-}
-
-.competence-management-link {
-  color: var(--pix-neutral-0);
-
-  &:hover {
-    color: var(--pix-neutral-0);
-    text-decoration: underline;
-  }
-}
-
 .competence {
   display: flex;
   flex: 1 1 0;
