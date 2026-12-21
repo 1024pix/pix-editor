@@ -48,7 +48,7 @@
     "@playwright/test": "1.66.0",
     "@rollup/plugin-babel": "7.2.1",
     "@typescript-eslint/parser": "8.75.0",
-    "acorn": "8.19.0",
+    "acorn": "8.19.2",
     "babel-plugin-ember-template-compilation": "4.0.2",
     "canvg": "4.0.3",
     "countries-list": "3.4.1",
