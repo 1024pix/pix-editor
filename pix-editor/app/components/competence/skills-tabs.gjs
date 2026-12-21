@@ -9,7 +9,8 @@ export default class SkillsTabs extends Component {
   }
 
   get displayLanguageLegend() {
-    return this.isProductionView && Boolean(this.args.languageFilter);
+    const isColoredView = this.isProductionView || this.args.view === 'draft';
+    return isColoredView && Boolean(this.args.languageFilter);
   }
 
   <template>
