@@ -1,4 +1,5 @@
 import Joi from 'joi';
+import _ from 'lodash';
 
 import { child, SCOPES } from '../../infrastructure/logger.js';
 
@@ -234,16 +235,19 @@ function convertObject(joiObjectDescribedSchema) {
 }
 
 function generateIfThenOtherwiseSchema(match) {
-  const baseSchema = convertFromType(match.otherwise);
+  const thenSchema = convertFromType(match.then);
+  const otherwiseSchema = convertFromType(match.otherwise);
 
   const conditionalKeyName = Object.keys(match.is.keys)[0];
   const conditionalValue = match.is.keys[conditionalKeyName].allow.find((value) => !isJoiOverrideMarker(value));
   const schemaProperties = { [conditionalKeyName]: { const: conditionalValue } };
 
   const schema = {
-    ...baseSchema,
+    ...otherwiseSchema,
+    properties: getCommonBaseProperties(thenSchema.properties, otherwiseSchema.properties),
     if: { properties: schemaProperties, required: [conditionalKeyName] },
-    then: { properties: convertFromType(match.then).properties },
+    then: { properties: thenSchema.properties },
+    else: { properties: otherwiseSchema.properties },
   };
 
   const title = match.otherwise.keys?.type?.allow?.[0];
@@ -256,6 +260,19 @@ function generateIfThenOtherwiseSchema(match) {
 
 function isJoiOverrideMarker(value) {
   return value !== null && typeof value === 'object' && 'override' in value;
+}
+
+// In JSON Schema, `then` / `else` apply ON TOP of the base schema: a property whose definition differs
+// between both branches must be left unconstrained ({}) in the base, otherwise it can never be satisfied
+// in the `then` branch. Every key stays declared so that `additionalProperties: false` does not reject it.
+function getCommonBaseProperties(thenProperties = {}, otherwiseProperties = {}) {
+  const keys = new Set([...Object.keys(thenProperties), ...Object.keys(otherwiseProperties)]);
+  return Object.fromEntries(
+    [...keys].map((key) => [
+      key,
+      _.isEqual(thenProperties[key], otherwiseProperties[key]) ? otherwiseProperties[key] : {},
+    ]),
+  );
 }
 
 function convertAlternatives(joiAlternativesDescribedSchema) {
