@@ -338,44 +338,6 @@
   display: flex;
 }
 
-#language-filter-info {
-  max-width: 470px;
-
-  .table {
-    width: 330px;
-
-    &.skillSection {
-      .color {
-        width: 80px;
-
-        &.warning {
-          background: var(--pix-primary-100) !important;
-        }
-
-        &.danger {
-          background: var(--pix-primary-300);
-        }
-      }
-    }
-
-    &.challengeSection {
-      width: 380px;
-
-      .color {
-        width: 80px;
-
-        &.warning {
-          background: var(--pix-error-100) !important;
-        }
-
-        &.danger {
-          background: var(--pix-error-500);
-        }
-      }
-    }
-  }
-}
-
 #quality-tooltip {
   z-index: 10;
   max-width: 250px;

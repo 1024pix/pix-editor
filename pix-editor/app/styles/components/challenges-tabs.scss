@@ -1,0 +1,74 @@
+@use 'pix-design-tokens/typography';
+
+.challenges-tabs {
+  display: flex;
+  gap: var(--pix-spacing-4x);
+  align-items: center;
+
+  .pix-tabs a {
+    &:first-child {
+      display: flex;
+      gap: var(--pix-spacing-1x);
+      align-items: center;
+    }
+  }
+}
+
+.challenges-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: var(--pix-spacing-6x) 0 var(--pix-spacing-3x) var(--pix-spacing-6x);
+
+  &__language-legend {
+    @extend %pix-body-s;
+
+    display: flex;
+    gap: var(--pix-spacing-3x);
+    width: max-content;
+    margin-top: var(--pix-spacing-2x);
+    padding: var(--pix-spacing-2x);
+    background-color: var(--pix-neutral-0);
+    border: solid 1px var(--pix-neutral-100);
+    border-radius: var(--pix-spacing-2x);
+
+    &-title {
+      margin: 0;
+      font-weight: var(--pix-font-bold);
+    }
+
+    &-list {
+      display: flex;
+      gap: var(--pix-spacing-3x);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      > li {
+        display: flex;
+        gap: var(--pix-spacing-2x);
+        align-items: center;
+      }
+    }
+  }
+}
+
+.challenges-tabs__legend-color {
+  &--draft-challenges-only,
+  &--no-challenge {
+    display: inline-block;
+    width: 24px;
+    height: 12px;
+    vertical-align: middle;
+    border: 1px solid var(--pix-neutral-500);
+    border-radius: 2px;
+  }
+
+  &--draft-challenges-only {
+    background: var(--pix-error-100);
+  }
+
+  &--no-challenge {
+    background: var(--pix-error-500);
+  }
+}

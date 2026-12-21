@@ -1,6 +1,5 @@
 import { render as renderScreen } from '@1024pix/ember-testing-library';
 import Service from '@ember/service';
-import { click, render } from '@ember/test-helpers';
 import CompetenceActions from 'pixeditor/components/competence/competence-actions';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -10,92 +9,78 @@ import { setupIntlRenderingTest } from '../../../setup-intl-rendering';
 
 module('Integration | Component | competence/competence-actions', function (hooks) {
   setupIntlRenderingTest(hooks);
-  let selectViewStub;
-
   hooks.beforeEach(function () {
-    selectViewStub = sinon.stub();
-    this.selectView = selectViewStub;
+    this.owner.setupRouter();
   });
 
   module('#skillSection', function (hooks) {
     hooks.beforeEach(function () {
-      this.section = 'skills';
       this.exportSkills = sinon.stub();
       this.refresh = sinon.stub();
     });
 
-    test('it should display draft view', async function (assert) {
+    test('it should display a link to the draft view', async function (assert) {
+      // given
       const self = this;
 
       // when
-      await render(
+      const screen = await renderScreen(
         <template>
           <CompetenceActions
-            @section={{self.section}}
+            @competenceId="recCompetence1"
+            @section="skills"
             @refresh={{self.refresh}}
-            @selectView={{self.selectView}}
             @shareSkills={{self.exportSkills}}
           />
         </template>,
       );
 
-      await click('[data-test-select-draft-view]');
-
       // then
-      assert.ok(selectViewStub.calledOnce);
-      assert.ok(selectViewStub.calledWith('draft'));
+      const link = screen.getByRole('link', { name: 'En construction' });
+      assert.dom(link).hasAttribute('href', '/competence/recCompetence1/skills?view=draft');
     });
 
-    test('it should have draft active tab if view is set to `draft`', async function (assert) {
+    test('it should display the export button only in production view', async function (assert) {
+      // given
       const self = this;
 
-      // given
-      this.view = 'draft';
-
       // when
-      await render(
+      const screen = await renderScreen(
         <template>
           <CompetenceActions
-            @section={{self.section}}
+            @competenceId="recCompetence1"
+            @section="skills"
+            @view="draft"
             @refresh={{self.refresh}}
-            @selectView={{self.selectView}}
-            @view={{self.view}}
             @shareSkills={{self.exportSkills}}
           />
         </template>,
       );
 
       // then
-      assert.dom('[data-test-select-draft-view]').hasClass('active');
+      assert.dom(screen.queryByRole('button', { name: 'Exporter' })).doesNotExist();
     });
   });
 
   test('it renders', async function (assert) {
-    const self = this;
-
     // given
-
-    this.externalAction = () => {};
+    const self = this;
+    this.refresh = sinon.stub();
 
     // when
-    await render(
+    const screen = await renderScreen(
       <template>
-        <CompetenceActions
-          @section="challenges"
-          @refresh={{self.externalAction}}
-          @selectView={{self.externalAction}}
-          @shareSkills={{self.externalAction}}
-        />
+        <CompetenceActions @competenceId="recCompetence1" @section="challenges" @refresh={{self.refresh}} />
       </template>,
     );
 
     // then
-
-    assert.dom(this.element.querySelector('.production')).hasText('En production');
+    assert.dom(screen.getByRole('link', { name: 'En production' })).exists();
+    assert.dom(screen.getByRole('link', { name: 'Atelier' })).exists();
   });
+
   module('localized framework link', function (hooks) {
     hooks.beforeEach(function () {
-      this.owner.setupRouter();
       this.refresh = sinon.stub();
     });
 
@@ -123,7 +108,6 @@ module('Integration | Component | competence/competence-actions', function (hook
               @section="challenges"
               @languageFilter="nl"
               @refresh={{self.refresh}}
-              @selectView={{self.selectView}}
             />
           </template>,
         );
@@ -140,12 +124,7 @@ module('Integration | Component | competence/competence-actions', function (hook
         // when
         const screen = await renderScreen(
           <template>
-            <CompetenceActions
-              @competenceId="recCompetence1"
-              @section="challenges"
-              @refresh={{self.refresh}}
-              @selectView={{self.selectView}}
-            />
+            <CompetenceActions @competenceId="recCompetence1" @section="challenges" @refresh={{self.refresh}} />
           </template>,
         );
 
@@ -171,7 +150,6 @@ module('Integration | Component | competence/competence-actions', function (hook
               @section="challenges"
               @languageFilter="nl"
               @refresh={{self.refresh}}
-              @selectView={{self.selectView}}
             />
           </template>,
         );

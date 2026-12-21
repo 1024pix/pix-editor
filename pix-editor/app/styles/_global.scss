@@ -139,20 +139,8 @@ li {
 
         &.active {
           background-color: #f9fafb;
-
-          &.production,
-          &.workbench {
-            color: #dbbd17;
-          }
         }
       }
-    }
-  }
-
-  .menu.skill-mode .ui[class*='top attached'].menu.tabular .item.active {
-    &.production,
-    &.workbench {
-      color: #448;
     }
   }
 
