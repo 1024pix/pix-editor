@@ -82,12 +82,7 @@ const selectTranslationList = {
 };
 
 export default class CompetenceHeader extends Component {
-  @service config;
   @tracked languageOptionsResult = languageOptions;
-
-  get liteClass() {
-    return this.config.lite ? ' lite ' : '';
-  }
 
   get selectedSection() {
     const section = this.args.section;
@@ -118,7 +113,7 @@ export default class CompetenceHeader extends Component {
   }
 
   <template>
-    <section class="ui main-title{{this.liteClass}}">
+    <section class="ui main-title">
       <h1 class="ui left floated header">
         <LinkTo
           @route="authenticated.competence-management.single"
