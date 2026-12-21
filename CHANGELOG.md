@@ -1,5 +1,25 @@
 
 
+## v4.74.0 (21/12/2026)
+
+
+### :rocket: Amélioration
+- [#1989](https://github.com/1024pix/pix-editor/pull/1989) [FEATURE] Ajouter une bannière de warning pour le diagnosis vide dans la page de détails d'un brouillon (PIX-25560).
+
+### :building_construction: Tech
+- [#1950](https://github.com/1024pix/pix-editor/pull/1950) [TECH] Nettoyage (Partie 5) (PIX-25622).
+
+### :arrow_up: Montée de version
+- [#1990](https://github.com/1024pix/pix-editor/pull/1990) [BUMP] Update dependency acorn to v8.19.2 (pix-editor).
+- [#1998](https://github.com/1024pix/pix-editor/pull/1998) [BUMP] Update dependency pg-boss to v12.42.0 (api).
+- [#1997](https://github.com/1024pix/pix-editor/pull/1997) [BUMP] Update dependency html-validate to v11.29.0 (api).
+- [#1996](https://github.com/1024pix/pix-editor/pull/1996) [BUMP] Update dependency eslint to v10.17.0 (pix-editor,api).
+- [#1995](https://github.com/1024pix/pix-editor/pull/1995) [BUMP] Update dependency ember-simple-auth to v8.5.0 (pix-editor).
+- [#1994](https://github.com/1024pix/pix-editor/pull/1994) [BUMP] Update dependency ember-cli to v7.5.0 (pix-editor).
+- [#1992](https://github.com/1024pix/pix-editor/pull/1992) [BUMP] Update dependency postcss to v8.5.35 (pix-editor).
+- [#1993](https://github.com/1024pix/pix-editor/pull/1993) [BUMP] Update dependency tough-cookie to v6.1.1 (api).
+- [#1991](https://github.com/1024pix/pix-editor/pull/1991) [BUMP] Update dependency ember-auto-import to v2.13.2 (pix-editor).
+
 ## v4.73.1 (18/12/2026)
 
 
