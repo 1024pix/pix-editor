@@ -1,15 +1,74 @@
+@use 'pix-design-tokens/typography';
+
 .skills-tabs {
   display: flex;
   gap: var(--pix-spacing-4x);
   align-items: center;
-  margin: var(--pix-spacing-6x) 0 var(--pix-spacing-3x) var(--pix-spacing-6x);
-  width: 100%;
 
   .pix-tabs a {
     &:first-child {
       display: flex;
-      align-items: center;
       gap: var(--pix-spacing-1x);
+      align-items: center;
     }
+  }
+}
+
+.skills-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: var(--pix-spacing-6x) 0 var(--pix-spacing-3x) var(--pix-spacing-6x);
+
+  &__language-legend {
+    @extend %pix-body-s;
+
+    display: flex;
+    gap: var(--pix-spacing-3x);
+    width: max-content;
+    margin-top: var(--pix-spacing-2x);
+    padding: var(--pix-spacing-2x);
+    background-color: var(--pix-neutral-0);
+    border: solid 1px var(--pix-neutral-100);
+    border-radius: var(--pix-spacing-2x);
+
+    &-title {
+      margin: 0;
+      font-weight: var(--pix-font-bold);
+    }
+
+    &-list {
+      display: flex;
+      gap: var(--pix-spacing-3x);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      > li {
+        display: flex;
+        gap: var(--pix-spacing-2x);
+        align-items: center;
+      }
+    }
+  }
+}
+
+.skills-tabs__legend-color {
+  &--partial-tutorials,
+  &--no-tutorial {
+    display: inline-block;
+    width: 24px;
+    height: 12px;
+    vertical-align: middle;
+    border: 1px solid var(--pix-neutral-500);
+    border-radius: 2px;
+  }
+
+  &--partial-tutorials {
+    background: var(--pix-primary-100);
+  }
+
+  &--no-tutorial {
+    background: var(--pix-primary-300);
   }
 }
