@@ -356,7 +356,7 @@
                         }
                       ],
                       "solution": "1",
-                      "neutralFeedback": {"diagnosis":  "Il y en a 8 !"}
+                      "neutralFeedback": {"diagnosis":  "<p>&nbsp;</p>"}
                     }
                   ]
                 }
@@ -500,7 +500,7 @@
                   }
                 ],
                 "solution": "1",
-                "neutralFeedback": { "diagnosis": "Tous les goûts sont dans la nature !" }
+                "neutralFeedback": { "diagnosis": "" }
               }
             }
           ]
