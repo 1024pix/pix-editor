@@ -85,7 +85,7 @@
     "shiki": "4.6.1",
     "showdown": "2.1.0",
     "standardwebhooks": "1.4.2",
-    "tough-cookie": "6.1.0",
+    "tough-cookie": "6.1.1",
     "url-regex-safe": "4.0.0"
   },
   "devDependencies": {
@@ -106,7 +106,7 @@
     "yargs": "18.2.1"
   },
   "overrides": {
-    "tough-cookie": "6.1.0",
+    "tough-cookie": "6.1.1",
     "@rollup/plugin-commonjs": "29.1.1"
   }
 }
