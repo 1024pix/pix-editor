@@ -99,7 +99,7 @@
     "morgan": "1.12.1",
     "npm-run-all2": "9.1.0",
     "p-queue": "10.0.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "postcss-url": "10.1.4",
     "prettier-plugin-ember-template-tag": "2.1.9",
     "qunit": "2.26.0",
