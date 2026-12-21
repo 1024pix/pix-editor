@@ -313,7 +313,7 @@ describe('Acceptance | Scripts | Modules | Helpers | run-modules-transform', () 
       await expect(execution).rejects.toThrow('Modules transformation failed.');
 
       const textElementId = moduleInError.sections[0].grains[0].components[0].element.id;
-      expect(spiedLogger.error.mock.calls).toStrictEqual([[`module ${moduleInError.id}: La transformation ne peut pas être effectué (elementId : ${textElementId})`]]);
+      expect(spiedLogger.error.mock.calls).toStrictEqual([[`module ${moduleInError.id}: La transformation ne peut pas être effectuée (elementId : ${textElementId})`]]);
 
       const unchangedModules = await knex('modules').select('version', 'sections');
       const expectedModules = [{ version: '1.0', sections: moduleInError.sections }];
@@ -328,7 +328,7 @@ function fixTextContent({ sections }) {
   const textElement = clonedSections[0].grains[0].components[0].element;
 
   if (textElement.content === 'ERROR') {
-    return { sections: clonedSections, numberOfEditedObjects: 1, errors: [{ elementId: textElement.id, message: 'La transformation ne peut pas être effectué' }] };
+    return { sections: clonedSections, numberOfEditedObjects: 1, errors: [{ elementId: textElement.id, message: 'La transformation ne peut pas être effectuée' }] };
   }
 
   if (textElement.content !== CONTENT_TO_FIX) {
