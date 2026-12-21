@@ -4,6 +4,7 @@ import { on } from '@ember/modifier';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { eq, or } from 'ember-truth-helpers';
+import SkillsTabs from 'pixeditor/components/competence/skills-tabs';
 
 export default class CompetenceActions extends Component {
   @service access;
@@ -19,55 +20,12 @@ export default class CompetenceActions extends Component {
   <template>
     <div class="ui top attached borderless labelled icon menu {{this.skillClass}}">
       {{#if (eq @section "skills")}}
-        <div class="ui top attached tabular menu">
-          <div
-            class="item production {{if (eq @view 'production') 'active' ''}}"
-            {{on "click" (fn @selectView "production")}}
-          >
-            En production
-            {{#if @languageFilter}}
-              <PixTooltip @id="language-filter-info" @position="right" @isLight={{true}}>
-                <:triggerElement>
-                  <PixIcon aria-describedby="language-filter-info" @name="info" />
-                </:triggerElement>
-                <:tooltip>
-                  <table class="ui table skillSection">
-                    <thead>
-                      <tr>
-                        <th colspan="2"> Pour la langue sélectionnée</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="color warning"></td>
-                        <td>L'acquis possède un des deux types de tutoriel</td>
-                      </tr>
-                      <tr>
-                        <td class="color danger"></td>
-                        <td>L'acquis ne possède pas de tutoriel</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </:tooltip>
-              </PixTooltip>
-            {{/if}}
-          </div>
-          <div
-            class="item workbench {{if (eq @view 'workbench') 'active' ''}}"
-            {{on "click" (fn @selectView "workbench")}}
-          >Atelier</div>
-          <div
-            data-test-select-draft-view
-            class="item proposal {{if (eq @view 'draft') 'active' ''}}"
-            {{on "click" (fn @selectView "draft")}}
-          >En construction</div>
-        </div>
-        {{#if (eq @view "production")}}
-          <button class="ui button left item" type="button" {{on "click" @shareSkills}}>
-            <i class="share square icon"></i>
-            Exporter
-          </button>
-        {{/if}}
+        <SkillsTabs
+          @competenceId={{@competenceId}}
+          @languageFilter={{@languageFilter}}
+          @view={{@view}}
+          @shareSkills={{@shareSkills}}
+        />
       {{else if (eq @section "challenges")}}
         <div class="ui top attached tabular menu">
           <div

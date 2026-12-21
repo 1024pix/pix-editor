@@ -1,0 +1,15 @@
+.skills-tabs {
+  display: flex;
+  gap: var(--pix-spacing-4x);
+  align-items: center;
+  margin: var(--pix-spacing-6x) 0 var(--pix-spacing-3x) var(--pix-spacing-6x);
+  width: 100%;
+
+  .pix-tabs a {
+    &:first-child {
+      display: flex;
+      align-items: center;
+      gap: var(--pix-spacing-1x);
+    }
+  }
+}
