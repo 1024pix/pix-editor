@@ -376,3 +376,19 @@
     display: flex;
   }
 }
+
+.competence-actions {
+  display: flex;
+  width: 100%;
+  min-height: 2.857em;
+  background-color: var(--pix-orga-50);
+
+  &__buttons {
+    display: flex;
+    flex: auto;
+    gap: var(--pix-spacing-2x);
+    align-items: start;
+    justify-content: flex-end;
+    margin: var(--pix-spacing-6x) var(--pix-spacing-6x) var(--pix-spacing-3x) var(--pix-spacing-2x);
+  }
+}

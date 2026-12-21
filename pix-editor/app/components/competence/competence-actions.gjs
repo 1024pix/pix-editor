@@ -1,6 +1,5 @@
-import { PixButtonLink } from '@1024pix/nebulix-ember';
+import { PixButton, PixButtonLink } from '@1024pix/nebulix-ember';
 import { fn, hash } from '@ember/helper';
-import { on } from '@ember/modifier';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { eq } from 'ember-truth-helpers';
@@ -15,7 +14,7 @@ export default class CompetenceActions extends Component {
   }
 
   <template>
-    <div class="ui top attached borderless labelled icon menu">
+    <div class="competence-actions">
       {{#if (eq @section "skills")}}
         <SkillsTabs
           @competenceId={{@competenceId}}
@@ -26,8 +25,8 @@ export default class CompetenceActions extends Component {
       {{else if (eq @section "challenges")}}
         <ChallengesTabs @competenceId={{@competenceId}} @languageFilter={{@languageFilter}} @view={{@view}} />
       {{/if}}
-      {{#if this.displayLocalizedFrameworkLink}}
-        <div class="right item">
+      <div class="competence-actions__buttons">
+        {{#if this.displayLocalizedFrameworkLink}}
           <PixButtonLink
             @route="authenticated.v2.localized-framework"
             @model={{@competenceId}}
@@ -37,16 +36,11 @@ export default class CompetenceActions extends Component {
           >
             Cadre de traduction
           </PixButtonLink>
-        </div>
-      {{/if}}
-      <button
-        class="ui button {{unless this.displayLocalizedFrameworkLink 'right'}} item"
-        {{on "click" (fn @refresh true)}}
-        type="button"
-      >
-        <i class="sync alternate icon"></i>
-        Actualiser
-      </button>
+        {{/if}}
+        <PixButton @iconBefore="refresh" @variant="secondary" @triggerAction={{fn @refresh true}}>
+          Actualiser
+        </PixButton>
+      </div>
     </div>
   </template>
 }
