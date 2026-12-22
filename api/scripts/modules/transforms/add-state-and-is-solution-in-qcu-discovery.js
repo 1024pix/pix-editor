@@ -74,13 +74,16 @@ function setAllProposalsToNeutral(proposals) {
   }
 }
 
-function findKnownDiagnosis(diagnosis) {
-  const diagnosisWithoutHtml = removeHtml(diagnosis);
+function findKnownDiagnosis(html) {
+  const diagnosisWithoutHtml = removeHtml(html);
 
   // Longest match first, so that "Exactement" is not matched by "Exact"
-  return Object.keys(DIAGNOSES_TO_STATES_MAPPING)
+  const knownDiagnosis = Object.keys(DIAGNOSES_TO_STATES_MAPPING)
     .sort((a, b) => b.length - a.length)
-    .find((knownDiagnosis) => diagnosisWithoutHtml.startsWith(knownDiagnosis));
+    .find((diagnosis) => diagnosisWithoutHtml.startsWith(diagnosis));
+
+  const isFollowedByComma = diagnosisWithoutHtml.slice(knownDiagnosis?.length).trimStart().startsWith(',');
+  return isFollowedByComma ? undefined : knownDiagnosis;
 }
 
 function removeHtml(html) {
