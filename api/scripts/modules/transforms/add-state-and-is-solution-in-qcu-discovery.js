@@ -69,6 +69,7 @@ function updateProposals(proposals) {
   proposals.forEach((proposal, index) => {
     proposal.isSolution = isValidState(states[index]);
     proposal.feedback.state = states[index];
+    proposal.feedback.diagnosis = removeKnownDiagnosis(proposal.feedback.diagnosis, knownDiagnoses[index]);
   });
 }
 
@@ -95,11 +96,39 @@ function findKnownDiagnosis(html) {
   return isFollowedByComma ? undefined : knownDiagnosis;
 }
 
-function removeHtml(html) {
-  return html
-    .replace(/<\/p>/g, ' ')
+function removeHtml(diagnosisToReplace) {
+  return diagnosisToReplace
     .replace(/<[^>]*>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
     .trim();
+}
+
+// Removes the known diagnosis and the punctuation following it, even when split by HTML tags
+function removeKnownDiagnosis(diagnosisToReplace, knownDiagnosis) {
+  const tokens = diagnosisToReplace.match(/<[^>]*>|&nbsp;|[^]/g);
+  let remainingCharacters = knownDiagnosis.replace(/\s/g, '').length;
+  let leadingTags = '';
+
+  while (tokens.length > 0) {
+    const token = tokens[0];
+    const isTag = token.length > 1 && token.startsWith('<');
+    const isBlank = /^(\s|&nbsp;)$/.test(token);
+
+    if (isTag) {
+      leadingTags += token;
+    } else if (!isBlank) {
+      if (remainingCharacters > 0) {
+        remainingCharacters--;
+      } else if (!/[.!…:]/.test(token)) {
+        break;
+      }
+    }
+    tokens.shift();
+  }
+
+  return removeEmptyTags(leadingTags) + tokens.join('');
+}
+
+function removeEmptyTags(tags) {
+  const cleanedTags = tags.replace(/<br\s*\/?>|<(p|strong|em|b|i|u|span)(\s[^>]*)?><\/\1>/g, '');
+  return cleanedTags === tags ? tags : removeEmptyTags(cleanedTags);
 }
