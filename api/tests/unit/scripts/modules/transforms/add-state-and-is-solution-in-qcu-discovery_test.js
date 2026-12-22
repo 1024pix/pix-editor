@@ -173,6 +173,50 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       false,
     ]);
   });
+
+  it('removes the known diagnosis from feedback.diagnosis', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Bien joué</p>',
+      '<p><strong>Eh non !</strong>.</p><p>Ce titre ne contient <strong>pas de mot-clés</strong>.</p>',
+      '<p>Pas tout à fait !&nbsp;</p><p>Une personne malveillante peut toujours intercepter les informations.</p>',
+      '<p><strong>En fait, </strong><strong>non</strong> : <em>Le Horla</em> est une nouvelle.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.diagnosis)).toEqual([
+      '',
+      '<p>Ce titre ne contient <strong>pas de mot-clés</strong>.</p>',
+      '<p>Une personne malveillante peut toujours intercepter les informations.</p>',
+      '<p><em>Le Horla</em> est une nouvelle.</p>',
+    ]);
+  });
+
+  it('keeps feedback.diagnosis unchanged when proposals are set to neutral', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Bien joué !</p>',
+      '<p>Eh non !</p>',
+      '<p>Un choix engagé.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.diagnosis)).toEqual([
+      '<p>Bien joué !</p>',
+      '<p>Eh non !</p>',
+      '<p>Un choix engagé.</p>',
+    ]);
+  });
 });
 
 function buildModuleWithComponents({ qcuDiscovery }) {
