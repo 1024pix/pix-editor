@@ -4,7 +4,11 @@ import { domainBuilder } from '../../../../test-helper.js';
 import {
   addStateAndIsSolutionInQcuDiscovery,
 } from '../../../../../scripts/modules/transforms/add-state-and-is-solution-in-qcu-discovery.js';
-import { NEUTRAL_STATE } from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
+import {
+  INVALID_STATES,
+  NEUTRAL_STATE,
+  VALID_STATES,
+} from '../../../../../lib/application/modules/validation/element/qcu-discovery-feedback-schema.js';
 
 describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-qcu-discovery', () => {
   it('adds feedback.state and isSolution for each qcu-discovery proposal', () => {
@@ -22,6 +26,27 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       expect(proposal.feedback.state).toEqual(NEUTRAL_STATE);
     });
     expect(numberOfEditedObjects).toBe(1);
+  });
+
+  it('sets feedback.state to the state matching each known diagnosis', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Bien joué</p>',
+      '<p><strong>Eh non !</strong>.</p><p>Ce titre ne contient <strong>pas de mot-clés</strong>.</p>',
+      '<p>Pas tout à fait !&nbsp;</p><p>Une personne malveillante peut toujours intercepter les informations.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.state)).toEqual([
+      VALID_STATES[3],
+      INVALID_STATES[0],
+      INVALID_STATES[1],
+    ]);
   });
 });
 
@@ -76,5 +101,16 @@ function buildQcuDiscoveryElement({ id = 'qcu-discovery-1' } = {}) {
     neutralFeedback: {
       diagnosis: "C'est OK, j’espère que tu liras quand davantage dans le futur !",
     },
+  };
+}
+
+function buildQcuDiscoveryElementWithDiagnoses(diagnoses) {
+  return {
+    ...buildQcuDiscoveryElement(),
+    proposals: diagnoses.map((diagnosis, index) => ({
+      id: `${index + 1}`,
+      content: `Proposition ${index + 1}`,
+      feedback: { diagnosis },
+    })),
   };
 }
