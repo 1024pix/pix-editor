@@ -56,10 +56,21 @@ function isQcuDiscovery(element) {
 }
 
 function updateProposals(proposals) {
-  for (const proposal of proposals) {
-    const knownDiagnosis = findKnownDiagnosis(proposal.feedback.diagnosis);
+  const knownDiagnoses = proposals.map((proposal) => findKnownDiagnosis(proposal.feedback.diagnosis));
+  if (knownDiagnoses.includes(undefined)) {
+    return setAllProposalsToNeutral(proposals);
+  }
+
+  proposals.forEach((proposal, index) => {
     proposal.isSolution = false;
-    proposal.feedback.state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnosis] ?? NEUTRAL_STATE;
+    proposal.feedback.state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnoses[index]];
+  });
+}
+
+function setAllProposalsToNeutral(proposals) {
+  for (const proposal of proposals) {
+    proposal.isSolution = false;
+    proposal.feedback.state = NEUTRAL_STATE;
   }
 }
 

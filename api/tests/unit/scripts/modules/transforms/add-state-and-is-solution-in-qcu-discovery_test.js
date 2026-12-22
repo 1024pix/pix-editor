@@ -48,6 +48,32 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       INVALID_STATES[1],
     ]);
   });
+
+  it('sets all proposals to neutral when one diagnosis is unknown', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Bien joué !</p>',
+      '<p>Eh non !</p>',
+      '<p>Un choix engagé.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.state)).toEqual([
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+    ]);
+    expect(proposals.map(({ isSolution }) => isSolution)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
 });
 
 function buildModuleWithComponents({ qcuDiscovery }) {
