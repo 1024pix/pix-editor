@@ -1,5 +1,40 @@
 import { getElements } from '../helpers/get-elements.js';
-import { NEUTRAL_STATE } from '../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
+import {
+  INVALID_STATES,
+  NEUTRAL_STATE,
+  VALID_STATES,
+} from '../../../lib/application/modules/validation/element/qcu-discovery-feedback-schema.js';
+
+export const DIAGNOSES_TO_STATES_MAPPING = {
+  'Bien joué': VALID_STATES[3],
+  'Bonne réponse': VALID_STATES[0],
+  'C’est exact': VALID_STATES[2],
+  Effectivement: VALID_STATES[1],
+  'Eh oui': VALID_STATES[0],
+  'Et oui': VALID_STATES[0],
+  'Eh si': INVALID_STATES[2],
+  'En effet': VALID_STATES[1],
+  Exact: VALID_STATES[2],
+  Exactement: VALID_STATES[2],
+  Oui: VALID_STATES[0],
+  'Tout à fait': VALID_STATES[2],
+  'Mauvaise réponse': INVALID_STATES[0],
+  'Eh bien non': INVALID_STATES[2],
+  'Eh non': INVALID_STATES[0],
+  'Et non': INVALID_STATES[0],
+  'Eh bien, si': INVALID_STATES[2],
+  'Pas tout à fait': INVALID_STATES[1],
+  'Pas vraiment': INVALID_STATES[1],
+  'C’est faux': INVALID_STATES[2],
+  'C\'était faux': INVALID_STATES[2],
+  'Ce n’est pas ça': INVALID_STATES[2],
+  'En fait, non': INVALID_STATES[2],
+  'En fait non': INVALID_STATES[2],
+  Non: INVALID_STATES[0],
+  'En fait, si': INVALID_STATES[2],
+  'Et pourtant, si': INVALID_STATES[2],
+  'Pas exactement': INVALID_STATES[1],
+};
 
 export function addStateAndIsSolutionInQcuDiscovery(module) {
   const sections = structuredClone(module.sections);
@@ -9,61 +44,39 @@ export function addStateAndIsSolutionInQcuDiscovery(module) {
 
   let numberOfEditedObjects = 0;
   for (const qcuDiscovery of qcuDiscoveries) {
-    for (const proposal of qcuDiscovery.proposals) {
-      proposal.isSolution = false;
-      proposal.feedback.state = NEUTRAL_STATE;
-    }
+    updateProposals(qcuDiscovery.proposals);
     numberOfEditedObjects++;
   }
-
-  const VALID_STATES = [
-    'Bien joué !',
-    'Eh oui !',
-    'Exactement !',
-    'Effectivement !',
-  ];
-
-  const INVALID_STATES = [
-    'Ce n’est pas ça.',
-    'Eh non.',
-    'Pas tout à fait.',
-  ];
-
-  const ARRAY_OF_DIAGNOSES = [
-    'Bien joué',
-    'Bonne réponse',
-    'C’est exact',
-    'Effectivement',
-    'Eh oui',
-    'Et oui',
-    'Eh si',
-    'En effet',
-    'Exact',
-    'Exactement',
-    'Oui',
-    'Tout à fait',
-    'Mauvaise réponse',
-    'Eh bien non',
-    'Eh non',
-    'Et non',
-    'Eh bien, si',
-    'Eh si',
-    'Pas tout à fait',
-    'Pas vraiment',
-    'C’est faux',
-    'C\'était faux',
-    'Ce n’est pas ça',
-    'En fait, non',
-    'En fait non',
-    'Non',
-    'En fait, si',
-    'Et pourtant, si',
-    'Pas exactement',
-  ];
 
   return { sections, numberOfEditedObjects };
 }
 
 function isQcuDiscovery(element) {
   return element.type === 'qcu-discovery';
+}
+
+function updateProposals(proposals) {
+  for (const proposal of proposals) {
+    const knownDiagnosis = findKnownDiagnosis(proposal.feedback.diagnosis);
+    proposal.isSolution = false;
+    proposal.feedback.state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnosis] ?? NEUTRAL_STATE;
+  }
+}
+
+function findKnownDiagnosis(diagnosis) {
+  const diagnosisWithoutHtml = removeHtml(diagnosis);
+
+  // Longest match first, so that "Exactement" is not matched by "Exact"
+  return Object.keys(DIAGNOSES_TO_STATES_MAPPING)
+    .sort((a, b) => b.length - a.length)
+    .find((knownDiagnosis) => diagnosisWithoutHtml.startsWith(knownDiagnosis));
+}
+
+function removeHtml(html) {
+  return html
+    .replace(/<\/p>/g, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
