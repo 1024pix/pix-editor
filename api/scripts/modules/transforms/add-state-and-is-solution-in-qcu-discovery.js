@@ -61,10 +61,14 @@ function updateProposals(proposals) {
     return setAllProposalsToNeutral(proposals);
   }
 
+  const states = knownDiagnoses.map((knownDiagnosis) => DIAGNOSES_TO_STATES_MAPPING[knownDiagnosis]);
+  if (states.filter(isValidState).length !== 1) {
+    return setAllProposalsToNeutral(proposals);
+  }
+
   proposals.forEach((proposal, index) => {
-    const state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnoses[index]];
-    proposal.isSolution = isValidState(state);
-    proposal.feedback.state = state;
+    proposal.isSolution = isValidState(states[index]);
+    proposal.feedback.state = states[index];
   });
 }
 

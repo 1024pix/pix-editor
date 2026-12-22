@@ -121,6 +121,58 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       false,
     ]);
   });
+
+  it('sets all proposals to neutral when several proposals have a valid state', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Bien joué !</p>',
+      '<p>Eh oui !</p>',
+      '<p>Eh non !</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.state)).toEqual([
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+    ]);
+    expect(proposals.map(({ isSolution }) => isSolution)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it('sets all proposals to neutral when no proposal has a valid state', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Eh non !</p>',
+      '<p>Pas vraiment.</p>',
+      '<p>C’est faux.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.state)).toEqual([
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+    ]);
+    expect(proposals.map(({ isSolution }) => isSolution)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
 });
 
 function buildModuleWithComponents({ qcuDiscovery }) {
