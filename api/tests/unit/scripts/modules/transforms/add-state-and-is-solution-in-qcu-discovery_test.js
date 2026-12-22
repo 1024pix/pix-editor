@@ -74,6 +74,32 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       false,
     ]);
   });
+
+  it('sets all proposals to neutral when one known diagnosis is followed by a comma', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Exactement, c’est un classique.</p>',
+      '<p>Eh non !</p>',
+      '<p>Pas vraiment.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ feedback }) => feedback.state)).toEqual([
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+      NEUTRAL_STATE,
+    ]);
+    expect(proposals.map(({ isSolution }) => isSolution)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
 });
 
 function buildModuleWithComponents({ qcuDiscovery }) {
