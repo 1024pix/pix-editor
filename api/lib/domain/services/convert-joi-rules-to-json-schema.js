@@ -1,4 +1,5 @@
 import Joi from 'joi';
+import _ from 'lodash';
 
 import { child, SCOPES } from '../../infrastructure/logger.js';
 
@@ -233,18 +234,73 @@ function convertObject(joiObjectDescribedSchema) {
   return jsonSchema;
 }
 
+// Converts `Joi.alternatives().conditional(condition, { then, otherwise })` into a JSON Schema
+// `if` / `then` / `else`. Example with `Joi.object({ isSolution: true })` as condition:
+//   {
+//     properties: { ...properties shared by both branches },
+//     if: { properties: { isSolution: { const: true } }, required: ['isSolution'] },
+//     then: { properties: { ...properties used when isSolution is true } },
+//     else: { properties: { ...properties used otherwise } },
+//   }
 function generateIfThenOtherwiseSchema(match) {
-  const baseSchema = convertFromType(match.otherwise);
+  const thenSchema = convertFromType(match.then);
+  const otherwiseSchema = convertFromType(match.otherwise);
 
-  const conditionalKeyName = Object.keys(match.is.keys)[0];
-  const schemaProperties = { [conditionalKeyName]: { const: match.is.keys[conditionalKeyName].allow[0].override } };
+  const schema = {
+    ...otherwiseSchema,
+    properties: getCommonBaseProperties(thenSchema.properties, otherwiseSchema.properties),
+    if: buildIfCondition(match.is),
+    then: { properties: thenSchema.properties },
+    else: { properties: otherwiseSchema.properties },
+  };
+
+  const title = getTitleFromTypeKey(match.otherwise);
+  if (title !== undefined) {
+    schema.title = title;
+  }
+
+  return schema;
+}
+
+// Builds the JSON Schema `if` clause from a Joi condition such as `Joi.object({ isSolution: true })`.
+function buildIfCondition(joiCondition) {
+  const [conditionKey] = Object.keys(joiCondition.keys);
+  const conditionValue = getConditionValue(joiCondition.keys[conditionKey]);
 
   return {
-    ...baseSchema,
-    title: match.otherwise.keys.type.allow[0],
-    if: { properties: schemaProperties },
-    then: { properties: convertFromType(match.then).properties },
+    properties: { [conditionKey]: { const: conditionValue } },
+    // Without `required`, a missing key would be considered as matching the condition.
+    required: [conditionKey],
   };
+}
+
+// Joi describes a literal condition (`{ isSolution: true }`) as `allow: [{ override: true }, true]`,
+// whereas `Joi.valid(true)` gives `allow: [true]`: the override marker must be skipped to get the value.
+function getConditionValue(joiConditionKey) {
+  return joiConditionKey.allow.find((value) => !isJoiOverrideMarker(value));
+}
+
+function isJoiOverrideMarker(value) {
+  return value !== null && typeof value === 'object' && 'override' in value;
+}
+
+// Elements such as `{ type: 'qcu', ... }` are titled after their `type` value.
+function getTitleFromTypeKey(joiObjectDescribedSchema) {
+  return joiObjectDescribedSchema.keys?.type?.allow?.[0];
+}
+
+// In JSON Schema, `then` / `else` apply ON TOP of the base schema: a property whose definition differs
+// between both branches must be left unconstrained ({}) in the base, otherwise it can never be satisfied
+// in the `then` branch. Every key stays declared so that `additionalProperties: false` does not reject it.
+function getCommonBaseProperties(thenProperties = {}, otherwiseProperties = {}) {
+  const allKeys = _.union(Object.keys(thenProperties), Object.keys(otherwiseProperties));
+
+  const baseProperties = {};
+  for (const key of allKeys) {
+    const isSameInBothBranches = _.isEqual(thenProperties[key], otherwiseProperties[key]);
+    baseProperties[key] = isSameInBothBranches ? otherwiseProperties[key] : {};
+  }
+  return baseProperties;
 }
 
 function convertAlternatives(joiAlternativesDescribedSchema) {

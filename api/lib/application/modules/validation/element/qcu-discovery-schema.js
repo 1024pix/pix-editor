@@ -3,26 +3,7 @@ import Joi from 'joi';
 import { htmlSchema, proposalIdSchema, uuidSchema } from '../utils.js';
 import { feedbackNeutralSchema } from './feedback-neutral-schema.js';
 import { proposalContentSchema, shortProposalContentSchema } from './proposal-content-schema.js';
-
-export const SOLUTION_STATES = [
-  'Eh oui !',
-  'Effectivement !',
-  'Exactement !',
-  'Bien joué !',
-];
-
-const INCORRECT_STATES = [
-  'Eh non.',
-  'Pas tout à fait.',
-  "Ce n'est pas ça.",
-];
-
-export const NEUTRAL_STATE = 'Aucun';
-
-export const qcuDiscoveryFeedbackSchema = Joi.object({
-  state: Joi.string().valid(NEUTRAL_STATE, ...SOLUTION_STATES, ...INCORRECT_STATES).optional(),
-  diagnosis: htmlSchema.allow('').required(),
-});
+import { feedbackDiscoveryInvalidSchema, feedbackDiscoveryValidSchema } from './qcu-discovery-feedback-schema.js';
 
 const qcuDiscoveryElementSchema = Joi.alternatives().conditional(Joi.object({ hasShortProposals: true }).unknown(), {
   then: _getQcuDiscoverySchemaWithProposalContentSchema(shortProposalContentSchema),
@@ -35,15 +16,7 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
     type: Joi.string().valid('qcu-discovery').required(),
     instruction: htmlSchema.required(),
     hasShortProposals: Joi.boolean().optional().default(false).required(),
-    proposals: Joi.array()
-      .items({
-        id: proposalIdSchema.required(),
-        content: proposalContentSchema.required(),
-        isSolution: Joi.boolean().optional().default(false),
-        feedback: qcuDiscoveryFeedbackSchema.required(),
-      })
-      .min(1)
-      .required(),
+    proposals: Joi.array().items(_getProposalSchemaDependingOnSolution(proposalContentSchema)).min(1).required(),
     solution: proposalIdSchema.required(),
     neutralFeedback: feedbackNeutralSchema.required(),
   }).custom((value, helpers) => {
@@ -54,4 +27,21 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
     return value;
   });
 }
+
+function _getProposalSchemaDependingOnSolution(proposalContentSchema) {
+  return Joi.alternatives().conditional(Joi.object({ isSolution: Joi.valid(true).required() }).unknown(), {
+    then: _getProposalSchema({ feedbackSchema: feedbackDiscoveryValidSchema, proposalContentSchema }),
+    otherwise: _getProposalSchema({ feedbackSchema: feedbackDiscoveryInvalidSchema, proposalContentSchema }),
+  });
+}
+
+function _getProposalSchema({ feedbackSchema, proposalContentSchema }) {
+  return Joi.object({
+    id: proposalIdSchema.required(),
+    content: proposalContentSchema.required(),
+    isSolution: Joi.boolean().optional().default(false),
+    feedback: feedbackSchema.required(),
+  });
+}
+
 export { qcuDiscoveryElementSchema };
