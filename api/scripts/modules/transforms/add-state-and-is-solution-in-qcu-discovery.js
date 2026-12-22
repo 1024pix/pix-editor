@@ -62,8 +62,9 @@ function updateProposals(proposals) {
   }
 
   proposals.forEach((proposal, index) => {
-    proposal.isSolution = false;
-    proposal.feedback.state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnoses[index]];
+    const state = DIAGNOSES_TO_STATES_MAPPING[knownDiagnoses[index]];
+    proposal.isSolution = isValidState(state);
+    proposal.feedback.state = state;
   });
 }
 
@@ -72,6 +73,10 @@ function setAllProposalsToNeutral(proposals) {
     proposal.isSolution = false;
     proposal.feedback.state = NEUTRAL_STATE;
   }
+}
+
+function isValidState(state) {
+  return VALID_STATES.includes(state);
 }
 
 function findKnownDiagnosis(html) {

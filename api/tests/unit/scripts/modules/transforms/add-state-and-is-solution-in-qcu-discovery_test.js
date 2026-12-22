@@ -100,6 +100,27 @@ describe('Unit | Scripts | Modules | Transforms | add-state-and-is-solution-in-q
       false,
     ]);
   });
+
+  it('sets isSolution to true only for the proposal with a valid state', () => {
+    // given
+    const qcuDiscovery = buildQcuDiscoveryElementWithDiagnoses([
+      '<p>Eh non !</p>',
+      '<p>Bien joué !</p>',
+      '<p>Pas vraiment.</p>',
+    ]);
+    const moduleToUpdate = domainBuilder.buildModule(buildModuleWithComponents({ qcuDiscovery }));
+
+    // when
+    const { sections } = addStateAndIsSolutionInQcuDiscovery(moduleToUpdate);
+
+    // then
+    const { proposals } = sections[0].grains[0].components[0].element;
+    expect(proposals.map(({ isSolution }) => isSolution)).toEqual([
+      false,
+      true,
+      false,
+    ]);
+  });
 });
 
 function buildModuleWithComponents({ qcuDiscovery }) {
