@@ -2,14 +2,14 @@ import Joi from 'joi';
 
 import { htmlSchema } from '../utils.js';
 
-export const SOLUTION_STATES = [
+export const VALID_STATES = [
   'Eh oui !',
   'Effectivement !',
   'Exactement !',
   'Bien joué !',
 ];
 
-export const INCORRECT_STATES = [
+export const INVALID_STATES = [
   'Eh non.',
   'Pas tout à fait.',
   "Ce n'est pas ça.",
@@ -26,6 +26,6 @@ function _buildFeedbackSchema(allowedStates) {
   });
 }
 
-export const feedbackDiscoverySolutionSchema = _buildFeedbackSchema(SOLUTION_STATES);
+export const feedbackDiscoveryValidSchema = _buildFeedbackSchema(VALID_STATES);
 
-export const feedbackDiscoveryIncorrectSchema = _buildFeedbackSchema(INCORRECT_STATES);
+export const feedbackDiscoveryInvalidSchema = _buildFeedbackSchema(INVALID_STATES);

@@ -3,7 +3,7 @@ import Joi from 'joi';
 import { htmlSchema, proposalIdSchema, uuidSchema } from '../utils.js';
 import { feedbackNeutralSchema } from './feedback-neutral-schema.js';
 import { proposalContentSchema, shortProposalContentSchema } from './proposal-content-schema.js';
-import { feedbackDiscoveryIncorrectSchema, feedbackDiscoverySolutionSchema } from './qcu-discovery-feedback-schema.js';
+import { feedbackDiscoveryInvalidSchema, feedbackDiscoveryValidSchema } from './qcu-discovery-feedback-schema.js';
 
 const qcuDiscoveryElementSchema = Joi.alternatives().conditional(Joi.object({ hasShortProposals: true }).unknown(), {
   then: _getQcuDiscoverySchemaWithProposalContentSchema(shortProposalContentSchema),
@@ -30,8 +30,8 @@ function _getQcuDiscoverySchemaWithProposalContentSchema(proposalContentSchema) 
 
 function _getProposalSchemaDependingOnSolution(proposalContentSchema) {
   return Joi.alternatives().conditional(Joi.object({ isSolution: Joi.valid(true).required() }).unknown(), {
-    then: _getProposalSchema({ feedbackSchema: feedbackDiscoverySolutionSchema, proposalContentSchema }),
-    otherwise: _getProposalSchema({ feedbackSchema: feedbackDiscoveryIncorrectSchema, proposalContentSchema }),
+    then: _getProposalSchema({ feedbackSchema: feedbackDiscoveryValidSchema, proposalContentSchema }),
+    otherwise: _getProposalSchema({ feedbackSchema: feedbackDiscoveryInvalidSchema, proposalContentSchema }),
   });
 }
 

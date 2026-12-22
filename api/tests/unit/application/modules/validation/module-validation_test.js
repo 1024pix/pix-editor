@@ -12,7 +12,7 @@ import { qabElementSchema } from '../../../../../lib/application/modules/validat
 import { qcmDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-declarative-schema.js';
 import { qcmElementSchema } from '../../../../../lib/application/modules/validation/element/qcm-schema.js';
 import { qcuDeclarativeElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-declarative-schema.js';
-import { INCORRECT_STATES, NEUTRAL_STATE, SOLUTION_STATES } from '../../../../../lib/application/modules/validation/element/qcu-discovery-feedback-schema.js';
+import { INVALID_STATES, NEUTRAL_STATE, VALID_STATES } from '../../../../../lib/application/modules/validation/element/qcu-discovery-feedback-schema.js';
 import { qcuDiscoveryElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-discovery-schema.js';
 import { qcuElementSchema } from '../../../../../lib/application/modules/validation/element/qcu-schema.js';
 import {
@@ -394,7 +394,7 @@ describe('Unit | Application | Modules | Validation | Module validation', functi
               id: `${i + 1}`,
               content: `Proposition ${i + 1}`,
               isSolution: i === 0,
-              feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: i === 0 ? SOLUTION_STATES[0] : INCORRECT_STATES[0] },
+              feedback: { diagnosis: `<p> Diagnostic ${i + 1}</p>`, state: i === 0 ? VALID_STATES[0] : INVALID_STATES[0] },
             })),
             solution: '1',
             neutralFeedback: { diagnosis: '' },
