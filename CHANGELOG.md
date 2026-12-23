@@ -1,5 +1,26 @@
 
 
+## v4.75.0 (23/12/2026)
+
+
+### :rocket: Amélioration
+- [#2002](https://github.com/1024pix/pix-editor/pull/2002) [FEATURE] Script QCU Disco (1/2) : ajouter les champs manquant avec valeurs par défaut (PIX-25576).
+
+### :building_construction: Tech
+- [#1999](https://github.com/1024pix/pix-editor/pull/1999) [TECH] QCU Disco 🪩 : Conditionner les valeurs du champ `state` en fonction de la valeur de `isSolution` (PIX-25644).
+- [#2000](https://github.com/1024pix/pix-editor/pull/2000) [TECH] Supprimer les scripts déjà lancés (PIX-25674).
+
+### :arrow_up: Montée de version
+- [#2013](https://github.com/1024pix/pix-editor/pull/2013) [BUMP] Update dependency @embroider/vite to v1.8.5 (pix-editor).
+- [#2010](https://github.com/1024pix/pix-editor/pull/2010) [BUMP] Update dependency @embroider/vite to v1.8.4 (pix-editor).
+- [#2011](https://github.com/1024pix/pix-editor/pull/2011) [BUMP] Update dependency fast-csv to v5.1.1 (api).
+- [#2009](https://github.com/1024pix/pix-editor/pull/2009) [BUMP] Update dependency @babel/plugin-transform-runtime to v7.29.20 (pix-editor).
+- [#2008](https://github.com/1024pix/pix-editor/pull/2008) [BUMP] Update dependency pg-boss to v12.42.1 (api).
+- [#2007](https://github.com/1024pix/pix-editor/pull/2007) [BUMP] Update dependency @1024pix/stylelint-config to v7.0.5 (pix-editor).
+- [#2004](https://github.com/1024pix/pix-editor/pull/2004) [BUMP] Update dependency papaparse to v5.7.2 (api).
+- [#2003](https://github.com/1024pix/pix-editor/pull/2003) [BUMP] Update dependency @rollup/plugin-commonjs to v29.1.2 (api).
+- [#2001](https://github.com/1024pix/pix-editor/pull/2001) [BUMP] Update dependency postgres to v16.16 (root,.circleci).
+
 ## v4.74.0 (21/12/2026)
 
 
