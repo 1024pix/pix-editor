@@ -30,6 +30,7 @@ export default class ModuleForm extends Component {
       language: 'json',
       readOnly: this.args.readonly,
       theme: 'vs-light',
+      wordWrap: 'on',
     };
 
     if (!this.args.module) return;
