@@ -43,7 +43,7 @@
     "@embroider/compat": "4.1.30",
     "@embroider/config-meta-loader": "1.0.1",
     "@embroider/core": "4.6.11",
-    "@embroider/vite": "1.8.3",
+    "@embroider/vite": "1.8.4",
     "@glimmer/component": "2.2.1",
     "@playwright/test": "1.66.0",
     "@rollup/plugin-babel": "7.2.1",
