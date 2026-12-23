@@ -333,25 +333,21 @@
                     {
                       "id": "b1ef75c8-714b-4b2d-8e88-e279c5737095",
                       "type": "qcu-discovery",
-                      "instruction": "<p>Selon vous, combien y'a t-il de chiens dans la photo ?<br></p>",
+                      "instruction": "<p>[Cas qui passe] Selon vous, combien y'a t-il de chiens dans la photo ?<br></p>",
                       "hasShortProposals": false,
                       "proposals": [
                         {
                           "id": "1",
                           "content": "<p>8</p>",
-                          "isSolution": true,
                           "feedback": {
-                            "state": "Eh oui !",
-                            "diagnosis": "<p>Bien joué !</p>"
+                            "diagnosis": "<p>Bien joué <em>Kalagan !</em></p>"
                           }
                         },
                         {
                           "id": "2",
                           "content": "<p>9</p>",
-                          "isSolution": false,
                           "feedback": {
-                            "state": "Eh non.",
-                            "diagnosis": "<p>Y'a un bagel dans votre calcul 🥯</p>"
+                            "diagnosis": "<p>Mauvaise réponse. Y'a un bagel dans votre calcul 🥯</p>"
                           }
                         }
                       ],
@@ -459,43 +455,35 @@
               "element": {
                 "id": "0c397035-a940-441f-8936-050db7f997af",
                 "type": "qcu-discovery",
-                "instruction": "<p>Quel est le dessert classique idéal lors d’un goûter&nbsp;?</p>",
+                "instruction": "<p>[Cas neutral avec virgule] Quel est le dessert classique idéal lors d’un goûter&nbsp;?</p>",
                 "hasShortProposals": false,
                 "proposals": [
                   {
                     "id": "1",
                     "content": "Des cookies maison tout chauds",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Aucun",
-                      "diagnosis": "<p>Il n’y a rien de plus réconfortant que des cookies tout juste sortis du four !</p>"
+                      "diagnosis": "<p>C’est exact, il n’y a rien de plus réconfortant que des cookies tout juste sortis du four !</p>"
                     }
                   },
                   {
                     "id": "2",
                     "content": "Des mini-éclairs au chocolat",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Aucun",
-                      "diagnosis": "<p>Les éclairs, c’est un peu l’élégance à l’état pur. Légers, crémeux, et surtout irrésistibles.</p>"
+                      "diagnosis": "<p>Eh si. Les éclairs, c’est un peu l’élégance à l’état pur. Légers, crémeux, et surtout irrésistibles.</p>"
                     }
                   },
                   {
                     "id": "3",
                     "content": "Un plateau de fruits frais et de fromage",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Aucun",
-                      "diagnosis": "<p>Parfait pour ceux qui préfèrent un goûter plus léger, mais tout aussi délicieux.</p>"
+                      "diagnosis": "<p>Mauvaise réponse. Parfait pour ceux qui préfèrent un goûter plus léger, mais tout aussi délicieux.</p>"
                     }
                   },
                   {
                     "id": "4",
                     "content": "Une part de gâteau marbré au chocolat et à la vanille",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Aucun",
-                      "diagnosis": "<p>Un gâteau moelleux et gourmand qui se marie parfaitement avec une tasse de thé ou de café.</p>"
+                      "diagnosis": "<p>En fait, si. Un gâteau moelleux et gourmand qui se marie parfaitement avec une tasse de thé ou de café.</p>"
                     }
                   }
                 ],
@@ -515,35 +503,35 @@
               "element": {
                 "id": "c3bc4466-2825-488e-ad5f-275ace4b19a8",
                 "type": "qcu-discovery",
-                "instruction": "<p>Quelle est la meilleure crêpe 🥞 ?</p>",
+                "instruction": "<p>[Cas neutral puisque plusieurs réponses positives] Quelle est la meilleure crêpe 🥞 ?</p>",
                 "hasShortProposals": true,
                 "proposals": [
                   {
                     "id": "1",
                     "content": "Nutella 🍫",
                     "feedback": {
-                      "diagnosis": "<p>Les meilleures c'est clair !</p>"
+                      "diagnosis": "<p>Bien joué&nbsp;! Les meilleures c'est clair !</p>"
                     }
                   },
                   {
                     "id": "2",
                     "content": "Nature 🌱",
                     "feedback": {
-                      "diagnosis": "<p>Si la pâte est bien faite, pas besoin de plus parfois !</p>"
+                      "diagnosis": "<p>Eh non. Si la pâte est bien faite, pas besoin de plus parfois !</p>"
                     }
                   },
                   {
                     "id": "3",
                     "content": "Citron/sucre 🍋",
                     "feedback": {
-                      "diagnosis": "<p>Pardon ?</p>"
+                      "diagnosis": "<p>Tout à fait. Pardon ?</p>"
                     }
                   },
                   {
                     "id": "4",
                     "content": "Complète avec poulet",
                     "feedback": {
-                      "diagnosis": "<p>Galette, pas crêpe ! Avec la sauce biggy 🤤</p>"
+                      "diagnosis": "<p>Et non. Galette, pas crêpe ! Avec la sauce biggy 🤤</p>"
                     }
                   }
                 ],
@@ -556,33 +544,27 @@
               "element": {
                 "id": "81eaa0ab-6b2d-4748-94dc-9504732eabc5",
                 "type": "qcu-discovery",
-                "instruction": "<p>Combien de chiens/chats dans l'équipe ?</p>",
+                "instruction": "<p>[Cas neutral parce rien ne match] Combien de chiens/chats dans l'équipe ?</p>",
                 "hasShortProposals": true,
                 "proposals": [
                   {
                     "id": "1",
                     "content": "3🐶/3😺",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Ce n'est pas ça.",
                       "diagnosis": "<p>Non 😔</p>"
                     }
                   },
                   {
                     "id": "2",
                     "content": "2🐶/2😺",
-                    "isSolution": true,
                     "feedback": {
-                      "state": "Bien joué !",
                       "diagnosis": "<p>Ouiiii ! 🐶😺</p>"
                     }
                   },
                   {
                     "id": "3",
                     "content": "2🐶/3😺",
-                    "isSolution": false,
                     "feedback": {
-                      "state": "Eh non.",
                       "diagnosis": "<p>Un certain E.LLM n'a pas adopté de chien encore 😛</p>"
                     }
                   }
