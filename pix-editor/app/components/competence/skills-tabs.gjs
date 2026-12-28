@@ -54,7 +54,7 @@ export default class SkillsTabs extends Component {
           <ul aria-labelledby="skills-language-legend-title" class="skills-actions__language-legend-list">
             <li>
               <span class="skills-tabs__legend-color--partial-tutorials" aria-hidden="true"></span>
-              L'acquis possède un des deux types de tutoriel
+              L’acquis possède un ou plusieurs tutoriels
             </li>
             <li>
               <span class="skills-tabs__legend-color--no-tutorial" aria-hidden="true"></span>
