@@ -119,7 +119,7 @@
     "edition": "octane"
   },
   "dependencies": {
-    "@floating-ui/dom": "1.8.0",
+    "@floating-ui/dom": "1.8.1",
     "countries-list": "3.4.1"
   },
   "exports": {
