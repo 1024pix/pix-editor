@@ -13,70 +13,40 @@ module('Integration | Component | competence/competence-actions', function (hook
     this.owner.setupRouter();
   });
 
-  module('#skillSection', function (hooks) {
+  module('tabs', function (hooks) {
     hooks.beforeEach(function () {
-      this.exportSkills = sinon.stub();
       this.refresh = sinon.stub();
     });
 
-    test('it should display a link to the draft view', async function (assert) {
+    test('it should display skills tabs in skills section', async function (assert) {
       // given
-      const self = this;
-
       // when
       const screen = await renderScreen(
         <template>
-          <CompetenceActions
-            @competenceId="recCompetence1"
-            @section="skills"
-            @refresh={{self.refresh}}
-            @shareSkills={{self.exportSkills}}
-          />
+          <CompetenceActions @competenceId="recCompetence1" @section="skills" @refresh={{this.refresh}} />
         </template>,
       );
 
       // then
-      const link = screen.getByRole('link', { name: 'En construction' });
-      assert.dom(link).hasAttribute('href', '/competence/recCompetence1/skills?view=draft');
+      assert
+        .dom(screen.getByRole('link', { name: 'En production' }))
+        .hasAttribute('href', '/competence/recCompetence1/skills?view=production');
     });
 
-    test('it should display the export button only in production view', async function (assert) {
+    test('it should display challenges tabs in challenges section', async function (assert) {
       // given
-      const self = this;
-
       // when
       const screen = await renderScreen(
         <template>
-          <CompetenceActions
-            @competenceId="recCompetence1"
-            @section="skills"
-            @view="draft"
-            @refresh={{self.refresh}}
-            @shareSkills={{self.exportSkills}}
-          />
+          <CompetenceActions @competenceId="recCompetence1" @section="challenges" @refresh={{this.refresh}} />
         </template>,
       );
 
       // then
-      assert.dom(screen.queryByRole('button', { name: 'Exporter' })).doesNotExist();
+      assert
+        .dom(screen.getByRole('link', { name: 'En production' }))
+        .hasAttribute('href', '/competence/recCompetence1/prototypes?view=production');
     });
-  });
-
-  test('it renders', async function (assert) {
-    // given
-    const self = this;
-    this.refresh = sinon.stub();
-
-    // when
-    const screen = await renderScreen(
-      <template>
-        <CompetenceActions @competenceId="recCompetence1" @section="challenges" @refresh={{self.refresh}} />
-      </template>,
-    );
-
-    // then
-    assert.dom(screen.getByRole('link', { name: 'En production' })).exists();
-    assert.dom(screen.getByRole('link', { name: 'Atelier' })).exists();
   });
 
   module('localized framework link', function (hooks) {
