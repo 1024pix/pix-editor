@@ -157,7 +157,7 @@ export default class SidebarNavigationComponent extends Component {
               <LinkTo
                 @route="authenticated.competence"
                 @model={{competence.id}}
-                @query={{hash leftMaximized=false}}
+                @query={{hash view="production" leftMaximized=false}}
                 class="area-link"
                 {{on "click" @close}}
               >

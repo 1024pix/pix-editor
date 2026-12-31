@@ -1,6 +1,5 @@
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
-import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import Select from 'pixeditor/components/field/select';
@@ -82,12 +81,7 @@ const selectTranslationList = {
 };
 
 export default class CompetenceHeader extends Component {
-  @service config;
   @tracked languageOptionsResult = languageOptions;
-
-  get liteClass() {
-    return this.config.lite ? ' lite ' : '';
-  }
 
   get selectedSection() {
     const section = this.args.section;
@@ -118,39 +112,33 @@ export default class CompetenceHeader extends Component {
   }
 
   <template>
-    <section class="ui main-title{{this.liteClass}}">
-      <h1 class="ui left floated header">
-        <LinkTo
-          @route="authenticated.competence-management.single"
-          @model={{@competence}}
-          class="competence-management-link"
-        >{{@competence.name}}</LinkTo>
-      </h1>
-      <div class="main-title-filters">
-        {{#if this.displayLanguageFilter}}
-          <Select
-            @className="competence-header__language-filter"
-            @onChange={{@selectLanguageToFilter}}
-            @options={{this.languageOptionsResult}}
-            @value={{this.selectedLanguageToFilter}}
-            @isSearchable={{true}}
-            @screenReaderOnly={{true}}
-            @onSearch={{this.updateLanguageOptions}}
-            @texts={{selectTranslationList}}
-          >
-            <:label>{{selectTranslationList.placeholder}}</:label>
-          </Select>
-        {{/if}}
+    <header class="competence-header">
+      <h2>
+        <LinkTo @route="authenticated.competence-management.single" @model={{@competence}}>{{@competence.name}}</LinkTo>
+      </h2>
+      <div class="competence-header__spacer"></div>
+      {{#if this.displayLanguageFilter}}
         <Select
-          @onChange={{@selectSection}}
-          @options={{sections}}
-          @value={{this.selectedSection.value}}
+          @onChange={{@selectLanguageToFilter}}
+          @options={{this.languageOptionsResult}}
+          @value={{this.selectedLanguageToFilter}}
+          @isSearchable={{true}}
           @screenReaderOnly={{true}}
-          @hideDefaultOption={{true}}
+          @onSearch={{this.updateLanguageOptions}}
+          @texts={{selectTranslationList}}
         >
-          <:label>Changer de vue Epreuves/Acquis/Qualité</:label>
+          <:label>{{selectTranslationList.placeholder}}</:label>
         </Select>
-      </div>
-    </section>
+      {{/if}}
+      <Select
+        @onChange={{@selectSection}}
+        @options={{sections}}
+        @value={{this.selectedSection.value}}
+        @screenReaderOnly={{true}}
+        @hideDefaultOption={{true}}
+      >
+        <:label>Changer de vue Epreuves/Acquis/Qualité</:label>
+      </Select>
+    </header>
   </template>
 }

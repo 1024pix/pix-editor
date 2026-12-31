@@ -23,7 +23,6 @@ import Sorting from 'pixeditor/components/pop-in/sorting';
         @languageFilter={{@controller.languageFilter}}
         @view={{@controller.view}}
         @refresh={{@controller.refresh}}
-        @selectView={{@controller.selectView}}
         @shareSkills={{@controller.exportSkills}}
       />
       <div class="ui attached segment competence {{@controller.size}}">

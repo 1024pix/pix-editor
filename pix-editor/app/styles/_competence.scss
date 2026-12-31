@@ -1,23 +1,5 @@
 @use 'global';
 
-.main-title-filters {
-  display: flex;
-  gap: 2rem;
-}
-
-.competence-header__language-filter {
-  width: 200px;
-}
-
-.competence-management-link {
-  color: var(--pix-neutral-0);
-
-  &:hover {
-    color: var(--pix-neutral-0);
-    text-decoration: underline;
-  }
-}
-
 .competence {
   display: flex;
   flex: 1 1 0;
@@ -356,44 +338,6 @@
   display: flex;
 }
 
-#language-filter-info {
-  max-width: 470px;
-
-  .table {
-    width: 330px;
-
-    &.skillSection {
-      .color {
-        width: 80px;
-
-        &.warning {
-          background: var(--pix-primary-100) !important;
-        }
-
-        &.danger {
-          background: var(--pix-primary-300);
-        }
-      }
-    }
-
-    &.challengeSection {
-      width: 380px;
-
-      .color {
-        width: 80px;
-
-        &.warning {
-          background: var(--pix-error-100) !important;
-        }
-
-        &.danger {
-          background: var(--pix-error-500);
-        }
-      }
-    }
-  }
-}
-
 #quality-tooltip {
   z-index: 10;
   max-width: 250px;
@@ -430,5 +374,21 @@
 
   .pix-tooltip__trigger-element {
     display: flex;
+  }
+}
+
+.competence-actions {
+  display: flex;
+  width: 100%;
+  min-height: 2.857em;
+  background-color: var(--pix-orga-50);
+
+  &__buttons {
+    display: flex;
+    flex: auto;
+    gap: var(--pix-spacing-2x);
+    align-items: start;
+    justify-content: flex-end;
+    margin: var(--pix-spacing-6x) var(--pix-spacing-6x) var(--pix-spacing-3x) var(--pix-spacing-2x);
   }
 }
